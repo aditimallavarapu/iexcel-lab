@@ -1,0 +1,86 @@
+# Pulls the website content from the Google Sheet, checks it, saves it to data/*.json, and
+# publishes the site to GitHub Pages. Free on public repositories.
+#
+# Runs:  every 6 hours  ·  whenever code is pushed to main  ·  on demand (Actions → "Sync content
+#        and deploy" → Run workflow).
+# Needs (one-time setup, see CONTENT_EDITING.md):
+#   1. Settings → Pages → Source: "GitHub Actions"
+#   2. Settings → Secrets and variables → Actions → Variables → SHEET_ID = <the Sheet's ID>
+# Without SHEET_ID it simply publishes whatever is in data/*.json.
+
+name: Sync content and deploy
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 */6 * * *'        # every 6 hours (UTC), a few minutes past the hour
+  workflow_dispatch:
+    inputs:
+      allow_big_removals:
+        description: 'Publish even if a tab lost more than half of its rows (only if you meant to delete them)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write      # to save updated data/*.json back to the repo
+  pages: write         # to publish the site
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Install the spreadsheet reader
+        run: pip install openpyxl==3.1.5
+
+      - name: Pull content from the Google Sheet and check it
+        env:
+          SHEET_ID: ${{ vars.SHEET_ID }}
+          ALLOW: ${{ inputs.allow_big_removals && '--allow-big-removals' || '' }}
+        run: |
+          if [ -n "$SHEET_ID" ]; then
+            python scripts/sync_content.py --sheet "$SHEET_ID" $ALLOW --summary "$GITHUB_STEP_SUMMARY"
+          else
+            echo "No SHEET_ID variable set — publishing data/*.json as it is." >> "$GITHUB_STEP_SUMMARY"
+            python scripts/sync_content.py --summary "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Save updated content to the repository
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          if git diff --cached --quiet; then
+            echo "Content unchanged."
+          else
+            git commit -m "Update site content from Google Sheet"
+            git pull --rebase --autostash
+            git push
+          fi
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: .
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
