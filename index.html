@@ -1,0 +1,3088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. Aditi Mallavarapu — NC State University</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/paper.js/0.12.17/paper-full.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'OpenSauceSans';src:url('Fonts/OpenSauceSans-Light.ttf') format('truetype');font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:'OpenSauceSans';src:url('Fonts/OpenSauceSans-LightItalic.ttf') format('truetype');font-weight:300;font-style:italic;font-display:swap}
+@font-face{font-family:'OpenSauceSans';src:url('Fonts/OpenSauceSans-Regular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'OpenSauceSans';src:url('Fonts/OpenSauceSans-Italic.ttf') format('truetype');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'OpenSauceSans';src:url('Fonts/OpenSauceSans-Medium.ttf') format('truetype');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'OpenSauceSans';src:url('Fonts/OpenSauceSans-MediumItalic.ttf') format('truetype');font-weight:500;font-style:italic;font-display:swap}
+@font-face{font-family:'OpenSauceSans';src:url('Fonts/OpenSauceSans-SemiBold.ttf') format('truetype');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'OpenSauceSans';src:url('Fonts/OpenSauceSans-SemiBoldItalic.ttf') format('truetype');font-weight:600;font-style:italic;font-display:swap}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --red:#CC0000;--red-light:#fdf2f2;--red-mid:#e8a0a0;
+  --wolf:#1a1a1a;--mid:#6b6b6b;--light:#f5f5f3;--border:#e0ddd8;
+  --white:#fff;--black:#000;
+  --font:'OpenSauceSans','Helvetica Neue',sans-serif;
+  --font-mono:'JetBrains Mono',monospace;
+  --nav:56px;
+  --t-fast:160ms ease-out;--t-mid:260ms ease-out;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);font-size:16px;line-height:1.7;color:var(--wolf);background:var(--white);cursor:none}
+
+/* ── CURSOR ── */
+#cursor{position:fixed;width:10px;height:10px;background:var(--white);border-radius:50%;pointer-events:none;z-index:10000;transform:translate(-50%,-50%);transition:transform .1s ease-out,opacity .2s;mix-blend-mode:difference}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:300;height:var(--nav);display:flex;align-items:center;padding:0 2rem;transition:background var(--t-mid),border-color var(--t-mid),box-shadow var(--t-mid);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+nav.on-dark{background:rgba(0,0,0,0.4);border-bottom:1px solid rgba(255,255,255,.1);box-shadow:0 8px 32px rgba(0,0,0,0.1)}
+nav.on-dark:hover{box-shadow:0 8px 32px rgba(255,255,255,0.08),inset 0 1px 0 rgba(255,255,255,0.05)}
+nav.on-light{background:rgba(255,255,255,0.5);border-bottom:1px solid rgba(0,0,0,.1);box-shadow:0 8px 32px rgba(0,0,0,0.05)}
+nav.on-light:hover{box-shadow:0 8px 32px rgba(255,255,255,0.1),inset 0 1px 0 rgba(255,255,255,0.08)}
+.nav-logo{width:20px;height:20px;background:var(--white);flex-shrink:0;margin-right:auto;border-radius:4px;transition:box-shadow var(--t-fast)}
+nav.on-light .nav-logo{background:var(--wolf)}
+nav.on-dark .nav-logo:hover{box-shadow:0 0 16px rgba(255,255,255,0.3)}
+nav.on-light .nav-logo:hover{box-shadow:0 0 16px rgba(0,0,0,0.2)}
+.nav-links{display:flex;align-items:center}
+.nav-link{font-family:var(--font);font-size:.78rem;font-weight:400;letter-spacing:.05em;text-decoration:none;padding:0 1rem;height:var(--nav);display:flex;align-items:center;border-bottom:2px solid transparent;cursor:pointer;transition:color var(--t-fast),border-color var(--t-fast),text-shadow var(--t-fast);white-space:nowrap;position:relative}
+nav.on-dark .nav-link{color:rgba(255,255,255,.6)}
+nav.on-dark .nav-link:hover{color:#fff;border-bottom-color:rgba(255,255,255,.4);text-shadow:0 0 8px rgba(255,255,255,0.15)}
+nav.on-dark .nav-link.active{color:#fff;border-bottom-color:rgba(255,255,255,.4)}
+nav.on-light .nav-link{color:var(--mid)}
+nav.on-light .nav-link:hover{color:var(--wolf);border-bottom-color:var(--red);text-shadow:0 0 8px rgba(255,255,255,0.2)}
+nav.on-light .nav-link.active{color:var(--wolf);border-bottom-color:var(--red)}
+
+/* ── PAGE SYSTEM ── */
+.page{display:none}
+.page.active{display:block}
+#page-home,#page-projects,#page-join{padding-top:0}
+#page-lab,#page-publications,#page-teaching{padding-top:var(--nav)}
+
+/* ── HERO ── */
+#hero{position:relative;width:100%;height:100vh;background:#000;overflow:hidden}
+#hero-canvas-wrap{position:absolute;inset:0;z-index:1}
+#hero-canvas{width:100%;height:100%;display:block}
+
+/* ── JOIN HERO ── */
+#join-hero{position:relative;width:100%;height:100vh;background:#000;overflow:hidden}
+#join-hero-canvas-wrap{position:absolute;inset:0}
+#join-hero-canvas{width:100%;height:100%;display:block}
+
+/* ── APPLY MODAL ── */
+.apply-modal-backdrop{position:fixed;inset:0;z-index:600;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:2rem;opacity:0;pointer-events:none;transition:opacity var(--t-mid)}
+.apply-modal-backdrop.active{opacity:1;pointer-events:auto}
+.apply-modal{position:relative;background:var(--white);width:100%;max-width:560px;max-height:90vh;overflow-y:auto;border-radius:40px;padding:3rem;box-shadow:0 20px 60px rgba(0,0,0,.25);transform:scale(.92);transition:transform var(--t-mid)}
+.apply-modal-backdrop.active .apply-modal{transform:scale(1)}
+#hero-blurb{
+  position:absolute;bottom:5rem;right:3rem;
+  max-width:320px;
+  font-family:var(--font);font-size:.88rem;line-height:1.8;
+  color:rgba(255, 255, 255, 0.75);
+  z-index:3;pointer-events:none;
+  will-change:transform;
+}
+#hero-blurb strong{color:#fff;font-weight:600}
+#hero-scroll-hint{
+  position:absolute;bottom:5rem;left:5rem;
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  z-index:3;pointer-events:none;
+}
+.scroll-arrow{
+  display:block;
+  opacity:0.5;
+  animation:nudge-down 1.8s ease-in-out infinite;
+}
+.scroll-arrow:nth-child(2){animation-delay:.2s;opacity:0.35}
+.scroll-arrow:nth-child(3){animation-delay:.4s;opacity:0.2}
+@keyframes nudge-down{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(4px)}
+}
+@keyframes nudge-up{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-4px)}
+}
+#back-to-top{
+  position:fixed;bottom:5rem;left:5rem;
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  z-index:100;pointer-events:auto;cursor:pointer;
+  opacity:0;visibility:hidden;
+  transition:opacity 0.3s,visibility 0.3s;
+  background:none;border:none;padding:0;
+}
+#back-to-top.vis{opacity:1;visibility:visible}
+.up-arrow{display:block;animation:nudge-up 1.8s ease-in-out infinite;}
+.up-arrow:nth-child(1){opacity:0.6}
+.up-arrow:nth-child(2){animation-delay:.2s;opacity:0.35}
+.up-arrow:nth-child(3){animation-delay:.4s;opacity:0.2}
+
+/* ── HOME NEWS / TIMELINE ── */
+#home-news{background:var(--white);padding:3rem 3rem 6rem 10rem;position:relative;z-index:10}
+.home-news-inner{max-width:1200px;margin:0px auto}
+.home-news-title{
+  font-family:var(--font);
+  font-size:clamp(2.8rem,6vw,5rem);
+  font-weight:300;color:var(--wolf);
+  letter-spacing:-.03em;line-height:1;
+  margin-bottom:4rem;
+  text-align:left;
+}
+
+/* ── NEWS METABALL TIMELINE (two-column) ── */
+.news-timeline-layout{display:flex;align-items:flex-start;gap:0}
+.ntl-left{width:55%;display:flex;flex-direction:column}
+.ntl-right{width:45%;position:sticky;top:var(--nav);height:calc(100vh - var(--nav));flex-shrink:0;align-self:flex-start;background:var(--white)}
+#news-canvas-wrap{position:relative;width:100%;height:100%}
+#news-canvas{display:block;width:100%;height:100%}
+.ntl-item{padding:1.5rem 3rem;cursor:default;min-height:90px;display:flex;flex-direction:column;justify-content:center}
+.ntl-date-row{display:flex;align-items:baseline;gap:.4rem;margin-bottom:.4rem}
+.ntl-date{font-family:var(--font);font-size:.65rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--mid);transition:color var(--t-fast)}
+.ntl-dot{font-family:var(--font);font-size:.65rem;color:var(--mid);transition:color var(--t-fast)}
+.ntl-cat{font-family:var(--font);font-size:.65rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--mid);white-space:nowrap;transition:color var(--t-fast)}
+.ntl-text{font-family:var(--font);font-size:.9rem;line-height:1.65;color:var(--wolf);margin:0;transition:color var(--t-fast)}
+.ntl-text a{color:var(--red);text-decoration:none;transition:color var(--t-fast)}
+.ntl-text a:hover{text-decoration:underline}
+.ntl-item:hover .ntl-date,.ntl-item:hover .ntl-dot,.ntl-item:hover .ntl-cat,.ntl-item:hover .ntl-text,.ntl-item:hover .ntl-text a{color:#fff}
+.pub-entry:hover .ntl-date,.pub-entry:hover .ntl-dot,.pub-entry:hover .ntl-cat{color:#fff}
+
+/* scroll reveal */
+.sr{opacity:0;transform:translateY(12px);transition:opacity 400ms ease-out,transform 400ms ease-out}
+.sr.sr-vis{opacity:1;transform:translateY(0)}
+@media(prefers-reduced-motion:reduce){.sr{opacity:1!important;transform:none!important;transition:none!important}}
+
+/* ── SHARED ── */
+.wrap{max-width:1160px;margin:0 auto;padding:4rem 2rem}
+.sec-header{display:flex;align-items:baseline;gap:1rem;margin-bottom:2.5rem}
+.sec-title{font-family:var(--font);font-size:2rem;font-weight:600;color:var(--wolf);letter-spacing:-.01em}
+.sec-title::before{content:'';display:block;width:28px;height:2px;background:var(--red);margin-bottom:.6rem}
+.sec-tag{font-family:var(--font);font-size:.68rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--red);background:var(--red-light);border:1px solid var(--red-mid);border-radius:3px;padding:.2rem .6rem}
+.divider{border:none;border-top:1px solid var(--border)}
+a{color:var(--red);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* pill links */
+.pill-row{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:2rem}
+.pill{font-family:var(--font);display:inline-flex;align-items:center;gap:.35rem;font-size:.8rem;font-weight:400;color:var(--wolf);background:var(--light);border:1px solid var(--border);border-radius:100px;padding:.3rem .85rem;text-decoration:none;transition:background var(--t-fast),border-color var(--t-fast)}
+.pill:hover{background:var(--red-light);border-color:var(--red-mid);color:var(--red);text-decoration:none}
+
+/* About strip */
+.about-strip{background:var(--white);border-bottom:1px solid var(--border)}
+.about-inner{max-width:1160px;margin:0 auto;padding:3rem 2rem;display:grid;grid-template-columns:1fr 340px;gap:4rem;align-items:start}
+.about-name{font-family:var(--font);font-size:2.5rem;line-height:1.1;margin-bottom:.4rem}
+.about-title{font-family:var(--font);font-size:.95rem;color:var(--mid);font-weight:300;font-style:italic;margin-bottom:1.5rem}
+.about-bio{font-family:var(--font);font-size:1rem;line-height:1.85;color:var(--wolf)}
+.contact-box{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:1.5rem 1.75rem;font-family:var(--font);font-size:.875rem;color:var(--mid);line-height:2.2;box-shadow:0 2px 12px rgba(0,0,0,.04)}
+.contact-label{font-family:var(--font);font-size:.65rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--mid);display:inline-block;width:48px}
+
+.phd-list{list-style:none;display:flex;flex-direction:column;gap:.5rem}
+.phd-list li{font-family:var(--font);font-size:.82rem;color:rgba(255,255,255,.75);padding-left:1rem;position:relative;line-height:1.5}
+.phd-list li::before{content:'→';position:absolute;left:0;color:var(--red);font-size:.7rem;top:3px}
+
+/* ── BLOB HOVER (shared utility — see window.initBlobHover) ── */
+/* Goo layer sits BEHIND the row's own content (z-index:-1) so text is never obscured;
+   only the growing red blob + revealed label render on top of it. */
+.blob-hover-row{position:relative;overflow:hidden}
+.blob-hover-goo{position:absolute;inset:0;z-index:-1;pointer-events:none;filter:url(#blob-hover-goo-filter)}
+.blob-hover-part{position:absolute;background:var(--red)}
+.blob-hover-label{position:absolute;top:0;bottom:0;right:1rem;z-index:1;display:flex;align-items:center;pointer-events:none;font-family:var(--font-mono);font-weight:500;letter-spacing:.04em;color:rgba(255,255,255,.85);opacity:0;transition:opacity var(--t-fast)}
+
+/* subtle cousin of Blob Hover — filter chip select morph, small amplitude only */
+.filter-btn{transition:background var(--t-fast),color var(--t-fast),border-color var(--t-fast)}
+@keyframes filter-morph-pulse{0%{border-radius:100px}50%{border-radius:24px}100%{border-radius:100px}}
+.filter-btn.morphing{animation:filter-morph-pulse 220ms ease-out}
+
+/* ── PUBLICATIONS ── */
+.pub-section{margin-bottom:2.5rem}
+.pub-type{font-family:var(--font);font-size:1.5rem;font-weight:600;color:var(--wolf);border-bottom:2px solid var(--red);padding-bottom:.4rem;margin-bottom:1.5rem}
+.pub-year{display:block;height:1px;overflow:hidden;margin:0;padding:0;font-size:0;line-height:0}
+.pub-entry{font-family:var(--font);font-size:.92rem;line-height:1.75;color:var(--wolf);padding:1rem 3rem;margin-bottom:.9rem;transition:color var(--t-fast)}
+.pub-entry a{color:var(--red);transition:color var(--t-fast)}
+.pub-entry:hover,.pub-entry:hover a{color:#fff}
+.pub-note{display:inline-block;margin-top:.3rem;font-family:var(--font);font-size:.7rem;color:var(--red);background:var(--red-light);border:1px solid var(--red-mid);border-radius:100px;padding:.1rem .6rem}
+
+/* ── PUBLICATIONS TIMELINE LAYOUT ── */
+.pub-timeline-layout{display:flex;align-items:flex-start;gap:0}
+.ptl-left{width:35%;position:sticky;top:var(--nav);height:calc(100vh - var(--nav));flex-shrink:0;align-self:flex-start;background:var(--white)}
+.ptl-right{width:65%;padding:3rem 3rem 6rem 2rem;min-width:0}
+#pub-canvas-wrap{position:relative;width:100%;height:100%}
+#pub-canvas{display:block;width:100%;height:100%}
+
+/* ── TEAM ── */
+.team-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;margin-bottom:2rem}
+.member-card{background:var(--light);border:1px solid var(--border);border-radius:10px;padding:1.5rem 1.25rem;transition:border-color var(--t-mid),box-shadow var(--t-mid)}
+.member-card:hover{border-color:var(--red-mid);box-shadow:0 4px 20px rgba(0,0,0,.07)}
+.member-name{font-family:var(--font);font-size:.9rem;font-weight:500;color:var(--wolf)}
+.member-role{font-family:var(--font);font-size:.72rem;color:var(--mid);margin-top:.25rem}
+.project-item{padding:1rem 0 1rem 1.25rem;border-left:3px solid var(--border);margin-bottom:1rem;transition:border-color var(--t-mid)}
+.project-item:hover{border-left-color:var(--red)}
+.project-title{font-family:var(--font);font-size:.92rem;font-weight:500;color:var(--wolf);margin-bottom:.3rem}
+.project-meta{font-family:var(--font);font-size:.8rem;color:var(--mid);line-height:1.6}
+.project-meta strong{font-family:var(--font);color:var(--wolf)}
+
+/* ── TEACHING ── */
+.course-card{border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:1.25rem}
+.course-header{background:var(--light);padding:1rem 1.5rem;display:flex;align-items:baseline;gap:1rem;border-bottom:1px solid var(--border)}
+.course-code{font-family:var(--font);font-size:1rem;font-weight:500;color:var(--red);letter-spacing:.04em}
+.course-name{font-family:var(--font);font-size:1rem;font-weight:400;color:var(--wolf)}
+.course-meta{font-family:var(--font);font-size:.75rem;color:var(--mid);margin-left:auto;white-space:nowrap}
+.course-body{font-family:var(--font);padding:1rem 1.5rem;font-size:.88rem;line-height:1.8;color:var(--wolf)}
+.rec-letter{background:var(--light);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin-top:2rem}
+.rec-letter h3{font-family:var(--font);font-size:1.25rem;font-weight:600;margin-bottom:1rem}
+.rec-letter ol{padding-left:1.25rem;font-family:var(--font);font-size:.88rem;line-height:1.9;color:var(--wolf)}
+
+/* ── MEDIA ── */
+.pres-item{display:grid;grid-template-columns:52px 1fr;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--border);align-items:start}
+.pres-item:last-child{border-bottom:none}
+.pres-icon{width:44px;height:26px;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:.56rem;font-weight:500;letter-spacing:.06em;color:var(--red);flex-shrink:0;margin-top:3px}
+.pres-title{font-family:var(--font);font-size:.9rem;font-weight:500;color:var(--wolf);margin-bottom:.2rem}
+.pres-meta{font-family:var(--font);font-size:.75rem;color:var(--mid)}
+.pres-meta a{color:var(--red)}
+
+/* ── LAB PAGE LAYOUT ── */
+.lab-header-layout{display:flex;align-items:center;gap:2.5rem;margin-bottom:2rem}
+.lab-desc-col{flex:1;min-width:0}
+.lab-mini-balls-col{flex-shrink:0;width:320px;height:320px;position:relative;border-radius:14px;overflow:hidden;background:#fff}
+#lab-links-blob{position:absolute;top:0;left:0;width:100%;height:100%}
+#lab-links-labels{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none}
+.lab-about-layout{display:grid;grid-template-columns:280px 1fr;gap:3.5rem;align-items:start;padding:0;margin-bottom:3rem}
+.prof-blob-wrap{position:relative;width:280px;height:300px;flex-shrink:0}
+#prof-blob-canvas{display:block;width:100%;height:100%}
+
+/* ── PROJECTS PAGE — METABALL FIELD ── */
+#proj-field-wrap{position:relative;width:100%;height:1300px;background:#000;margin:0}
+#proj-canvas,#proj-labels{position:absolute;top:0;left:0;width:100%;height:100%;display:block}
+#proj-labels{pointer-events:none}
+.proj-cat-label{position:absolute;left:max(2rem, calc((100% - 1160px) / 2 + 2rem));font-family:var(--font);font-size:.72rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.32);pointer-events:none}
+
+.proj-detail{position:fixed;inset:0;z-index:500;background:var(--white);pointer-events:none;clip-path:circle(0px at 50% 50%);transition:clip-path .6s ease-in-out;overflow-y:auto}
+.proj-detail.active{pointer-events:auto}
+.proj-close-btn{position:fixed;top:1.25rem;right:1.5rem;z-index:501;font-family:var(--font);font-size:1.15rem;line-height:1;color:var(--wolf);background:var(--light);border:1px solid var(--border);border-radius:50%;width:40px;height:40px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--t-fast),border-color var(--t-fast)}
+.proj-close-btn:hover{background:var(--red-light);border-color:var(--red-mid);color:var(--red)}
+.proj-detail-inner{max-width:1160px;margin:0 auto;padding:5rem 2rem 6rem;opacity:0;transition:opacity var(--t-fast) ease-out}
+.proj-detail-inner.show{opacity:1}
+.proj-detail-grid{display:grid;grid-template-columns:1fr 380px;gap:3.5rem;align-items:start}
+.proj-badge{display:inline-block;font-family:var(--font);font-size:.68rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;border-radius:3px;padding:.2rem .6rem;margin-bottom:1rem}
+.proj-badge.lab{color:var(--red);background:var(--red-light);border:1px solid var(--red-mid)}
+.proj-badge.legacy,.proj-badge.other{color:var(--mid);background:var(--light);border:1px solid var(--border)}
+.proj-d-name{font-family:var(--font);font-size:2.2rem;font-weight:600;color:var(--wolf);letter-spacing:-.01em;margin-bottom:1.5rem}
+.proj-image-box{width:100%;height:280px;border-radius:10px;border:1px solid var(--border);background:var(--light);display:flex;align-items:center;justify-content:center;margin-bottom:1.5rem;overflow:hidden}
+.proj-image-box img{width:100%;height:100%;object-fit:cover}
+.proj-image-placeholder{font-family:var(--font);font-size:.68rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--mid)}
+.proj-d-desc{font-family:var(--font);font-size:1rem;line-height:1.85;color:var(--wolf)}
+.proj-d-desc.pending{color:var(--mid);font-style:italic}
+.proj-team-label{font-family:var(--font);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mid);margin-bottom:.75rem}
+.proj-team-wrap{position:relative;width:100%;height:280px;background:#fff;margin-bottom:1.5rem}
+.proj-team-empty{font-family:var(--font);font-size:.85rem;color:var(--mid);padding:2rem 0;text-align:center}
+.proj-collab-label{font-family:var(--font);font-size:.68rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--mid);margin-bottom:.5rem}
+.proj-collab-list{list-style:none;font-family:var(--font);font-size:.85rem;color:var(--wolf);line-height:1.9;margin-bottom:1.5rem}
+.proj-github{display:inline-flex;align-items:center;gap:.35rem;font-family:var(--font);font-size:.72rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;border-radius:3px;padding:.4rem .85rem;margin-bottom:1.5rem;text-decoration:none}
+.proj-github.active{color:var(--red);background:var(--red-light);border:1px solid var(--red-mid)}
+.proj-github.disabled{color:var(--mid);background:var(--light);border:1px solid var(--border);cursor:default}
+.proj-pubs-label{font-family:var(--font);font-size:.68rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--mid);margin-bottom:.6rem}
+.proj-pub-item{font-family:var(--font);font-size:.82rem;line-height:1.65;color:var(--wolf);padding:.6rem 0;border-top:1px solid var(--border)}
+.proj-pub-item a{color:var(--red)}
+
+/* ── FOOTER ── */
+footer{border-top:1px solid var(--border);background:var(--wolf);color:rgba(255,255,255,.6);padding:2rem;font-size:.8rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+footer .fn{font-family:var(--font);font-style:italic;font-weight:300;color:var(--white);font-size:1rem}
+footer a{color:#fff;text-decoration:none;transition:color var(--t-fast)}
+footer a:hover{color:var(--white)}
+
+@media(max-width:860px){
+  .about-inner{grid-template-columns:1fr;gap:2rem}
+  .nav-link{padding:0 .5rem;font-size:.72rem}
+  #home-news{padding:3rem 1.5rem 4rem}
+  .news-timeline-layout{flex-direction:column}
+  .ntl-left{width:100%}
+  .ntl-right{display:none}
+  .ptl-left{display:none}
+  .ptl-right{width:100%;padding:1.5rem 1.5rem 4rem}
+  #hero-blurb{display:none}
+  .lab-header-layout{flex-direction:column}
+  .lab-mini-balls-col{width:100%;height:240px}
+  .lab-about-layout{grid-template-columns:1fr}
+  .prof-blob-wrap{width:200px;height:220px;margin:0 auto}
+  #proj-field-wrap{height:1000px}
+  #team-orbit-wrap{height:1000px}
+  .proj-detail-grid{grid-template-columns:1fr}
+  .proj-detail-inner{padding:4.5rem 1.5rem 4rem}
+}
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+
+<!-- Shared SVG goo filter for Blob Hover (see window.initBlobHover) -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <filter id="blob-hover-goo-filter" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceGraphic" result="blur" stdDeviation="10" />
+      <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7" result="goo" />
+      <feComposite in2="goo" in="SourceGraphic" />
+    </filter>
+  </defs>
+</svg>
+
+<nav id="main-nav" class="on-dark">
+  <div class="nav-logo"></div>
+  <div class="nav-links">
+    <span class="nav-link active" data-page="home" onclick="go('home')">Home</span>
+    <span class="nav-link" data-page="lab" onclick="go('lab')">Lab</span>
+    <span class="nav-link" data-page="projects" onclick="go('projects')">Projects</span>
+    <span class="nav-link" data-page="publications" onclick="go('publications')">Publications</span>
+    <span class="nav-link" data-page="teaching" onclick="go('teaching')">Teaching</span>
+    <span class="nav-link" data-page="join" onclick="go('join')">Join</span>
+  </div>
+</nav>
+
+<!-- ════════════════ HOME ════════════════ -->
+<div id="page-home" class="page active">
+
+  <div id="hero" data-nav-theme="dark">
+    <div id="hero-canvas-wrap">
+      <canvas id="hero-canvas"></canvas>
+    </div>
+
+    <!-- Layer 2: About blurb bottom-right -->
+    <div id="hero-blurb">
+      I lead the <strong>iEXCEL Lab</strong> (Innovation for EXperiential Complex, open-Ended Learning) at NC State, working at the intersection of computer science, human-computer interaction, learning sciences, and complexity science. My research investigates how data and computation can revolutionize learning about open-ended STEM problems through immersive simulation, AR/VR, and AI.
+    </div>
+
+    <!-- Layer 3: Scroll arrows bottom-left -->
+    <div id="hero-scroll-hint">
+      <svg class="scroll-arrow" width="20" height="12" viewBox="0 0 20 12" fill="none" xmlns="http://www.w3.org/2000/svg"><polyline points="1,1 10,11 19,1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg class="scroll-arrow" width="20" height="12" viewBox="0 0 20 12" fill="none" xmlns="http://www.w3.org/2000/svg"><polyline points="1,1 10,11 19,1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg class="scroll-arrow" width="20" height="12" viewBox="0 0 20 12" fill="none" xmlns="http://www.w3.org/2000/svg"><polyline points="1,1 10,11 19,1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+
+    <!-- Back to top (fixed, visible after scrolling down) -->
+    <button id="back-to-top" aria-label="Back to top">
+      <svg class="up-arrow" width="20" height="12" viewBox="0 0 20 12" fill="none" xmlns="http://www.w3.org/2000/svg"><polyline points="1,11 10,1 19,11" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg class="up-arrow" width="20" height="12" viewBox="0 0 20 12" fill="none" xmlns="http://www.w3.org/2000/svg"><polyline points="1,11 10,1 19,11" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg class="up-arrow" width="20" height="12" viewBox="0 0 20 12" fill="none" xmlns="http://www.w3.org/2000/svg"><polyline points="1,11 10,1 19,11" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+
+  <!-- NEWS -->
+  <section id="home-news">
+    <div class="home-news-inner">
+      <h2 class="home-news-title">Latest News</h2>
+      <div class="news-timeline-layout">
+        <div class="ntl-left" id="ntl-left"></div>
+        <div class="ntl-right" id="ntl-right">
+          <div id="news-canvas-wrap">
+            <canvas id="news-canvas" resize></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- end home -->
+
+<!-- ════════════════ LAB ════════════════ -->
+<div id="page-lab" class="page">
+  <div class="wrap">
+    <div class="sec-header"><h2 class="sec-title">iEXCEL Lab</h2></div>
+    <div class="lab-header-layout">
+      <div class="lab-desc-col">
+        <p style="font-family:var(--font);font-size:1rem;line-height:1.85">The iEXCEL Lab (Innovation for EXperiential Complex, open-Ended Learning) at NC State investigates how data and computation can revolutionize learning about open-ended STEM problems through immersive simulation, AR/VR, and AI.</p>
+      </div>
+      <div class="lab-mini-balls-col" id="lab-mini-wrap">
+        <canvas id="lab-links-blob"></canvas>
+        <canvas id="lab-links-labels"></canvas>
+      </div>
+    </div>
+    <hr class="divider" style="margin-bottom:2.5rem">
+    <div class="lab-about-layout">
+      <div class="prof-blob-wrap">
+        <canvas id="prof-blob-canvas"></canvas>
+      </div>
+      <div>
+        <h1 class="about-name">Aditi Mallavarapu</h1>
+        <p class="about-title">Assistant Professor · iEXCEL Lab Director · Department of Computer Science, NC State University</p>
+        <p class="about-bio">I lead the <strong>iEXCEL Lab</strong> at NC State, working at the intersection of computer science, human-computer interaction, learning sciences, and complexity science. My research investigates how data and computation can revolutionize learning about open-ended STEM problems through immersive simulation, AR/VR, and AI.</p>
+      </div>
+    </div>
+  </div>
+  <div id="team-section" data-nav-theme="dark" style="background:#000;width:100%;position:relative">
+    <div id="team-watermark" style="position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.25"></div>
+    <div style="max-width:1160px;margin:0 auto;padding:3rem 2rem 1.5rem;position:relative;z-index:1">
+      <div class="sec-header"><h2 class="sec-title" style="color:#fff">Team</h2></div>
+    </div>
+    <div id="team-orbit-wrap" style="position:relative;width:100%;height:1300px">
+      <canvas id="team-orbit-blob" style="position:absolute;top:0;left:0;width:100%;height:100%;display:block"></canvas>
+      <canvas id="team-orbit-watermark" style="position:absolute;top:0;left:0;width:100%;height:100%;display:block;pointer-events:none;mix-blend-mode:screen;opacity:.25"></canvas>
+      <canvas id="team-orbit-labels" style="position:absolute;top:0;left:0;width:100%;height:100%;display:block;pointer-events:none"></canvas>
+      <div style="position:absolute;left:max(2rem, calc((100% - 1160px) / 2 + 2rem));top:1.5%;font-family:var(--font);font-size:.72rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#fff;pointer-events:none">Graduate Researchers</div>
+      <div style="position:absolute;left:max(2rem, calc((100% - 1160px) / 2 + 2rem));top:51.5%;font-family:var(--font);font-size:.72rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#fff;pointer-events:none">Undergraduate Researchers</div>
+    </div>
+    <div style="max-width:1160px;margin:0 auto;padding:1.5rem 2rem 3rem;position:relative;z-index:1">
+      <p style="font-family:var(--font);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:#fff;margin-bottom:1rem">Alumni</p>
+      <ul style="list-style:none;display:flex;flex-wrap:wrap;gap:.5rem 2rem">
+        <li style="font-family:var(--font);font-weight:500;font-size:.9rem;color:#fff">Trisha Gite</li>
+        <li style="font-family:var(--font);font-weight:500;font-size:.9rem;color:#fff">Nikhil Vasudeva</li>
+        <li style="font-family:var(--font);font-weight:500;font-size:.9rem;color:#fff">Dee Kandel</li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap" style="padding-top:2.5rem">
+    <div class="sec-header"><h2 class="sec-title">Media</h2></div>
+    <div class="sec-header" style="margin-bottom:1rem"><h3 style="font-family:var(--font);font-size:1.2rem;font-weight:400;color:var(--wolf)">Presentations</h3></div>
+    <div class="pres-item"><div class="pres-icon">TALK</div><div><div class="pres-title">Who Eats Whom: Interactive Data-Driven Game from Crowdsourced Data</div><div class="pres-meta">Women In Computer Science, 2026</div></div></div>
+    <div class="pres-item"><div class="pres-icon">TALK</div><div><div class="pres-title">NC State AI + Research Landscape</div><div class="pres-meta">AI+ Research Symposium, Office of Research and Innovation, NC State University</div></div></div>
+    <div class="pres-item"><div class="pres-icon">TALK</div><div><div class="pres-title">Interdisciplinary Research Growth</div><div class="pres-meta"><a href="https://www.linkedin.com/posts/aditi-mallavarapu1a691658_last-week-i-had-the-privilege-of-presenting-activity-7259944748696371202-J7kX" target="_blank">Partnership for Smart Communities, Oct 2024</a></div></div></div>
+    <div class="pres-item"><div class="pres-icon">TALK</div><div><div class="pres-title">Network Science for Studying Interdisciplinary Research Communities</div><div class="pres-meta">Complex Networks 2023 · Menton, France</div></div></div>
+    <div class="pres-item"><div class="pres-icon">TALK</div><div><div class="pres-title">EdTech Research Community Analysis</div><div class="pres-meta">CIRCLS Convening 2023</div></div></div>
+    <div class="pres-item"><div class="pres-icon">POST</div><div><div class="pres-title">Understanding Barriers of Missing Data in Personal Informatics Systems</div><div class="pres-meta">PervasiveHealth 2022</div></div></div>
+    <div class="pres-item"><div class="pres-icon">TALK</div><div><div class="pres-title">Formative Fugues in Complex Systems Learning</div><div class="pres-meta">Complexity in Education SIG · AERA 2022</div></div></div>
+    <div class="pres-item"><div class="pres-icon">TALK</div><div><div class="pres-title">Connected Worlds: Data-Driven Reflection for Open-Ended Simulation</div><div class="pres-meta">CHI 2019 · ACM</div></div></div>
+    <div style="margin-top:2.5rem">
+      <p style="font-family:var(--font);font-weight:400;font-size:1rem;margin-bottom:1rem;color:var(--wolf)">Connected Worlds (YouTube)</p>
+      <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:10px;border:1px solid var(--border)">
+        <iframe src="https://www.youtube.com/embed/M_6E_envpPA" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0" allowfullscreen loading="lazy"></iframe>
+      </div>
+    </div>
+    <div style="margin-top:2.5rem">
+      <div class="sec-header"><h3 style="font-family:var(--font);font-size:1.2rem;font-weight:400;color:var(--wolf)">Community Reports</h3></div>
+      <div style="display:flex;flex-direction:column;gap:.6rem;font-family:var(--font);font-size:.9rem">
+        <a href="https://circls.org/partnerships-for-change-existing-partnership-trends-in-the-circls-community" target="_blank">Partnerships for Change: Existing Partnership Trends in the CIRCLS Community</a>
+        <a href="https://circls.org/unveiling-the-value-of-exploration-analysis-findings" target="_blank">Unveiling the Value of Exploration: Insights from NSF-Funded Research on Emerging Technologies for Teaching and Learning</a>
+        <a href="https://circls.org/educatorcircls/humanizing-ai-research-in-education-by-broadening-community-engagement" target="_blank">Blog: Humanizing AI Research in Education by Broadening Community Engagement</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ PROJECTS ════════════════ -->
+<div id="page-projects" class="page">
+  <div data-nav-theme="dark" style="background:#000;min-height:100vh;padding-top:var(--nav)">
+    <div style="max-width:1160px;margin:0 auto;padding:3rem 2rem 1.5rem">
+      <div class="sec-header"><h2 class="sec-title" style="color:#fff">Projects</h2></div>
+      <p style="font-family:var(--font);font-size:1rem;color:rgba(255,255,255,.55);max-width:720px;margin-bottom:1.5rem">Current lab projects, Dr. Mallavarapu's legacy work, and other lab-adjacent efforts — click any project to explore it.</p>
+    </div>
+    <div id="proj-field-wrap">
+      <canvas id="proj-canvas"></canvas>
+      <canvas id="proj-watermark" style="position:absolute;top:0;left:0;width:100%;height:100%;display:block;pointer-events:none;mix-blend-mode:screen;opacity:.25"></canvas>
+      <canvas id="proj-labels"></canvas>
+      <div class="proj-cat-label" style="top:calc(10% - 110px)">Current Projects</div>
+      <div class="proj-cat-label" style="top:calc(50% - 110px)">Legacy Projects</div>
+      <div class="proj-cat-label" style="top:calc(83% - 110px)">Other</div>
+    </div>
+  </div>
+</div>
+
+<!-- Projects detail overlay (full-screen zoom target) -->
+<div id="proj-detail" class="proj-detail">
+  <button id="proj-close" class="proj-close-btn" aria-label="Close project detail">&times;</button>
+  <div class="proj-detail-inner">
+    <div class="proj-detail-grid">
+      <div class="proj-col-left">
+        <span id="proj-d-badge" class="proj-badge"></span>
+        <h1 id="proj-d-name" class="proj-d-name"></h1>
+        <div id="proj-d-image" class="proj-image-box"></div>
+        <p id="proj-d-desc" class="proj-d-desc"></p>
+      </div>
+      <div class="proj-col-right">
+        <div class="proj-team-label">Team</div>
+        <div id="proj-team-wrap" class="proj-team-wrap"></div>
+        <div id="proj-d-collab"></div>
+        <div id="proj-d-github"></div>
+        <div id="proj-d-pubs"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Team member detail overlay — reuses the Projects detail overlay's clip-path zoom animation and generic card classes -->
+<div id="member-detail" class="proj-detail">
+  <button id="member-close" class="proj-close-btn" aria-label="Close team member detail">&times;</button>
+  <div class="proj-detail-inner">
+    <div class="proj-detail-grid">
+      <div>
+        <span id="mem-d-badge" class="proj-badge lab"></span>
+        <h1 id="mem-d-name" class="proj-d-name"></h1>
+        <div id="mem-d-image" class="proj-image-box" style="height:340px"></div>
+        <p id="mem-d-bio" class="proj-d-desc"></p>
+      </div>
+      <div>
+        <div id="mem-d-skills"></div>
+        <div id="mem-d-interests"></div>
+        <div id="mem-d-projdesc"></div>
+        <div id="mem-d-education"></div>
+        <div id="mem-d-links"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ PUBLICATIONS ════════════════ -->
+<div id="page-publications" class="page">
+  <div class="pub-timeline-layout">
+    <div class="ptl-left">
+      <div id="pub-canvas-wrap">
+        <canvas id="pub-canvas" resize></canvas>
+      </div>
+    </div>
+    <div class="ptl-right">
+      <div class="sec-header"><h2 class="sec-title">Publications</h2></div>
+      <p style="font-family:var(--font);font-size:.95rem;color:var(--mid);margin-bottom:1.5rem">Published research organized by type and year. For questions on any specific publication, feel free to <a href="mailto:amallav@ncsu.edu">send a message</a>.</p>
+      <div style="margin-bottom:2rem"><a href="https://scholar.google.com/citations?user=o4XGBswAAAAJ&hl=en" target="_blank" class="pill">View Google Scholar</a></div>
+      <div class="filter-bar" style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:2.5rem">
+        <button class="filter-btn active" data-filter="all" style="font-family:var(--font);font-size:.68rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--wolf);border:1px solid var(--wolf);border-radius:100px;padding:.35rem .85rem;cursor:pointer">All</button>
+        <button class="filter-btn" data-filter="awards" style="font-family:var(--font);font-size:.68rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--mid);background:transparent;border:1px solid var(--border);border-radius:100px;padding:.35rem .85rem;cursor:pointer">Awards</button>
+        <button class="filter-btn" data-filter="book" style="font-family:var(--font);font-size:.68rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--mid);background:transparent;border:1px solid var(--border);border-radius:100px;padding:.35rem .85rem;cursor:pointer">Book Chapters</button>
+        <button class="filter-btn" data-filter="journal" style="font-family:var(--font);font-size:.68rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--mid);background:transparent;border:1px solid var(--border);border-radius:100px;padding:.35rem .85rem;cursor:pointer">Journals</button>
+        <button class="filter-btn" data-filter="conference" style="font-family:var(--font);font-size:.68rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--mid);background:transparent;border:1px solid var(--border);border-radius:100px;padding:.35rem .85rem;cursor:pointer">Conference</button>
+      </div>
+      <div class="pub-section" data-type="awards">
+        <div class="pub-type">Awards</div>
+        <div style="padding:1rem 1.25rem;border-left:3px solid var(--red);background:var(--red-light);margin-bottom:.75rem;border-radius:0 4px 4px 0"><div style="font-family:var(--font);font-weight:400;font-size:.95rem;color:var(--wolf)">Best Late Breaking Results Paper Award</div><div style="font-family:var(--font);font-size:.72rem;color:var(--mid);margin-top:.25rem">AIED 2025 · "Tell Me Who Your Students Are"</div></div>
+      </div>
+      <div id="pub-all-sorted" style="display:none"></div>
+      <div class="pub-section" data-type="book">
+        <div class="pub-type">Book Chapters</div>
+        <span class="pub-year">2021</span>
+        <div class="pub-entry">Beheshti, E., Lyons, L., Mallavarapu, A., Thompson, W., Wallingford, B., & Uzzo, S. (2021). Co-designing Learning Dashboards for Informal Educators in H. Ba, K. McMillan Culp, and M. Honey (Eds.), <em>Design Make Play for Equity, Inclusion, and Agency</em>, Routledge.</div>
+      </div>
+      <div class="pub-section" data-type="journal">
+        <div class="pub-type">Journal Articles</div>
+        <span class="pub-year">2026</span>
+        <div class="pub-entry">Risha, Z., Mallavarapu, A., Farzan, R., Booth, J., Sondel, B., Walker, E. "A Better Fit: Using Data Roles to Appeal to More Learners and Promote Critical Data Literacy." <em>International Journal of STEM Education</em> (2026). <span class="pub-note">In Press</span></div>
+        <div class="pub-entry">Mallavarapu, A., Nair, S., Middha, L., Dunn, R., Allf, B., Uzzo, S. "A Complex Systems Approach to Modeling Global Patterns of Who Eats Whom from Crowdsourced Data." <em>Complex Systems</em> (2026). <span class="pub-note">Under Review</span></div>
+        <div class="pub-entry">Ameen, M., Shahriar, T., Mallavarapu, A., Jiang, S., Matsuda, N. "Beyond prior knowledge: The predictive role of knowledge-building in Tutor Learning." <em>Behaviormetrika</em> (2026), pp. 1–24. <a href="https://doi.org/10.1007/s41237-026-00294-9" target="_blank">DOI</a></div>
+        <span class="pub-year">2022</span>
+        <div class="pub-entry">Mallavarapu, A., Lyons, L., & Uzzo, S. (2022). Exploring the Utility of Social-Network Derived Collaborative Opportunity Temperature Readings for Informing Design and Research of Large-Group Immersive Learning Environments. <em>Journal of Learning Analytics</em>, 9(1), 53–76. <a href="https://doi.org/10.18608/jla.2022.7419" target="_blank">DOI</a></div>
+        <span class="pub-year">2021</span>
+        <div class="pub-entry">Mallavarapu, A., Uzzo, S., & Lyons, L. (2021). Formative Fugues: Reconceptualizing Formative Feedback for Complex Systems Learning Environments. <em>International Journal of Complexity in Education</em>, 2(2), 4–46.</div>
+        <div class="pub-entry">Lyons, L., & Mallavarapu, A. (2021). Collective Usability: Using Simulation Tools to Explore Embodied Design Challenges in Immersive, Shared Mixed-Reality Experiences. <em>Journal of Educational Technology & Society</em>, 24(2).</div>
+        <span class="pub-year">2015</span>
+        <div class="pub-entry">Mallavarapu, A., Lyons, L., Slattery, B., Shelley, T., Minor, E., & Zellner, M. (2015). Developing Computational Methods to Measure and Track Learners' Spatial Reasoning in an Open-Ended Simulation. <em>Journal of Educational Data Mining</em> 7(2), 49–82.</div>
+      </div>
+      <div class="pub-section" data-type="conference">
+        <div class="pub-type">Conference Papers</div>
+        <span class="pub-year">2025</span>
+        <div class="pub-entry">Mallavarapu, A., Uzzo, S., Vasudeva, N., Dunn, R., Allf, B. "Who Eats Whom: Modeling trophic interaction networks with large-scale, crowdsourced ecological data." <em>COMPLEX NETWORKS 2025</em>. Springer. Dec. 2025.</div>
+        <span class="pub-year">2024</span>
+        <div class="pub-entry">Sehgal, S., Bhavya, B., Chivukula, K., Zhai, C., & Mallavarapu, A. (2024). Exploring AI-powered Multimodal Analogies for Science Education. <em>EDM 2024</em>.</div>
+        <span class="pub-year">2023</span>
+        <div class="pub-entry">Mallavarapu, A., Walker, E., Cassandra, K., Gardner, S., Roschelle, J. & Uzzo, S. (2023). Network based methodology for characterizing interdisciplinary expertise in emerging research. <em>International Conference of Complex Networks and their Applications</em>, Menton, France. Springer.</div>
+        <span class="pub-year">2022</span>
+        <div class="pub-entry">Wen, N., Mallavarapu, A., Biehl, J., Walker, E., & Babichenko, D. (2022). Understanding Barriers of Missing Data in Personal Informatics Systems. <em>PervasiveHealth 2022</em> (pp. 603–618). Springer.</div>
+        <div class="pub-entry">Risha, Z., Mallavarapu, A., Rosta, F., Jaime, B., Dondal, B., & Walker, E. (2022). Proposing a Role-Based Framework for Data Literacy. <em>ICLS 2022</em>. Hiroshima, Japan.</div>
+        <span class="pub-year">2021</span>
+        <div class="pub-entry">Levy-Cohen, R., Mallavarapu, A., Lyons, L., & Uzzo, S. (2021). Studying Shared Regulation in Immersive Learning Environments. <em>CSCL 2021</em> (pp. 100–115).</div>
+        <span class="pub-year">2020</span>
+        <div class="pub-entry">Mallavarapu, A., & Lyons, L. (2020). Exploration Maps, Beyond Top Scores: Designing Formative Feedback for Open-Ended Problems. <em>EDM 2020</em>, 790–795.</div>
+        <div class="pub-entry">Beheshti, E., Lyons, L., Mallavarapu, A., Wallingford, B., & Uzzo, S. (2020). Design Considerations for Data-Driven Dashboards. <em>CHI 2020 Extended Abstracts</em> (pp. 1–9).</div>
+        <span class="pub-year">2019</span>
+        <div class="pub-entry">Mallavarapu, A., Lyons, L., Uzzo, S., Thompson, W., Levy-Cohen, R., & Slattery, B. (2019). Connect-to-Connected Worlds: Piloting a Mobile, Data-Driven Reflection Tool for an Open-Ended Simulation at a Museum. <em>CHI 2019</em> (pp. 1–14). ACM Press.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ TEACHING ════════════════ -->
+<div id="page-teaching" class="page">
+  <div class="wrap">
+    <div class="sec-header"><h2 class="sec-title">Teaching</h2></div>
+    <p style="font-family:var(--font);font-size:.95rem;color:var(--mid);margin-bottom:2rem">Please sign up for courses on the <a href="http://csc.ncsu.edu" target="_blank">department website</a>. For specific questions, feel free to <a href="mailto:amallav@ncsu.edu">send an email</a>.</p>
+    <p style="font-family:var(--font);font-size:.85rem;color:var(--mid);margin-bottom:2rem;background:var(--light);border:1px solid var(--border);border-radius:8px;padding:.75rem 1rem"><strong>Spring 2026 office hours:</strong> By email only. Please email if you need to meet.</p>
+    <div class="course-card">
+      <div class="course-header"><div><div class="course-code">CSC 791</div><div class="course-name">Multimodal Data Analysis</div></div><div class="course-meta">Spring · 2026</div></div>
+      <div class="course-body">Multimodal data analysis is an advanced course that explores how meaning is made across data spanning multiple modalities such as language, visuals, sound, gesture, and digital media. Students engage with leading theories and hands-on methods for analyzing complex, real-world data from social media, videos, scientific images, and interactive platforms.</div>
+    </div>
+    <div class="course-card">
+      <div class="course-header"><div><div class="course-code">CSC 554/791</div><div class="course-name">Human Computer Interface</div></div><div class="course-meta">Fall · 2025</div></div>
+      <div class="course-body">Human-Computer Interaction (HCI) is the study of principles and methods to build effective interactions between computing devices and users. This course introduces theory and practice of developing user interfaces with a particular focus on human-centered methods. Students participate in group projects to design, implement, and evaluate user interfaces.</div>
+    </div>
+    <div class="course-card">
+      <div class="course-header"><div><div class="course-code">CSC 442</div><div class="course-name">Introduction to Data Science</div></div><div class="course-meta">Spring · 2025</div></div>
+      <div class="course-body">Data science has become increasingly important in nearly every industry sector and academic field. This course provides an overview of several foundational topics in data science, including the theory and algorithms underlying these techniques, combining computer science, statistics, and mathematics to extract knowledge from data.</div>
+    </div>
+    <div class="rec-letter">
+      <h3>Recommendation Letters</h3>
+      <p style="font-family:var(--font);font-size:.88rem;color:var(--mid);margin-bottom:1rem">You should have either taken a class with me or worked with me on a project. Note the difference between a letter of reference and a strong letter of reference, which needs specific evidence.</p>
+      <p style="font-family:var(--font);font-size:.88rem;font-weight:400;margin-bottom:.5rem">Please email the following:</p>
+      <ol>
+        <li>A picture of you, to help me remember our interactions.</li>
+        <li>Your UnityID — I can use this to look up your academic record.</li>
+        <li>A list of courses you've taken and grades received. An unofficial transcript is fine; please highlight courses taken with me.</li>
+        <li>A current copy of your resume.</li>
+        <li>Any required forms.</li>
+        <li>A personal statement: why your background is a good match for this opportunity, any exceptional work done in my classes, and specific evidence of your characteristics such as motivation, analytical thought, technical knowledge, creativity, research skills, teamwork, or leadership.</li>
+      </ol>
+      <p style="font-family:var(--font);font-size:.8rem;color:var(--mid);margin-top:1rem">After we've agreed that I will write you a letter, if you haven't heard from me, please contact me a week before the deadline.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ JOIN ════════════════ -->
+<div id="page-join" class="page">
+
+  <div id="join-hero" data-nav-theme="dark">
+    <div id="join-hero-canvas-wrap">
+      <canvas id="join-hero-canvas"></canvas>
+    </div>
+  </div>
+
+  <div class="wrap" id="join-next-section">
+    <p style="font-family:var(--font);font-size:1rem;color:var(--mid);max-width:640px;margin-bottom:3rem;line-height:1.85">We are actively looking for curious, motivated students to join ongoing research at the intersection of computer science, learning sciences, and design.</p>
+    <div class="sec-header"><h3 style="font-family:var(--font);font-size:1.4rem;font-weight:400;color:var(--wolf)">Who We're Looking For</h3></div>
+    <ul class="phd-list" style="background:var(--wolf);border-radius:12px;padding:1.75rem;margin-bottom:3rem;list-style:none">
+      <li>Complex systems problems</li>
+      <li>Visual representations & interactive data visualizations</li>
+      <li>Network science & graph-based data science / ML</li>
+      <li>Multi-modal data science</li>
+      <li>Design of data-driven technology for informal settings</li>
+      <li>Serious games</li>
+      <li>Applied AI in grand challenges</li>
+      <li>Human-AI teaming</li>
+    </ul>
+    <div class="sec-header"><h3 style="font-family:var(--font);font-size:1.4rem;font-weight:400;color:var(--wolf)">What to Expect</h3></div>
+    <p style="font-family:var(--font);font-size:1rem;line-height:1.85;max-width:700px;margin-bottom:3rem">Working in the iEXCEL Lab means joining a collaborative, interdisciplinary team. You'll work on real problems that sit at the intersection of computation, data, and human learning — publishing research, developing technical and communication skills, and contributing to socially meaningful work.</p>
+    <div id="apply-open-btn" role="button" tabindex="0" style="display:inline-block;font-family:var(--font);font-size:.85rem;letter-spacing:.04em;text-transform:uppercase;color:var(--wolf);background:var(--white);border:1px solid var(--border);border-radius:4px;padding:.9rem 1.75rem;cursor:pointer;margin-bottom:6rem">Ready to join us?</div>
+  </div>
+</div>
+
+<!-- Sticky Apply Bar -->
+<div id="sticky-apply" style="display:none;position:fixed;bottom:0;left:0;right:0;z-index:400;background:var(--wolf);align-items:center;justify-content:space-between;padding:.85rem 2rem;border-top:1px solid rgba(255,255,255,.1)">
+  <span style="font-family:var(--font);font-size:.82rem;font-weight:300;color:rgba(255,255,255,.7)">Ready to join the iEXCEL Lab?</span>
+  <button onclick="window.openApplyModal()" style="font-family:var(--font);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--red);border:none;border-radius:3px;padding:.45rem 1.1rem;cursor:pointer">Apply Now</button>
+</div>
+
+<!-- Apply Modal (bloby organic-edge modal, reuses body-scroll-lock technique from openProject) -->
+<div id="apply-modal-backdrop" class="apply-modal-backdrop">
+  <div class="apply-modal">
+    <button id="apply-modal-close" class="proj-close-btn" style="position:absolute;top:1rem;right:1rem" aria-label="Close apply form">&times;</button>
+    <h2 style="font-family:var(--font);font-size:2rem;font-weight:400;margin-bottom:.5rem">Apply</h2>
+    <p style="font-family:var(--font);font-size:.95rem;color:var(--mid);line-height:1.8;margin-bottom:2rem">Send a message to get in touch. In your email, please include two papers you liked most from the publication list and explain each paper's main thesis in your own words.</p>
+    <div style="display:flex;flex-direction:column;gap:1rem">
+      <input type="text" placeholder="Your name" style="font-family:var(--font);font-size:.95rem;border:1px solid var(--border);border-radius:4px;padding:.75rem 1rem;background:var(--white);width:100%;outline:none">
+      <input type="email" placeholder="Your email address" style="font-family:var(--font);font-size:.95rem;border:1px solid var(--border);border-radius:4px;padding:.75rem 1rem;background:var(--white);width:100%;outline:none">
+      <textarea rows="6" placeholder="Introduce yourself, describe your background, and tell us which project(s) interest you most..." style="font-family:var(--font);font-size:.95rem;border:1px solid var(--border);border-radius:4px;padding:.75rem 1rem;background:var(--white);width:100%;outline:none;resize:vertical"></textarea>
+      <!-- TODO: swap mailto for a real form-submission endpoint once one exists -->
+      <a href="mailto:amallav@ncsu.edu" style="font-family:var(--font);font-size:.85rem;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--wolf);border-radius:4px;padding:.85rem 1.5rem;text-decoration:none;text-align:center;display:block;transition:background var(--t-fast)">Send via Email</a>
+    </div>
+    <p style="font-family:var(--font);font-size:.72rem;color:var(--mid);margin-top:1rem">Clicking will open your email client pre-filled to <a href="mailto:amallav@ncsu.edu">amallav@ncsu.edu</a></p>
+  </div>
+</div>
+
+<footer data-nav-theme="dark">
+  <div>
+    <div class="fn">Dr. Aditi Mallavarapu</div>
+    <div style="font-family:var(--font);font-weight:300;margin-top:.25rem">Assistant Professor · Computer Science · NC State University</div>
+  </div>
+  <div style="text-align:right;line-height:2;font-family:var(--font)">
+    <div><a href="mailto:amallav@ncsu.edu">amallav@ncsu.edu</a> · +1 (919) 513-7798</div>
+    <div><a href="https://sites.google.com/ncsu.edu/draditimallavarapu" target="_blank">Original Google Site</a> · <a href="https://www.csc.ncsu.edu/people/amallav" target="_blank">NC State Faculty Page</a></div>
+  </div>
+</footer>
+
+<!-- ════════════════ METABALL SCRIPT (DO NOT MODIFY) ════════════════ -->
+<script>
+(function() {
+window.addEventListener('load', function() {
+
+var wrap       = document.getElementById('hero-canvas-wrap');
+var blobCanvas = document.getElementById('hero-canvas');
+var labelCanvas = document.createElement('canvas');
+labelCanvas.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none';
+wrap.appendChild(labelCanvas);
+
+var bctx = blobCanvas.getContext('2d');
+var lctx = labelCanvas.getContext('2d');
+
+// Dedicated wordmark canvas — CSS blur only, sits between blob and label canvases
+var wmCanvas = document.createElement('canvas');
+wmCanvas.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;will-change:transform';
+wrap.insertBefore(wmCanvas, labelCanvas);
+window.wmCanvas = wmCanvas;
+var wmCtx = wmCanvas.getContext('2d');
+
+// Load hero background image
+var heroImage = new Image();
+heroImage.src = 'Assets/iExcel Hero Background.png';
+
+blobCanvas.style.filter = 'blur(14px) contrast(18)';
+
+function resize() {
+  var w = wrap.offsetWidth, h = wrap.offsetHeight;
+  blobCanvas.width  = w; blobCanvas.height  = h;
+  labelCanvas.width = w; labelCanvas.height = h;
+  wmCanvas.width    = w; wmCanvas.height    = h;
+}
+resize();
+window.addEventListener('resize', resize);
+
+var nodeData = [
+  { label:'iExcel Lab',   page:null,           r:123, fx:0.50, fy:0.50, isBio:true },
+  { label:'Lab',          page:'lab',          r:79,  fx:0.33, fy:0.34 },
+  { label:'Projects',     page:'projects',     r:77,  fx:0.67, fy:0.32 },
+  { label:'Publications', page:'publications', r:75,  fx:0.26, fy:0.56 },
+  { label:'Teaching',     page:'teaching',     r:74,  fx:0.74, fy:0.54 },
+  { label:'Join',         page:'join',         r:61,  fx:0.50, fy:0.74 },
+  { label:'News',         page:null, isNews:true, r:63,  fx:0.37, fy:0.70 },
+  { label:'CV',           page:null,           r:59,  fx:0.63, fy:0.71, isCV:true },
+];
+
+var balls = nodeData.map(function(nd) {
+  return {
+    nd: nd, x:0, y:0, bx:0, by:0, r:nd.r,
+    phase: Math.random() * Math.PI * 2,
+    speed: 0.20 + Math.random() * 0.2,
+    ax: (Math.random() - 0.5) * 2,
+    ay: (Math.random() - 0.5) * 2,
+  };
+});
+
+var mouse    = { x: -999, y: -999 };
+var CURSOR_R = 36;
+var hoveredBall = null;
+var time = 0;
+
+// Perf: this canvas is full-viewport blur(14px)+contrast(18), the single most expensive
+// paint operation on the page — skip the redraw work (not just the CSS, the JS math+fill
+// too) once the hero scrolls out of view or the tab is backgrounded. Still reschedules a
+// cheap check every frame so it resumes instantly, no visible jump, since `time` simply
+// doesn't advance while paused. prefers-reduced-motion zeroes the float wobble instead of
+// fully freezing, so the merge/label reveal still renders, just without the motion.
+var heroVisible = true;
+var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(function(entries) { heroVisible = entries[0].isIntersecting; }).observe(wrap);
+}
+
+function frame() {
+  if (!heroVisible || document.hidden) { requestAnimationFrame(frame); return; }
+  time += 0.016;
+  var W = blobCanvas.width, H = blobCanvas.height;
+  var scale = Math.min(W, H) / 700;
+
+  for (var i = 0; i < balls.length; i++) {
+    var b = balls[i];
+    b.bx = b.nd.fx * W; b.by = b.nd.fy * H;
+    var t = time * b.speed + b.phase;
+    var amp = reduceMotion ? 0 : 15 + 50 * (0.5 + 0.5 * Math.sin(time * 0.18 + b.phase * 0.5));
+    b.x = b.bx + Math.sin(t)        * b.ax * amp;
+    b.y = b.by + Math.cos(t * 1.27) * b.ay * amp;
+  }
+
+  hoveredBall = null;
+  for (var i = 0; i < balls.length; i++) {
+    var dx = mouse.x - balls[i].x, dy = mouse.y - balls[i].y;
+    if (Math.sqrt(dx*dx + dy*dy) < balls[i].nd.r * scale + 10) { hoveredBall = balls[i]; break; }
+  }
+
+  bctx.fillStyle = '#000000';
+  bctx.fillRect(0, 0, W, H);
+
+  for (var i = 0; i < balls.length; i++) {
+    var b = balls[i];
+    bctx.beginPath();
+    bctx.arc(b.x, b.y, b.nd.r * scale, 0, Math.PI * 2);
+    bctx.fillStyle = (b === hoveredBall) ? '#cc0000' : '#ffffff';
+    bctx.fill();
+  }
+
+  if (mouse.x >= 0) {
+    var heroEdge = Math.min(mouse.x, W - mouse.x, mouse.y, H - mouse.y);
+    var heroCR = CURSOR_R * scale * Math.max(0, Math.min(1, heroEdge / 80));
+    if (heroCR > 0) {
+      bctx.beginPath();
+      bctx.arc(mouse.x, mouse.y, heroCR, 0, Math.PI * 2);
+      bctx.fillStyle = hoveredBall ? '#cc0000' : '#ffffff';
+      bctx.fill();
+    }
+  }
+
+  lctx.clearRect(0, 0, W, H);
+
+  // ── iEXCEL Hero Background Image ──
+  wmCtx.clearRect(0, 0, W, H);
+  wmCtx.save();
+  if (heroImage && heroImage.complete) {
+    var imgWidth = heroImage.naturalWidth;
+    var imgHeight = heroImage.naturalHeight;
+    var imgAspect = imgWidth / imgHeight;
+    var canvasAspect = W / H;
+    
+    var drawWidth, drawHeight, offsetX, offsetY;
+    
+    if (imgAspect > canvasAspect) {
+      // Image is wider - scale by height, center horizontally
+      drawHeight = H;
+      drawWidth = H * imgAspect;
+      offsetX = (W - drawWidth) / 2;
+      offsetY = 0;
+    } else {
+      // Image is taller - scale by width, center vertically
+      drawWidth = W;
+      drawHeight = W / imgAspect;
+      offsetX = 0;
+      offsetY = (H - drawHeight) / 2;
+    }
+    
+    wmCtx.drawImage(heroImage, offsetX, offsetY, drawWidth, drawHeight);
+  }
+  wmCtx.restore();
+  for (var i = 0; i < balls.length; i++) {
+    var b = balls[i], nd = b.nd;
+    var fontSize = Math.round((nd.isBio ? 20 : 16) * scale);
+    lctx.save();
+    lctx.font = '500 ' + fontSize + 'px "OpenSauceSans","Helvetica Neue",sans-serif';
+    lctx.letterSpacing = (-0.03 * fontSize).toFixed(1) + 'px';
+    lctx.textAlign    = 'center';
+    lctx.textBaseline = 'middle';
+    lctx.fillStyle = (b === hoveredBall) ? '#ffffff' : '#000000';
+    lctx.fillText(nd.label, b.x, b.y);
+    lctx.restore();
+  }
+
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+wrap.addEventListener('mousemove', function(e) {
+  var rect = wrap.getBoundingClientRect();
+  mouse.x = e.clientX - rect.left;
+  mouse.y = e.clientY - rect.top;
+  wrap.style.cursor = hoveredBall ? 'pointer' : 'none';
+});
+wrap.addEventListener('mouseleave', function() {
+  mouse.x = -999; mouse.y = -999;
+  wrap.style.cursor = 'none';
+});
+wrap.addEventListener('click', function() {
+  if (!hoveredBall) return;
+  var nd = hoveredBall.nd;
+  if (nd.isCV) window.open('https://drive.google.com/file/d/1psiIs4QJ6cD6wMEkKoBw5WPuFls7eYLB/view', '_blank');
+  else if (nd.isNews) document.getElementById('home-news').scrollIntoView({ behavior: 'smooth' });
+  else if (nd.page) window.go(nd.page);
+});
+
+}); // end load
+})();
+</script>
+
+<!-- ════════════════ NAVIGATION + INTERACTIONS ════════════════ -->
+<script>
+// Custom cursor dot position tracking
+(function() {
+  var old = document.getElementById('cursor');
+  document.addEventListener('mousemove', function(e) {
+    if (old) { old.style.left = e.clientX + 'px'; old.style.top = e.clientY + 'px'; }
+  });
+})();
+
+// Nav theme — switches on-dark/on-light based on what's under the bar
+function updateNavTheme() {
+  var nav = document.getElementById('main-nav');
+  if (!nav) return;
+  var navBottom = nav.getBoundingClientRect().bottom;
+  var dark = false;
+  document.querySelectorAll('[data-nav-theme="dark"]').forEach(function(el) {
+    var r = el.getBoundingClientRect();
+    if (r.top < navBottom && r.bottom > 0) dark = true;
+  });
+  nav.classList.toggle('on-dark', dark);
+  nav.classList.toggle('on-light', !dark);
+}
+// Perf: scroll listener registration moved below updateHeroParallax — both are now driven
+// by one shared rAF-coalesced 'scroll' handler instead of two independent, unthrottled ones.
+
+// Page navigation
+var _navigatingFromHistory = false;
+function go(page) {
+  document.querySelectorAll('.page').forEach(function(p) { p.classList.remove('active'); });
+  document.querySelectorAll('.nav-link').forEach(function(l) { l.classList.remove('active'); });
+  var target = document.getElementById('page-' + page);
+  if (target) target.classList.add('active');
+  var link = document.querySelector('[data-page="' + page + '"]');
+  if (link) link.classList.add('active');
+  window.scrollTo(0, 0);
+  updateNavTheme();
+  // Sticky apply bar
+  var sa = document.getElementById('sticky-apply');
+  if (sa) sa.style.display = (page === 'join') ? 'flex' : 'none';
+
+  if (!_navigatingFromHistory) {
+    history.pushState({ page: page }, '', '#' + page);
+  }
+
+  // The hero canvas (frozen script) only measures its own size once, on window 'load' — if
+  // that happened while Home was hidden (e.g. a refresh landed on a different deep-linked
+  // page), its canvas buffer gets stuck at 0x0 forever, since it has no per-frame fallback
+  // to re-measure like the other canvases do. It does listen for window 'resize' though, so
+  // dispatching one here re-triggers its own resize() with the now-correct, visible size —
+  // without touching the frozen script itself.
+  if (page === 'home') {
+    window.dispatchEvent(new Event('resize'));
+  }
+}
+window.go = go;
+
+// Perf: run fn the first time `page` becomes active (immediately if it already is). Used to
+// defer each page's background-image Image() fetches until that page is actually visited,
+// instead of every page's assets downloading eagerly on initial load regardless of whether
+// the visitor ever navigates there. Wraps window.go lazily (only once, on first use) and
+// composes safely with the other window.go wrappers added later in the file, since each of
+// those also calls through to the previous version rather than replacing it outright.
+window._onFirstVisit = (function() {
+  var callbacks = {};
+  var wrapped = false;
+  function ensureWrap() {
+    if (wrapped) return;
+    wrapped = true;
+    var _go = window.go;
+    window.go = function(page) {
+      _go(page);
+      var fns = callbacks[page];
+      if (fns) { delete callbacks[page]; fns.forEach(function(fn) { fn(); }); }
+    };
+  }
+  return function(page, fn) {
+    var pageEl = document.getElementById('page-' + page);
+    if (pageEl && pageEl.classList.contains('active')) { fn(); return; }
+    ensureWrap();
+    (callbacks[page] = callbacks[page] || []).push(fn);
+  };
+})();
+
+// Browser Back/Forward: restore whichever page the history entry points to. Routed through
+// window.go (not the base go directly) so any wrappers layered on top — the hero-click reveal,
+// the project-detail-panel close — still run; the reveal wrapper only animates when it has a
+// queued click point, so a plain Back/Forward press just switches pages instantly, as expected.
+window.addEventListener('popstate', function(e) {
+  var page = (e.state && e.state.page) || (location.hash ? location.hash.slice(1) : 'home');
+  if (!document.getElementById('page-' + page)) page = 'home';
+  _navigatingFromHistory = true;
+  window.go(page);
+  _navigatingFromHistory = false;
+});
+
+// Deep link / refresh: land on whatever page the URL hash names instead of always Home.
+(function() {
+  var initial = location.hash ? location.hash.slice(1) : '';
+  if (initial && initial !== 'home' && document.getElementById('page-' + initial)) {
+    _navigatingFromHistory = true;
+    window.go(initial);
+    _navigatingFromHistory = false;
+    history.replaceState({ page: initial }, '', '#' + initial);
+  } else {
+    history.replaceState({ page: 'home' }, '', location.pathname + location.search);
+  }
+})();
+
+// Parallax on hero + back-to-top visibility
+function updateHeroParallax() {
+  if (!document.getElementById('page-home').classList.contains('active')) return;
+  var y = window.scrollY;
+  var bl = document.getElementById('hero-blurb');
+  var sh = document.getElementById('hero-scroll-hint');
+  var btt = document.getElementById('back-to-top');
+  // Perf: read the footer's rect first, before any style writes below — reading it last (as
+  // this used to) forced the browser to flush the styles just written and recompute layout
+  // synchronously, on every single scroll event.
+  var footer = document.querySelector('footer');
+  var fRect = footer ? footer.getBoundingClientRect() : null;
+
+  if (bl) {
+    bl.style.transform = 'translateY(' + (y * 0.35) + 'px)';
+    bl.style.opacity = Math.max(0, 1 - y / 180);
+  }
+  if (window.wmCanvas) {
+    window.wmCanvas.style.transform = 'translateY(' + (y * 0.15) + 'px)';
+  }
+  if (sh) sh.style.opacity = Math.max(0, 1 - y / 180);
+  if (btt) {
+    if (y > 300) btt.classList.add('vis');
+    else btt.classList.remove('vis');
+    if (fRect) {
+      var gap = 64;
+      if (fRect.top < window.innerHeight) {
+        btt.style.bottom = (window.innerHeight - fRect.top + gap) + 'px';
+      } else {
+        btt.style.bottom = '5rem';
+      }
+    }
+  }
+}
+
+// Perf: updateNavTheme and updateHeroParallax both used to run on every raw 'scroll' event —
+// on a fast trackpad or high-refresh display that's often several times per animation frame,
+// each doing multiple getBoundingClientRect() reads. Coalesce both into a single rAF-scheduled
+// pass per frame instead.
+var scrollScheduled = false;
+window.addEventListener('scroll', function() {
+  if (scrollScheduled) return;
+  scrollScheduled = true;
+  requestAnimationFrame(function() {
+    scrollScheduled = false;
+    updateNavTheme();
+    updateHeroParallax();
+  });
+}, { passive: true });
+
+document.getElementById('back-to-top').addEventListener('click', function() {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+// Publications filter
+window.blobMorphFilter = function(btn) {
+  btn.classList.remove('morphing');
+  void btn.offsetWidth;
+  btn.classList.add('morphing');
+};
+
+document.querySelectorAll('.filter-btn').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    window.blobMorphFilter(this);
+    var f = this.dataset.filter;
+    document.querySelectorAll('.filter-btn').forEach(function(b) {
+      b.style.background = 'transparent';
+      b.style.color = 'var(--mid)';
+      b.style.borderColor = 'var(--border)';
+    });
+    this.style.background = 'var(--wolf)';
+    this.style.color = '#fff';
+    this.style.borderColor = 'var(--wolf)';
+    var allSorted = document.getElementById('pub-all-sorted');
+    if (allSorted) allSorted.style.display = (f === 'all') ? 'block' : 'none';
+    document.querySelectorAll('.pub-section').forEach(function(s) {
+      var show = (f === 'all' && s.dataset.type === 'awards') ||
+                 (f !== 'all' && s.dataset.type === f);
+      s.style.display = show ? 'block' : 'none';
+    });
+  });
+});
+
+
+// ════════════════ NEWS TIMELINE — DOM BUILD (Paper.js canvas in paperscript below) ════════════════
+(function() {
+var timelineData = [
+  { category:'EVT', date:'Apr 2026', text:'Sairaj Gunda presents his work on game design for AMR awareness at the NC State Grand Challenges Scholar program.' },
+  { category:'EVT', date:'Apr 2026', text:'Ory Wickizer presents at the <a href="https://grad.ncsu.edu/students/signature-events/symposium/" target="_blank">19th Annual NC State Graduate Student Research Symposium</a> on AMR-awareness game design.' },
+  { category:'EVT', date:'Apr 2026', text:'Dr. Mallavarapu, Bipin Gowda, and Mokshagna Kadiyala demo the <a href="https://news.ncsu.edu/2025/04/for-all-the-marbles/" target="_blank">who-eats-whom game at Marbles Museum</a> during the reverse science fair.' },
+  { category:'EVT', date:'Apr 2026', text:'Dr. Mallavarapu serves as keynote speaker for a middle school engagement event at NC State University.' },
+  { category:'PUB', date:'Feb 2026', text:'Three AIED 2026 papers submitted with Dr. Schroeder and Dr. Matsuda.' },
+  { category:'PUB', date:'Feb 2026', text:'MS students Lavanya Middha and Surabhi Nair submit their first publication to the Complex Systems Journal.' },
+  { category:'EVT', date:'Feb 2026', text:'Dr. Mallavarapu led a <a href="https://www.linkedin.com/posts/sidthakur-onehealth_onehealth-antimicrobialresistance-activity-7431700420613492736-AMqR" target="_blank">design session with AMR expert scientists</a>.' },
+  { category:'AWD', date:'Feb 2026', text:'Ashwin Mahesh, Petr Shevrev, Mokshagna Kadiyala, and Neelesh Yaddanapudi awarded the College of Engineering REU.' },
+  { category:'AWD', date:'Jan 2026', text:'Sairaj Gunda awarded the NC State University Grand Challenges Scholar award.' },
+  { category:'PPL', date:'Jan 2026', text:'New undergraduate researchers: Justin Huang, Ashwin Mahesh, Adam Biscoe, Maithili Bhoop, Carmella Holloway, Petr Shevrev, Mokshagna Kadiyala, and Neelesh Yaddanapudi join the lab.' },
+  { category:'PPL', date:'Jan 2026', text:'New masters students: Bipin Gowda, Gaurav Sheth, Yaswant Baddi, Dharani Guda, and Ananya Patankar join the lab.' },
+  { category:'AWD', date:'Jan 2026', text:'Dr. Mallavarapu awarded the seed grant for the NC State <a href="https://arts.ncsu.edu/about/art-science/" target="_blank">Art + Science Initiative</a>.' },
+  { category:'TCH', date:'Jan 2026', text:'Dr. Mallavarapu teaches CSC 791: Multimodal Data Analysis.' },
+  { category:'PPL', date:'Dec 2025', text:'Trisha Gite and Nikhil Vasudeva graduate with computer science undergraduate degrees.' },
+  { category:'EVT', date:'Oct 2025', text:'Dr. Mallavarapu and the Futurescape team conducted 6 game sessions with ENV 101 classes.' },
+  { category:'PUB', date:'Oct 2025', text:'PhD student Stephen Liu and undergraduate student Trisha Gite <a href="https://drive.google.com/file/d/1GGAx9RvOibXm4DThQHIy2n6addInOeaV/view" target="_blank">presented a poster</a> at the COE Applied AI Symposium.' },
+  { category:'PUB', date:'Oct 2025', text:'Ecological network science paper with Dr. Uzzo, Dr. Dunn, and Dr. Allf accepted to Complex Systems and its Application (2025).' },
+  { category:'AWD', date:'Oct 2025', text:'Awarded <a href="https://provost.ncsu.edu/global-one-health-academy/2025/10/17/announcing-the-gcap-food-water-interface-seed-grant-awardees/" target="_blank">seed grant</a> with Dr. Sanders, Dr. Jhala, and Dr. Chi to design an interactive AMR game.' },
+  { category:'AWD', date:'Oct 2025', text:'Dr. Mallavarapu and Dr. Matsuda awarded ETF fund to support teaching the HCI class.' },
+  { category:'EVT', date:'Sep 2025', text:'Dr. Mallavarapu presented her work on interdisciplinary mapping in PSI to PSI leadership.' },
+  { category:'AWD', date:'Aug 2025', text:'Trisha Gite awarded the PI-SEUS undergraduate research scholarship.' },
+  { category:'AWD', date:'Jul 2025', text:'Paper "Tell Me Who Your Students Are" <a href="https://csc.ncsu.edu/2025/08/matsuda-and-mallavarapu-receive-best-late-breaking-results-paper-award/" target="_blank">won Best Late Breaking Work Paper award</a> at AIED 2025.' },
+  { category:'TCH', date:'Aug 2025', text:'Dr. Mallavarapu teaches CSC 554/791: Human Computer Interaction.' },
+  { category:'TCH', date:'Jan 2025', text:'Dr. Mallavarapu teaches CSC 442: Introduction to Data Science.' },
+  { category:'AWD', date:'Aug 2024', text:'Dr. Mallavarapu joins NC State University as an Assistant Professor in Computer Science.' }
+];
+
+// Group by unique month-year
+var seenDates = [], groups = [];
+timelineData.forEach(function(item) {
+  var idx = seenDates.indexOf(item.date);
+  if (idx === -1) {
+    idx = seenDates.length;
+    seenDates.push(item.date);
+    groups.push({ date: item.date, items: [], itemEls: [] });
+  }
+  groups[idx].items.push(item);
+});
+
+var CAT_LABELS = {EVT:'Event',PUB:'Publication',AWD:'Award',PPL:'People',TCH:'Teaching'};
+var leftCol = document.getElementById('ntl-left');
+var ntlItems = [];
+groups.forEach(function(group) {
+  group.items.forEach(function(item) {
+    var el = document.createElement('div');
+    el.className = 'ntl-item sr';
+    el.innerHTML =
+      '<div class="ntl-date-row"><span class="ntl-date">' + item.date + '</span><span class="ntl-dot">&middot;</span><span class="ntl-cat">' + (CAT_LABELS[item.category] || item.category) + '</span></div>' +
+      '<p class="ntl-text">' + item.text + '</p>';
+    leftCol.appendChild(el);
+    group.itemEls.push(el);
+    ntlItems.push(el);
+  });
+});
+
+window._ntlGroups = groups;
+
+if (!window.matchMedia('(prefers-reduced-motion:reduce)').matches) {
+  var io = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) {
+      if (e.isIntersecting) { e.target.classList.add('sr-vis'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+  ntlItems.forEach(function(el) { io.observe(el); });
+}
+})();
+</script>
+
+<!-- ════════════════ LAB LINKS MINI METABALLS ════════════════ -->
+<script>
+(function() {
+var blobC  = document.getElementById('lab-links-blob');
+var labelC = document.getElementById('lab-links-labels');
+if (!blobC || !labelC) return;
+
+blobC.style.filter = 'blur(10px) contrast(20)';
+
+var labLinks = [
+  { label:'Faculty',  r:58, url:'https://www.csc.ncsu.edu/people/amallav',                                     fx:0.28, fy:0.26 },
+  { label:'Scholar',  r:48, url:'https://scholar.google.com/citations?user=o4XGBswAAAAJ&hl=en',                fx:0.72, fy:0.26 },
+  { label:'LinkedIn', r:54, url:'https://www.linkedin.com/in/aditi-mallavarapu1a691658/',                       fx:0.28, fy:0.74 },
+  { label:'CV',       r:44, url:'https://drive.google.com/file/d/1psiIs4QJ6cD6wMEkKoBw5WPuFls7eYLB/view',     fx:0.72, fy:0.74 },
+];
+
+var lbBalls = labLinks.map(function(ln) {
+  return {
+    ln: ln, x: 0, y: 0, r: ln.r,
+    phase: Math.random() * Math.PI * 2,
+    speed: 0.28 + Math.random() * 0.22,
+    ax: (Math.random() - 0.5) * 2,
+    ay: (Math.random() - 0.5) * 2,
+  };
+});
+
+var lbMouse = { x: -999, y: -999 };
+var lbHovered = null;
+var lbTime = 0;
+var lbReduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function lbResize() {
+  var wrap = document.getElementById('lab-mini-wrap');
+  if (!wrap) return;
+  blobC.width  = wrap.offsetWidth;  blobC.height  = wrap.offsetHeight;
+  labelC.width = wrap.offsetWidth;  labelC.height = wrap.offsetHeight;
+}
+
+function lbFrame() {
+  if (!document.getElementById('page-lab').classList.contains('active')) {
+    requestAnimationFrame(lbFrame); return;
+  }
+  if (!lbReduceMotion) lbTime += 0.016;
+  var W = blobC.width, H = blobC.height;
+  if (!W || !H) { lbResize(); requestAnimationFrame(lbFrame); return; }
+
+  for (var i = 0; i < lbBalls.length; i++) {
+    var b = lbBalls[i];
+    var bx = b.ln.fx * W, by = b.ln.fy * H;
+    var t  = lbTime * b.speed + b.phase;
+    var amp = 14 + 22 * (0.5 + 0.5 * Math.sin(lbTime * 0.25 + b.phase * 0.5));
+    b.x = bx + Math.sin(t)        * b.ax * amp;
+    b.y = by + Math.cos(t * 1.27) * b.ay * amp;
+  }
+
+  lbHovered = null;
+  for (var i = 0; i < lbBalls.length; i++) {
+    var dx = lbMouse.x - lbBalls[i].x, dy = lbMouse.y - lbBalls[i].y;
+    if (Math.sqrt(dx*dx + dy*dy) < lbBalls[i].r + 10) { lbHovered = lbBalls[i]; break; }
+  }
+
+  var bctx = blobC.getContext('2d');
+  bctx.fillStyle = '#fff';
+  bctx.fillRect(0, 0, W, H);
+  for (var i = 0; i < lbBalls.length; i++) {
+    var b = lbBalls[i];
+    bctx.beginPath();
+    bctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+    bctx.fillStyle = (b === lbHovered) ? '#cc0000' : '#000';
+    bctx.fill();
+  }
+  if (lbMouse.x >= 0) {
+    var lbEdge = Math.min(lbMouse.x, W - lbMouse.x, lbMouse.y, H - lbMouse.y);
+    var lbCR = 36 * Math.max(0, Math.min(1, lbEdge / 60));
+    if (lbCR > 0) {
+      bctx.beginPath();
+      bctx.arc(lbMouse.x, lbMouse.y, lbCR, 0, Math.PI * 2);
+      bctx.fillStyle = lbHovered ? '#cc0000' : '#000';
+      bctx.fill();
+    }
+  }
+
+  var lctx = labelC.getContext('2d');
+  lctx.clearRect(0, 0, W, H);
+  lctx.textAlign = 'center';
+  lctx.textBaseline = 'middle';
+  for (var i = 0; i < lbBalls.length; i++) {
+    var b = lbBalls[i];
+    lctx.font = '500 ' + Math.round(b.r * 0.28) + 'px "OpenSauceSans","Helvetica Neue",sans-serif';
+    lctx.fillStyle = '#fff';
+    lctx.fillText(b.ln.label, b.x, b.y);
+  }
+
+  requestAnimationFrame(lbFrame);
+}
+
+var lbWrap = document.getElementById('lab-mini-wrap');
+lbWrap.addEventListener('mousemove', function(e) {
+  var rect = lbWrap.getBoundingClientRect();
+  lbMouse.x = e.clientX - rect.left;
+  lbMouse.y = e.clientY - rect.top;
+  lbWrap.style.cursor = lbHovered ? 'pointer' : 'none';
+});
+lbWrap.addEventListener('mouseleave', function() {
+  lbMouse.x = -999; lbMouse.y = -999;
+  lbWrap.style.cursor = 'default';
+});
+lbWrap.addEventListener('click', function() {
+  if (lbHovered) window.open(lbHovered.ln.url, '_blank');
+});
+
+lbResize();
+window.addEventListener('resize', lbResize);
+requestAnimationFrame(lbFrame);
+})();
+</script>
+
+<!-- ════════════════ PROFESSOR BLOB PHOTO ════════════════ -->
+<script>
+(function() {
+var canvas = document.getElementById('prof-blob-canvas');
+if (!canvas) return;
+var ctx = canvas.getContext('2d');
+
+var profImg = new Image();
+window._onFirstVisit('lab', function() { profImg.src = 'Assets/Dr. Aditi Profile Pic.jpg'; });
+
+var blobT = 0;
+var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function animBlob() {
+  // Perf: this loop never checked page visibility before — it redrew every frame forever,
+  // even on every other page and even scrolled off Lab. Pause while Lab isn't active.
+  if (!document.getElementById('page-lab').classList.contains('active')) {
+    requestAnimationFrame(animBlob); return;
+  }
+  if (!reduceMotion) blobT += 0.008;
+  var W = canvas.offsetWidth  || 280;
+  var H = canvas.offsetHeight || 300;
+  if (canvas.width !== W || canvas.height !== H) {
+    canvas.width = W; canvas.height = H;
+  }
+  ctx.clearRect(0, 0, W, H);
+
+  var cx = W / 2 + Math.sin(blobT * 0.3) * 4;
+  var cy = H / 2 + Math.cos(blobT * 0.25) * 5;
+  var r  = Math.min(W, H) * 0.40;
+
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(cx, cy, r, 0, Math.PI * 2);
+  ctx.clip();
+
+  if (profImg.complete && profImg.naturalWidth > 0) {
+    var scale = Math.max(W / profImg.naturalWidth, H / profImg.naturalHeight);
+    var iw = profImg.naturalWidth * scale;
+    var ih = profImg.naturalHeight * scale;
+    ctx.drawImage(profImg, (W - iw) / 2, (H - ih) / 2 + H * 0.10, iw, ih);
+  } else {
+    var grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, r * 1.3);
+    grad.addColorStop(0, '#f0ede8');
+    grad.addColorStop(1, '#dbd8d2');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#b0aba4';
+    ctx.font = '300 13px "OpenSauceSans","Helvetica Neue",sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('Photo', cx, cy);
+  }
+  ctx.restore();
+
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(cx, cy, r, 0, Math.PI * 2);
+  ctx.strokeStyle = 'rgba(0,0,0,0.09)';
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+  ctx.restore();
+
+  requestAnimationFrame(animBlob);
+}
+
+animBlob();
+})();
+</script>
+
+<!-- ════════════════ TEAM METABALLS (rotation-in-circle, reusable via window._buildOrbit) ════════════════ -->
+<script>
+(function() {
+
+function buildOrbit(def) {
+  var wrap   = document.getElementById(def.wrapId);
+  var blobC  = document.getElementById(def.blobId);
+  var labelC = document.getElementById(def.labelId);
+  if (!wrap || !blobC || !labelC) return null;
+
+  var BALL_R = def.ballR || 72;
+  var dark = def.dark !== false;
+  var bgFill = dark ? '#000' : '#fff';
+  var ballFill = dark ? '#fff' : '#1a1a1a';
+  var textFill = dark ? '#000' : '#fff';
+  var orbitRx = def.orbitRx || 0.38;
+  var orbitRy = def.orbitRy || 0.28;
+  blobC.style.filter = 'blur(10px) contrast(20)';
+
+  // Multi-band callers (Team page's grad/undergrad rows) pass def.bands directly so both
+  // rows share one canvas/label pair; everyone else gets one implicit full-height band.
+  var bands = def.bands || [{ y0: 0, y1: 1, orbitDir: def.orbitDir, members: def.members }];
+
+  var balls = [];
+  bands.forEach(function(band) {
+    var n = band.members.length;
+    band.members.forEach(function(name, i) {
+      balls.push({
+        name: name, band: band,
+        initialAngle: (i / n) * Math.PI * 2 - Math.PI / 2,
+        x: 0, y: 0,
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.18 + Math.random() * 0.18,
+        ax:    (Math.random() - 0.5) * 2,
+        ay:    (Math.random() - 0.5) * 2,
+      });
+    });
+  });
+
+  var time = 0;
+  var tmx = -999, tmy = -999;
+  var TEAM_CR = 36;
+  var stopped = false;
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Opt-in per-ball click support (Team page: balls with a matching profile are clickable
+  // and open the member detail overlay; balls with no data underneath stay decorative).
+  var clickable = {};
+  (def.clickableNames || []).forEach(function(n) { clickable[n] = true; });
+  var hoveredBall = null;
+
+  wrap.addEventListener('mousemove', function(e) {
+    var r = wrap.getBoundingClientRect();
+    tmx = e.clientX - r.left;
+    tmy = e.clientY - r.top;
+    if (def.onBallClick) wrap.style.cursor = hoveredBall ? 'pointer' : 'none';
+  });
+  wrap.addEventListener('mouseleave', function() {
+    tmx = -999; tmy = -999;
+    if (def.onBallClick) wrap.style.cursor = 'none';
+  });
+  if (def.onBallClick) {
+    wrap.addEventListener('click', function(e) {
+      if (hoveredBall) def.onBallClick(hoveredBall.name, e.clientX, e.clientY);
+    });
+  }
+
+  function resize() {
+    var W = wrap.offsetWidth;
+    var H = parseInt(wrap.style.height) || wrap.offsetHeight || 560;
+    blobC.width  = W; labelC.width  = W;
+    blobC.height = H; labelC.height = H;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  // Perf: the blur(10px) contrast(20) filter's cost scales with canvas area, and the Team
+  // orbit canvas is large (full-width x 1300px) — redrawing it at 60fps was the main source
+  // of Lab-page jank. The drift is slow enough that 30fps reads identically, so skip every
+  // other tick and double the timestep on the ticks that do draw to keep motion speed the same.
+  var frameSkip = 0;
+  function frame() {
+    if (stopped) return;
+    if (def.isActive && !def.isActive()) {
+      requestAnimationFrame(frame); return;
+    }
+    frameSkip = (frameSkip + 1) % 2;
+    if (frameSkip !== 0) { requestAnimationFrame(frame); return; }
+    var wrapW = wrap.offsetWidth;
+    if (wrapW > 0 && blobC.width !== wrapW) resize();
+    var W = blobC.width, H = blobC.height;
+    if (!W || !H) { requestAnimationFrame(frame); return; }
+    if (!reduceMotion) time += 0.032;
+
+    for (var i = 0; i < balls.length; i++) {
+      var b = balls[i], band = b.band;
+      var bandTop = band.y0 * H, bandH = (band.y1 - band.y0) * H;
+      var oa  = b.initialAngle + time * 0.08 * band.orbitDir;
+      var cx, cy;
+      if (def.bands) {
+        // Orbit radius pinned to the old per-widget scale (content-column width, 560px band
+        // height) rather than the full-bleed W/bandH, so rotation stays as tight as it was
+        // before the canvas grew edge-to-edge — it only shrinks further on narrower viewports.
+        var brx = Math.min(W, 1096) * 0.38, bry = Math.min(bandH, 560) * 0.28;
+        cx = W * 0.5 + Math.cos(oa) * brx;
+        cy = bandTop + bandH * 0.55 + Math.sin(oa) * bry;
+      } else {
+        cx = (0.5 + orbitRx * Math.cos(oa)) * W;
+        cy = (0.5 + orbitRy * Math.sin(oa)) * H;
+      }
+      var t   = time * b.speed + b.phase;
+      var amp = 6 + 14 * (0.5 + 0.5 * Math.sin(time * 0.2 + b.phase * 0.5));
+      b.x = cx + Math.sin(t)        * b.ax * amp;
+      b.y = cy + Math.cos(t * 1.27) * b.ay * amp;
+      b.x = Math.max(BALL_R + 4, Math.min(W - BALL_R - 4, b.x));
+      b.y = Math.max(bandTop + BALL_R + 4, Math.min(bandTop + bandH - BALL_R - 4, b.y));
+    }
+
+    hoveredBall = null;
+    if (def.onBallClick) {
+      for (var i = 0; i < balls.length; i++) {
+        if (!clickable[balls[i].name]) continue;
+        var dx = tmx - balls[i].x, dy = tmy - balls[i].y;
+        if (Math.sqrt(dx * dx + dy * dy) < BALL_R) { hoveredBall = balls[i]; break; }
+      }
+    }
+
+    var bctx = blobC.getContext('2d');
+    bctx.fillStyle = bgFill;
+    bctx.fillRect(0, 0, W, H);
+    for (var i = 0; i < balls.length; i++) {
+      var b = balls[i];
+      bctx.beginPath();
+      bctx.arc(b.x, b.y, BALL_R, 0, Math.PI * 2);
+      bctx.fillStyle = (b === hoveredBall) ? '#cc0000' : ballFill;
+      bctx.fill();
+    }
+
+    if (tmx >= 0 && tmx <= W) {
+      var tmEdge = Math.min(tmx, W - tmx, tmy, H - tmy);
+      var tmCR = TEAM_CR * Math.max(0, Math.min(1, tmEdge / 80));
+      if (tmCR > 0) {
+        bctx.beginPath();
+        bctx.arc(tmx, tmy, tmCR, 0, Math.PI * 2);
+        bctx.fillStyle = hoveredBall ? '#cc0000' : ballFill;
+        bctx.fill();
+      }
+    }
+
+    var lctx = labelC.getContext('2d');
+    lctx.clearRect(0, 0, W, H);
+    lctx.textAlign    = 'center';
+    lctx.textBaseline = 'middle';
+    var fontSize = Math.round(BALL_R * 0.23);
+    lctx.font      = '500 ' + fontSize + 'px "OpenSauceSans","Helvetica Neue",sans-serif';
+    var lh = fontSize * 1.3;
+    for (var i = 0; i < balls.length; i++) {
+      var b      = balls[i];
+      var parts  = b.name.split(' ');
+      var first  = parts[0];
+      var rest   = parts.slice(1).join(' ');
+      lctx.fillStyle = (b === hoveredBall) ? '#ffffff' : textFill;
+      if (rest) {
+        lctx.fillText(first, b.x, b.y - lh * 0.5);
+        lctx.fillText(rest,  b.x, b.y + lh * 0.5);
+      } else {
+        lctx.fillText(first, b.x, b.y);
+      }
+    }
+
+    requestAnimationFrame(frame);
+  }
+
+  requestAnimationFrame(frame);
+  // Perf: without removing this, every renderTeam() call in the Projects detail panel (i.e.
+  // every project a visitor opens) left its old resize listener + orphaned canvas referenced
+  // by the window forever — an unbounded leak across a browsing session.
+  return { stop: function() { stopped = true; window.removeEventListener('resize', resize); } };
+}
+window._buildOrbit = buildOrbit;
+})();
+</script>
+
+<!-- ════════════════ TEAM SECTION WATERMARK (section-wide backdrop, independent of the orbit canvas) ════════════════ -->
+<script>
+(function() {
+var section = document.getElementById('team-section');
+var bgLayer = document.getElementById('team-watermark');
+if (!section || !bgLayer) return;
+var img = new Image();
+var url = 'Assets/iExcel Team Background.webp'; // lossless re-encode, ~58% of the .png size
+var cssUrl = 'url("' + url + '")';
+
+function layout() {
+  var W = section.offsetWidth, H = section.offsetHeight;
+  if (!W || !H || !img.complete || !img.naturalWidth) return false;
+
+  var imgAspect = img.naturalWidth / img.naturalHeight;
+  var boxAspect = W / H;
+  var scaledW, scaledH;
+  if (imgAspect > boxAspect) { scaledH = H; scaledW = H * imgAspect; }
+  else { scaledW = W; scaledH = W / imgAspect; }
+  var offsetX = (W - scaledW) / 2, offsetY = (H - scaledH) / 2;
+
+  bgLayer.style.backgroundImage = cssUrl;
+  bgLayer.style.backgroundSize = scaledW + 'px ' + scaledH + 'px';
+  bgLayer.style.backgroundPosition = offsetX + 'px ' + offsetY + 'px';
+  bgLayer.style.backgroundRepeat = 'no-repeat';
+  return true;
+}
+
+function poll() {
+  if (!layout()) requestAnimationFrame(poll);
+}
+// Perf: previously started polling at 60fps from initial page load and wouldn't stop until
+// the first time the user visited Lab (section.offsetWidth is 0 while hidden, so layout()
+// kept failing every frame). Image fetch + polling now both wait for that first visit.
+window._onFirstVisit('lab', function() {
+  img.src = url;
+  img.onload = layout;
+  poll();
+});
+window.addEventListener('resize', layout);
+})();
+</script>
+
+<!-- ════════════════ TEAM DATA + DETAIL OVERLAY (opens with the same clip-path zoom as Projects) ════════════════ -->
+<script>
+(function() {
+var teamData = [
+  { name:"Ansh Pethani", role:"MS Student", year:"2nd Year Master's", group:"grad",
+    photo:"Assets/Team - Ansh Pethani.webp",
+    bio:"Pursuing a Master's in Computer Science with a research and project focus on LLM pipelines, data analytics, and AI pipelines. I have also done full stack development using REST APIs, ReactJS, and NodeJS with Python-based backends.",
+    skills:[], interests:"LLM pipelines, Data analytics, AI pipelines, Full stack development",
+    projects:"Interdisciplinary Research, Who Eats Whom", projectDescription:"",
+    education:"MS in Computer Science, North Carolina State University",
+    links:[{label:"LinkedIn",url:"https://www.linkedin.com/in/pethaniansh25"},{label:"GitHub",url:"https://github.com/AnshPethani"}] },
+  { name:"Yashvi Shah", role:"MS Student", year:"2nd Year Master's", group:"grad",
+    photo:"Assets/Team - Yashvi Shah.webp",
+    bio:"Pursuing a Master's in Computer Science with interests in ML workflows, LLM pipelines, and data science. I also have experience with REST APIs, cloud architectures (Azure Databricks), and full-stack development using Python.",
+    skills:[], interests:"Machine Learning, Deep Learning, LLMs, Data Science, Computer Vision, Cloud Computing",
+    projects:"Interdisciplinary Research (IDR), Who Eats Whom",
+    projectDescription:"Previously developed ML and DL models for educational assessment, achieving about 85% accuracy across 3,000 test cases for automated assertion validity. Also collaborated with horticulture researchers to develop a computer vision-based platform for automated flower trait measurement and color-based breeding selection.",
+    education:"MS in Computer Science, North Carolina State University",
+    links:[{label:"LinkedIn",url:"https://www.linkedin.com/in/yashvi-shah-b35071252/"},{label:"GitHub",url:"https://github.com/yashvinshah"}] },
+  { name:"Ory Wickizer", role:"PhD Student, Research Assistant", year:"2nd Year PhD Student", group:"grad",
+    photo:"Assets/Team - Ory Wickizer.webp",
+    bio:"Second-year PhD student in the Computer Science department developing learning tools that help people better understand complex systems through interactive play and simulation.",
+    skills:[], interests:"Systems Thinking, Learning Science, Interactive Learning Environments",
+    projects:"Developing an Interactive Learning Environment centered on the Antimicrobial Resistance (AMR) System",
+    projectDescription:"Antimicrobial Resistance (AMR) is a serious global threat and a complex system. If people in different roles can better understand the leverage points in the AMR system, they can use those leverage points to help slow down AMR's harmful effects on individuals and the global community. Through our Interactive Learning Environment (ILE), we aim to help people better understand those leverage points and how they can affect them for positive change.",
+    education:"Undergraduate degree in Robotics and Mechatronic Systems Engineering, University of Detroit Mercy; undergraduate degree in Economics and Advertising, University of Nebraska-Lincoln",
+    links:[{label:"LinkedIn",url:"https://linkedin.com/in/orywickizer/"}] },
+  { name:"Rohan Khandare", role:"Master's Research Assistant", year:"Graduated May 2026", group:"grad",
+    photo:"Assets/Team - Rohan Khandare.webp",
+    bio:"MS in Computer Science from NC State University. I worked at the intersection of NLP, information retrieval, and research tooling, building systems that help researchers make sense of large bodies of literature.",
+    skills:[], interests:"NLP, Text embeddings, Unsupervised clustering, LLMs, Evidence mapping, AI for education",
+    projects:"Knowledge Maps — an AI-assisted evidence mapping tool that automatically clusters and labels large collections of research papers using SciBERT embeddings, HDBSCAN, and Qwen2.5. Features a dual-mode inference pipeline (server-side Flask API and browser-based WebGPU via Transformers.js) with full data residency, so no data ever reaches a third-party model provider.",
+    projectDescription:"",
+    education:"MS in Computer Science, North Carolina State University (May 2026)",
+    links:[{label:"LinkedIn",url:"https://www.linkedin.com/in/rohankhandare/"}] },
+  { name:"Tirth Janak Bhatt", role:"PhD Student in iExcel Lab", year:"3rd Year PhD", group:"grad",
+    photo:"Assets/Team - Tirth Janak Bhatt.webp",
+    bio:"I am a third year PhD student in the Computer Science department.",
+    skills:[], interests:"Machine Learning applications across various fields, including applying different models to analyze data and extract insights",
+    projects:"Futurescapes", projectDescription:"",
+    education:"MS in Computer Science, North Carolina State University; B.S. in Computer Science and Engineering, The M.S. University of Baroda, Vadodara, India",
+    links:[{label:"LinkedIn",url:"https://www.linkedin.com/in/tirth28/"},{label:"Google Scholar",url:"https://scholar.google.com/citations?user=2WwyUQIAAAAJ&hl=en"}] },
+
+  { name:"Shriya Atluri", role:"Undergraduate Research Assistant", year:"Junior", group:"undergrad",
+    photo:"Assets/Team - Shriya Atluri.webp",
+    bio:"My experience with research, although recent, has exposed me to the real-world challenges and joys of creating a usable website.",
+    skills:["Front-end and back-end integration","Backend architecture and implementation","Deployment","Git management"],
+    interests:"Data engineering, AI", projects:"Who Eats Whom",
+    projectDescription:"My work has focuses on building the backend for the Who Eats Whom website, that maintains a relational database and a graph database, synchronizes it with the recent iNaturalist records and integrates it with the frontend via API end-points to enable users to search, explore and know more about eating behaviors of over 3500 species.",
+    education:"B.S. Computer Science with Minor in Mathematical Data Science, North Carolina State University (currently pursuing)",
+    links:[{label:"LinkedIn",url:"https://www.linkedin.com/in/shriyaatluri27/"}] },
+  { name:"Adam Biscoe", role:"Undergrad Research Assistant", year:"Junior in Computer Science", group:"undergrad",
+    photo:"Assets/Team - Adam Biscoe.webp",
+    bio:"My primary background is in software engineering.",
+    skills:["Production ready front-end design (Figma)","Implementation with REACT","Deployment","Git management"],
+    interests:"Leveraging machine learning for software engineering, ecology, and education. My goal is to obtain a masters in Computer Science by December 2028.",
+    projects:"Who Eats Whom",
+    projectDescription:"I primarily worked on the frontend development of the Who Eats Whom website, adding features to enhance user experience and ecological insight. My skills have been applauded and we have been able to successfully increase visitor traffic on the website from a few 100 users in a couple months to averaging about 500 visits per month. You can visit the site here: https://whoeatswhom.org.",
+    education:"BS in Computer Science (expected graduation December 2027) and Masters in Computer Science (expected graduation December 2028) at NC State University",
+    links:[{label:"LinkedIn",url:"https://www.linkedin.com/in/adam-biscoe/"},{label:"GitHub",url:"https://github.com/adambiscoe"}] },
+  { name:"Maithili Bhoop", role:"Undergraduate Research Assistant", year:"Junior", group:"undergrad",
+    photo:"Assets/Team - Maithili Bhoop.webp",
+    bio:"I have been known to be a quick learner, with programming and software engineering skills that I have been applauded for. Recently I have been working to incorporate and experiment with the cutting-edge Large Language and Large Vision models. Outside of research, I enjoy dancing, art, and hiking. I was recently awarded the REU for Summer 2026, which supported development of accessibility features for the website.",
+    skills:["Production ready responsive and accessible design","Implementation with REACT and deployment","Git management","Large language & vision model experimentation and documentation with large amounts of data"],
+    interests:"Human-computer interaction (HCI), vision-language models, accessibility", projects:"Who Eats Whom",
+    projectDescription:"I have specialized in front-end development, specifically making the design responsive and adding accessible features for the website. Recently, for generating alternative text for over 24000 images part of the website's database, I have been experimenting with large vision and text models, comparing and evaluating the alternative text generated by these models. The challenge has been identifying the species correctly and generating accurate descriptions for ecological predator-prey interactions (e.g. lion eating a mouse). Unlike prior alt-text research that focuses on captioning general images, this project benchmarks VLMs on a domain-specific task to measure both species recognition and interaction understanding. We are working towards engaging expert ecologists to help validate the AI-generated alt-text using a human-in-the-loop model before deploying an AI alt-text generator on the website.",
+    education:"B.S. in Computer Science at NC State",
+    links:[{label:"GitHub",url:"https://github.com/mbhoop"},{label:"LinkedIn",url:"https://www.linkedin.com/in/maithili-bhoop"}] },
+  { name:"Justin Huang", role:"Undergraduate Research Assistant", year:"Junior", group:"undergrad",
+    photo:"Assets/Team - Justin Huang.webp",
+    bio:"I have been working towards enhancing my programming skills while developing useful skills to think critically about how AI can be used to guide board game play. I have been known to take up challenges to learn new things, and leverage my learning towards practical applications.",
+    skills:["Labelling large-scale images for AI pipelines using Label Studio","Prompt engineering","AI model comparison and experimentation","Working with GroundingDINO models for labelling images"],
+    interests:"HCI, Applied AI", projects:"Futurescape, PSI Interdisciplinarity Analysis",
+    projectDescription:"My work has been contributing to the larger goal of augmenting the Futurescape board game with an AI-driven dashboard exposing strategies and consequences of player moves. I have been responsible for curating training data from a large number of gameplay images, sanitizing them for any identifiable information, and labelling game pieces for large-scale custom AI pipelines using cutting-edge large vision models. This work is ongoing. On PSI: Assisted with constructing and analyzing large-scale data for co-authorship networks, exploring graph algorithms to identify collaboration patterns among 1,300 researchers, and calculating centrality metrics to support visualizations communicating the findings.",
+    education:"BS of Computer Science at NC State (currently pursuing)",
+    links:[{label:"LinkedIn",url:"https://www.linkedin.com/in/justin-huang-1b8526241/"}] },
+  { name:"Ramcharan Reddy Kottam", role:"Undergraduate Research Assistant", year:"Junior", group:"undergrad",
+    photo:"Assets/Team - Ramcharan Reddy Kottam.webp",
+    bio:"Undergraduate Computer Science student and Grand Challenges Scholars Program Scholar at NC State. I'm currently applying my work to scenario-planning and community resilience problems, and am currently focused on automating how physical game board states get transcribed into data.",
+    skills:[], interests:"Computer Vision, LLMs, Model fine tuning, ML for sustainability and planning",
+    projects:"FutureScape — object detection pipeline for automated board state transcription", projectDescription:"",
+    education:"B.S. in Computer Science and Minor in Mathematics, North Carolina State University",
+    links:[{label:"LinkedIn",url:"https://www.linkedin.com/in/ramcharan-reddy-kottam-b4028a2b1/"},{label:"GitHub",url:"https://github.com/ramcharan2336"}] },
+  { name:"Shivani Arunkumar", role:"Undergraduate Research Assistant", year:"Senior", group:"undergrad",
+    photo:"Assets/Team - Shivani Arunkumar.webp",
+    bio:"Senior studying Computer Science at NC State University. Interested in building systems that bridge computer vision and interactive design to make complex data more intuitive to explore.",
+    skills:[], interests:"AI, Human-Computer Interaction",
+    projects:"FutureScape — building a React-based digital board viewer and a computer vision pipeline (YOLOv8, SuperPoint) for tracking board game state",
+    projectDescription:"FutureScape is a research project under Dr. Aditi Mallavarapu that combines a React/Vite frontend with a Flask-based computer vision backend to digitize and visualize analog board game sessions, extracting hex-grid board state from images and rendering it interactively with piece tracking, terrain data, and a timeline view.",
+    education:"B.S. in Computer Science, North Carolina State University (Senior)",
+    links:[{label:"LinkedIn",url:"https://www.linkedin.com/in/shivani-arunkumar-8888ba265/"}] },
+  { name:"Neelesh Yaddanapudi", role:"Undergraduate Research Assistant", year:"Junior", group:"undergrad",
+    photo:"Assets/Team - Neelesh Yaddanapudi.webp",
+    bio:"Hi, I'm Neelesh! I'm a senior studying Computer Science with a concentration in Artificial Intelligence at NC State University. I'm interested in the intersection of machine learning systems and low-level optimization, and I enjoy building end-to-end pipelines that turn messy, unstructured data into something useful and queryable.",
+    skills:[], interests:"Retrieval-Augmented Generation (RAG), multi-agent LLM systems, hardware-software co-design, LLM-based information extraction, NLP techniques",
+    projects:"Knowledge Mapping for Scientific Publications — designing an end-to-end backend pipeline that uses semantic embeddings, topic modeling, and LLMs to extract concepts and relationships from scientific papers, then builds a Neo4j knowledge graph with REST APIs to model interdisciplinary research patterns and support scalable ingestion and visualization",
+    projectDescription:"This project tackles the challenge of navigating the ever-growing volume of scientific literature by automatically extracting concepts and relationships from publications and representing them as a structured knowledge graph. The pipeline combines semantic embeddings and topic modeling to identify key concepts within papers, then uses LLMs to extract relationships between those concepts. Results are ingested into a Neo4j graph database, with REST APIs built on top to support querying and visualization — letting researchers explore interdisciplinary connections and research patterns that would be difficult to spot manually across large corpora of papers.",
+    education:"B.S. in Computer Science (Concentration: AI), North Carolina State University, expected December 2027",
+    links:[{label:"LinkedIn",url:"https://linkedin.com/in/neeleshy"},{label:"GitHub",url:"https://github.com/neelesh3993"}] },
+  { name:"Reshma Arun Chand", role:"Undergraduate Research Assistant", year:"Junior", group:"undergrad",
+    photo:"Assets/Team - Reshma Arun Chand.webp",
+    bio:"I am a junior at NC State University pursuing a B.S. in Computer Science with a minor in Data Science in Business. I enjoy tackling mathematical and computational problems and am interested in machine learning and artificial intelligence. I plan to further explore these interests through an AI concentration while learning how intelligent systems can be used to solve real world challenges.",
+    skills:[], interests:"Machine learning, artificial intelligence",
+    projects:"Who Eats Whom",
+    projectDescription:"I am currently contributing to the Who Eats Whom research project, an ecological food web platform built using iNaturalist observations. I initially investigated redesigning the frontend network visualization to improve usability and interactive exploration. Through that work, I identified limitations in the existing data pipeline and shifted my focus toward strengthening the backend infrastructure — developing an automated incremental ETL pipeline that periodically retrieves new observations from the iNaturalist API, cleans and stores the data in PostgreSQL as the primary data source, and synchronizes the processed data with Neo4j for graph visualization. This redesign improves the scalability, maintainability, and automation of the platform while keeping the visualization up to date with minimal manual intervention.",
+    education:"B.S. in Computer Science (Minor in Data Science in Business), North Carolina State University",
+    links:[{label:"LinkedIn",url:"https://www.linkedin.com/in/reshma-chaaral-arun-chand-2653a5352/"}] },
+  { name:"Aurav Khetarpal", role:"Undergraduate Research Assistant", year:"Senior", group:"undergrad",
+    photo:"Assets/Team - Aurav Khetarpal.webp",
+    bio:"Computer science major with a business minor. Fun fact: I started out as a comp sci minor and business major, and ended up switching both by the time I declared.",
+    skills:[], interests:"",
+    projects:"Full stack development of a validator dashboard for Who Eats Whom",
+    projectDescription:"I built the first prototype of the validator dashboard and am now working on testing and refinement before deployment. The validator dashboard will be added as another page on Who Eats Whom, gated behind authentication so only experts can access it. Any iNaturalist observation where the user and the AI pipeline disagree gets flagged, and the dashboard lets experts review those flagged records with all the relevant details, like image and metadata. Experts can select the original observation, the AI prediction, or enter their own. Once three experts have weighed in on a flagged observation and reached a consensus, that observation is considered validated. The human-in-the-loop workflow is already built, and testing and refinement is ongoing.",
+    education:"B.S. in Computer Science, North Carolina State University",
+    links:[] },
+  { name:"Mokshagna Kadiyala", role:"Undergraduate Research Assistant", year:"Senior", group:"undergrad",
+    photo:"Assets/Team - Mokshagna Kadiyala.webp",
+    bio:"I'm a Computer Science major at NC State with a concentration in game development and a minor in art and design. I love building creative, playful programs, and good design is always the priority for me, not just an afterthought.",
+    skills:["Full-stack development (React, Next.js, Spring Boot, Node.js)","Data visualization with D3.js","Machine learning with PyTorch and HuggingFace Transformers","Game development and 3D design with Unity, Unreal Engine, Godot, and Blender"],
+    interests:"Game development, interactive and creative software design, human-computer interaction, and using AI to build more engaging learning experiences",
+    projects:"AMR Game, iEXCEL Website, Who Eats Whom Game, Nodum Knowledge Mapping",
+    projectDescription:"Co-designing the AMR serious game prototype under a GCAP Food-Water Interface seed grant, drawing on two systematic literature reviews of over 100 papers and an expert participatory design session with AMR scientists across Computer Science, CALS, and public health. Also co-building Nodum, an LLM-powered systematic review tool that maps paper corpora into evidence maps linking claims back to their sources, where I designed the underlying data model and D3.js visualizations and fine-tuned a BERTopic pipeline validated against a held-out set of 113 papers. I've also contributed to the iEXCEL Lab website and the Who Eats Whom game.",
+    education:"B.S. in Computer Science (Concentration: Game Development), Minor in Art and Design, North Carolina State University (expected Spring 2027)",
+    links:[{label:"LinkedIn",url:"https://linkedin.com/in/mokshagna-kadiyala"},{label:"GitHub",url:"https://github.com/DestructorMK"}] },
+];
+window.teamData = teamData;
+
+// ── Member detail overlay: identical clip-path-from-click-point zoom as Projects (openProject) ──
+var overlay  = document.getElementById('member-detail');
+var closeBtn = document.getElementById('member-close');
+var lastX = window.innerWidth / 2, lastY = window.innerHeight / 2;
+
+function pillRow(label, items) {
+  if (!items || !items.length) return '';
+  var html = '<div class="proj-collab-label">' + label + '</div><div class="pill-row">';
+  items.forEach(function(it) { html += '<span class="pill">' + it + '</span>'; });
+  return html + '</div>';
+}
+function textBlock(label, text) {
+  if (!text) return '';
+  return '<div class="proj-collab-label">' + label + '</div><p class="proj-d-desc" style="margin-bottom:1.5rem">' + text + '</p>';
+}
+function linksBlock(links) {
+  if (!links || !links.length) return '';
+  var html = '<div class="proj-collab-label">Links</div><ul class="proj-collab-list">';
+  links.forEach(function(l) { html += '<li><a href="' + l.url + '" target="_blank" rel="noopener">' + l.label + ' →</a></li>'; });
+  return html + '</ul>';
+}
+
+function openMember(i, clickX, clickY) {
+  var m = teamData[i];
+  if (!m) return;
+
+  document.getElementById('mem-d-badge').textContent = m.role.toUpperCase();
+  document.getElementById('mem-d-name').textContent = m.name;
+  document.getElementById('mem-d-image').innerHTML = '<img src="' + m.photo + '" alt="' + m.name + '">';
+  document.getElementById('mem-d-bio').textContent = m.bio || '';
+  document.getElementById('mem-d-skills').innerHTML = pillRow('Skills', m.skills);
+  document.getElementById('mem-d-interests').innerHTML = textBlock('Research Interests', m.interests);
+  document.getElementById('mem-d-projdesc').innerHTML = textBlock("Project(s) — " + m.projects, m.projectDescription);
+  document.getElementById('mem-d-education').innerHTML = textBlock('Education', m.education);
+  document.getElementById('mem-d-links').innerHTML = linksBlock(m.links);
+
+  lastX = (typeof clickX === 'number') ? clickX : window.innerWidth / 2;
+  lastY = (typeof clickY === 'number') ? clickY : window.innerHeight / 2;
+  var r = Math.hypot(Math.max(lastX, window.innerWidth - lastX), Math.max(lastY, window.innerHeight - lastY));
+
+  overlay.classList.add('active');
+  document.body.style.overflow = 'hidden';
+
+  // Force the "0 radius at the click point" frame to commit before animating,
+  // otherwise the browser collapses both style changes into one and the zoom snaps instead of easing.
+  overlay.style.transition = 'none';
+  overlay.style.clipPath = 'circle(0px at ' + lastX + 'px ' + lastY + 'px)';
+  overlay.getBoundingClientRect();
+  overlay.style.transition = '';
+  overlay.style.clipPath = 'circle(' + r + 'px at ' + lastX + 'px ' + lastY + 'px)';
+
+  var inner = overlay.querySelector('.proj-detail-inner');
+  inner.classList.remove('show');
+  clearTimeout(window._memShowTimer);
+  window._memShowTimer = setTimeout(function() { inner.classList.add('show'); }, 480);
+}
+
+function closeMember() {
+  overlay.style.clipPath = 'circle(0px at ' + lastX + 'px ' + lastY + 'px)';
+  overlay.classList.remove('active');
+  overlay.querySelector('.proj-detail-inner').classList.remove('show');
+  clearTimeout(window._memShowTimer);
+  document.body.style.overflow = '';
+}
+
+closeBtn.addEventListener('click', closeMember);
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape' && overlay.classList.contains('active')) closeMember();
+});
+var _go2 = window.go;
+window.go = function(page) { closeMember(); _go2(page); };
+
+window.openMember = openMember;
+})();
+</script>
+
+<!-- ════════════════ TEAM PEOPLE (two orbit bands — grad on top, undergrad on bottom — via
+     window._buildOrbit's bands option. Keeps the original placeholder names even where the
+     People Portfolios doc has no matching entry (those balls stay decorative/non-clickable);
+     names with a teamData profile are clickable and open the member detail overlay. New names
+     from the doc that weren't already balls here are appended to their band. ════════════════ -->
+<script>
+window._buildOrbit({
+  wrapId: 'team-orbit-wrap', blobId: 'team-orbit-blob', labelId: 'team-orbit-labels',
+  ballR: 60, dark: true,
+  isActive: function() { return document.getElementById('page-lab').classList.contains('active'); },
+  clickableNames: window.teamData.map(function(m) { return m.name; }),
+  onBallClick: function(name, x, y) {
+    var idx = window.teamData.map(function(m) { return m.name; }).indexOf(name);
+    if (idx !== -1) window.openMember(idx, x, y);
+  },
+  bands: [
+    { y0: 0, y1: 0.5, orbitDir: 1,
+      members: ['Stephen Liu','Lavanya Middha','Surabhi Nair','Ory Wickizer','Bipin Gowda','Gaurav Sheth','Yaswant Baddi','Dharani Guda','Ananya Patankar','Ansh Pethani','Yashvi Shah','Rohan Khandare','Tirth Janak Bhatt'] },
+    { y0: 0.5, y1: 1, orbitDir: -1,
+      members: ['Sairaj Gunda','Ashwin Mahesh','Petr Shevrev','Justin Huang','Mokshagna Kadiyala','Neelesh Yaddanapudi','Adam Biscoe','Maithili Bhoop','Carmella Holloway','Shriya Atluri','Ramcharan Reddy Kottam','Shivani Arunkumar','Reshma Arun Chand','Aurav Khetarpal'] }
+  ]
+});
+</script>
+
+<!-- ════════════════ TEAM ORBIT WATERMARK (same self-contained cover-fit technique as the Projects field watermark) ════════════════ -->
+<script>
+(function() {
+var canvas = document.getElementById('team-orbit-watermark');
+var wrap = document.getElementById('team-orbit-wrap');
+if (!canvas || !wrap) return;
+var ctx = canvas.getContext('2d');
+var img = new Image();
+
+// Perf: this used to redraw a static, unchanging image every frame forever — even on every
+// other page (0x0 no-op draws while Lab is hidden, but still 60fps of wasted function calls
+// and offsetWidth/Height reads). The image only ever needs to redraw on load and on resize,
+// so draw once on each of those instead of looping. Image fetch is also deferred to first
+// Lab visit (see window._onFirstVisit) instead of downloading on initial page load.
+function draw() {
+  var W = wrap.offsetWidth, H = wrap.offsetHeight;
+  if (!W || !H || !img.complete || !img.naturalWidth) return;
+  if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
+  ctx.clearRect(0, 0, W, H);
+  window._drawCoverFit(ctx, img, W, H);
+}
+window._onFirstVisit('lab', function() {
+  img.src = 'Assets/iExcel Team Background.webp'; // lossless re-encode, ~58% of the .png size
+  img.onload = draw;
+  draw();
+});
+window.addEventListener('resize', draw);
+})();
+</script>
+
+<!-- ════════════════ PROJECTS DATA ════════════════ -->
+<script>
+var projectsData = [
+  // ---- CATEGORY: lab (Current iEXCEL Lab Projects) ----
+  {
+    id: "amr",
+    category: "lab",
+    name: "AMR — Antimicrobial Resistance Game Design",
+    shortName: "AMR",
+    description: "Antimicrobial resistance (AMR) is a critical One Health challenge spanning food, water, human, and animal systems. This project designs a scientifically accurate, engaging serious game that immerses players in the full connected complexity of AMR within food and water systems, incorporating AI/ML to track player strategies and give real-time feedback. Two systematic literature reviews are complete, one expert participatory design session has been conducted, and the team is designing a collaborative, immersive interaction built on real AMR data and a causal model of the system.",
+    image: null,
+    github: null,
+    coPI: null,
+    collaborators: ["Dr. Catherine Sanders (CALS)", "Dr. Arnav Jhala", "Dr. Min Chi"],
+    team: ["Ory Wickizer", "Sairaj Gunda", "Mokshagna Kadiyala"],
+    publications: []
+  },
+  {
+    id: "who-eats-whom",
+    category: "lab",
+    name: "Who Eats Whom",
+    shortName: "Who Eats Whom",
+    description: "Who Eats Whom builds and analyzes a predator-prey network spanning thousands of interactions and taxonomic groups, using scientifically validated, crowd-sourced observations from an iNaturalist feeding-behavior project — among the first efforts to model a real-time, scalable, empirical trophic network from validated citizen-science data. Public site: whoeatswhom.org. Sub-projects include a website/accessibility redesign, a Planetary Interactive Food Web (graph database + D3), BioVerify (computer-vision validation of crowdsourced observations), human-in-the-loop validation for BioVerify misses, and an independent backend so the tool no longer depends on live iNaturalist queries.",
+    image: null,
+    github: null,
+    coPI: null,
+    collaborators: ["Bradley Allf", "Dr. Rob Dunn", "Dr. Stephen Uzzo"],
+    team: ["Nikhil Vasudeva", "Surabhi Nair", "Lavanya Middha"],
+    publications: [
+      "Mallavarapu, A., Uzzo, S., Vasudeva, N., Dunn, R., Allf, B. Who Eats Whom: Modeling trophic interaction networks with large-scale, crowdsourced ecological data. Proceedings of Complex Networks 2025. Springer.",
+      "Mallavarapu, A., Nair, S., Middha, L., Dunn, R., Allf, B., Uzzo, S. A Complex Systems Approach to Modeling Global Patterns of Who Eats Whom from Crowdsourced Data. Complex Systems (2026), Special Issue of Complex Networks."
+    ]
+  },
+  {
+    id: "futurescape",
+    category: "lab",
+    name: "FutureScape",
+    shortName: "FutureScape",
+    description: "FutureScape pairs the tangibility of a board game with the power of simulation to elicit real human decision-making under climate change, simulating policy deliberation under imperfect information, limited resources, and time pressure. The project uses computer vision and AI/ML on gameplay video to detect players' actions, extract real-time intelligence on costs and benefits of choices, and link that intelligence to established climate models — building toward human-AI teaming for environmental research. Six sessions have been run with ENV 101 classes (Fall 2025).",
+    image: null,
+    github: null,
+    coPI: null,
+    collaborators: [],
+    team: [],
+    publications: []
+  },
+  {
+    id: "idr-mapping",
+    category: "lab",
+    name: "Interdisciplinary Research Growth & Community Analysis",
+    shortName: "IDR Mapping",
+    description: "This project develops a generalizable, human-centered methodology for mapping interdisciplinary research (IDR) collaborations and expertise within a research community, using publication and collaboration data rather than manually coded survey data — combining automated bibliographic collection via OpenAlex, graph-based analysis (Neo4j), and network-based IDR metrics. Applied at two levels: a focused case study within NC State's Plant Sciences Institute, and a university-wide study of how interdisciplinarity has changed over roughly two decades.",
+    image: null,
+    github: null,
+    coPI: null,
+    collaborators: ["Jason Ronallo (NC State Libraries)", "Lauren Maynard (NC State Libraries)", "Dr. Rob Dunn (OUIP)"],
+    team: ["Khush Bawal", "Trisha Gite", "Dharani Guda", "Stephen Liu"],
+    publications: [
+      "Mallavarapu, A., Walker, E., Cassandra, K., Gardner, S., Roschelle, J., & Uzzo, S. (2023). Network based methodology for characterizing interdisciplinary expertise in emerging research. Proceedings of Complex Networks 2023. Springer."
+    ]
+  },
+  {
+    id: "nodum",
+    category: "lab",
+    name: "Knowledge Mapping — Nodum",
+    shortName: "Nodum",
+    description: "Systematic reviews are rigorous but slow — researchers spend days manually scanning hundreds or thousands of papers against inclusion/exclusion criteria. This project turns the output of a systematic review into an evidence map, with a companion LLM-powered tool, Nodum, that guides researchers through the review process and lets them incorporate new questions that emerge after the review is complete.",
+    image: null,
+    github: null,
+    coPI: null,
+    collaborators: [],
+    team: [],
+    publications: []
+  },
+
+  // ---- CATEGORY: legacy (Dr. Mallavarapu's individual pre-lab work — NOT lab projects) ----
+  {
+    id: "eco-collage",
+    category: "legacy",
+    name: "Eco-Collage",
+    shortName: "Eco-Collage",
+    description: "A collaborative simulation game helping learners understand the spatial-reasoning principles that matter for environmental science and urban planning — placing green infrastructure in an urban neighborhood to reduce surface flooding, and testing different 2D spatial arrangements against a simulation of each solution's impact. The work used Ripley's K statistic combined with regression to characterize learners' spatial-reasoning strategies, and a companion dashboard let learners compare arrangements and outcomes.",
+    image: null,
+    github: null,
+    coPI: null,
+    collaborators: [],
+    team: [],
+    publications: [
+      "Mallavarapu, A., Lyons, L., Slattery, B., Shelley, T., Minor, E., & Zellner, M. (2015). Developing Computational Methods to Measure and Track Learners' Spatial Reasoning in an Open-Ended Simulation. Journal of Educational Data Mining, 7(2), 49-82."
+    ]
+  },
+  {
+    id: "connected-worlds",
+    category: "legacy",
+    name: "Connected Worlds",
+    shortName: "Connected Worlds",
+    description: "A 250 m² immersive digital exhibit at the New York Hall of Science inviting up to 50 simultaneous visitors into an open-ended, visitor-driven simulation of ecosystem interaction across four biomes. Dr. Mallavarapu's dissertation designed the computational methods and tools that extract data from visitor interactions and turn it into formative feedback, including Formative Fugues (a novel feedback framework), a computational pipeline combining causal modeling with pattern matching, and the MID methodology for validating computational outputs with expert practitioners. Related sub-projects included OpenPose visitor-tracking, Collaborative Temperature, the CtCW mobile dashboard, participatory co-design with museum educators, and mining/visualizing visitor-interaction patterns.",
+    image: null,
+    github: null,
+    coPI: null,
+    collaborators: [],
+    team: [],
+    publications: [
+      "Mallavarapu, A., Uzzo, S., & Lyons, L. (2021). Formative Fugues: Reconceptualizing Formative Feedback for Complex Systems Learning Environments. International Journal of Complexity in Education, 2(2), 4-46.",
+      "Mallavarapu, A., Lyons, L., & Uzzo, S. (2022). Exploring the Utility of Social-Network Derived Collaborative Opportunity Temperature Readings for Informing Design and Research of Large-Group Immersive Learning Environments. Journal of Learning Analytics, 9(1), 53-76.",
+      "Lyons, L., & Mallavarapu, A. (2021). Collective Usability: Using Simulation Tools to Explore Embodied Design Challenges in Immersive, Shared Mixed-Reality Experiences. Journal of Educational Technology & Society, 24(2).",
+      "Mallavarapu, A., Lyons, L., Uzzo, S., Thompson, W., Levy-Cohen, R., & Slattery, B. (2019). Connect-to-Connected Worlds: Piloting a Mobile, Data-Driven Reflection Tool for an Open-Ended Simulation at a Museum. Proceedings of the 2019 CHI Conference on Human Factors in Computing Systems.",
+      "Mallavarapu, A., & Lyons, L. (2020). Exploration Maps, Beyond Top Scores: Designing Formative Feedback for Open-Ended Problems. International Conference on Educational Data Mining (EDM 2020), 790-795.",
+      "Levy-Cohen, R., Mallavarapu, A., Lyons, L., & Uzzo, S. (2021). Studying Shared Regulation in Immersive Learning Environments. Proceedings of CSCL 2021, 100-115.",
+      "Beheshti, E., Lyons, L., Mallavarapu, A., Wallingford, B., & Uzzo, S. (2020). Design Considerations for Data-Driven Dashboards: Supporting Facilitation Tasks for Open-Ended Learning. Extended Abstracts, CHI 2020.",
+      "Beheshti, E., Lyons, L., Mallavarapu, A., Thompson, W., Wallingford, B., & Uzzo, S. (2021). Co-designing Learning Dashboards for Informal Educators. In Design Make Play for Equity, Inclusion, and Agency. Routledge."
+    ]
+  },
+
+  // ---- CATEGORY: other (lab-adjacent / stub entries) ----
+  {
+    id: "social-networks-teaching",
+    category: "other",
+    name: "Social Networks — Teaching Resource",
+    shortName: "Social Networks",
+    description: null,
+    image: null,
+    github: null,
+    coPI: null,
+    collaborators: [],
+    team: [],
+    publications: []
+  }
+];
+</script>
+
+<!-- ════════════════ PROJECTS METABALL FIELD (same technique as Lab Links mini metaballs) ════════════════ -->
+<script>
+(function() {
+var blobC  = document.getElementById('proj-canvas');
+var labelC = document.getElementById('proj-labels');
+if (!blobC || !labelC) return;
+
+blobC.style.filter = 'blur(12px) contrast(20)';
+
+var CAT_BAND = {
+  lab:    { x0: 0.08, x1: 0.92, y0: 0.10, y1: 0.33 },
+  legacy: { x0: 0.10, x1: 0.90, y0: 0.50, y1: 0.65 },
+  other:  { x0: 0.30, x1: 0.70, y0: 0.83, y1: 0.87 }
+};
+
+var fieldWrapEl = document.getElementById('proj-field-wrap');
+var scatterW = fieldWrapEl.offsetWidth || 1160, scatterH = fieldWrapEl.offsetHeight || 1300;
+
+// Font size is fixed (not scaled per ball) — ball radius is instead sized to the label's
+// actual measured width at that fixed size, so the word always fits inside its ball.
+var PROJ_FONT = 20;
+var sizeCtx = blobC.getContext('2d');
+function labelWidth(text) {
+  sizeCtx.font = '500 ' + PROJ_FONT + 'px "OpenSauceSans","Helvetica Neue",sans-serif';
+  return sizeCtx.measureText(text).width;
+}
+projectsData.forEach(function(p) {
+  var w = labelWidth(p.shortName);
+  p._r = Math.max(56, Math.min(150, w / 2 + 22));
+});
+
+// Spawn each category's balls near its band's center, spaced apart just enough not to
+// overlap at rest (no gravity pulling them there — they simply start there and float).
+var scatterPlaced = [];
+function scatterCategory(arr, band) {
+  var cx = (band.x0 + band.x1) / 2, cy = (band.y0 + band.y1) / 2;
+  var spreadX = (band.x1 - band.x0) * 0.30, spreadY = (band.y1 - band.y0) * 0.30;
+  arr.forEach(function(p) {
+    var fx, fy, px, py, tries = 0;
+    do {
+      fx = cx + (Math.random() - 0.5) * 2 * spreadX;
+      fy = cy + (Math.random() - 0.5) * 2 * spreadY;
+      px = fx * scatterW; py = fy * scatterH;
+      tries++;
+    } while (tries < 100 && scatterPlaced.some(function(q) { return Math.hypot(px - q.px, py - q.py) < p._r + q.r + 16; }));
+    scatterPlaced.push({ px: px, py: py, r: p._r });
+    p._fx = fx;
+    p._fy = fy;
+  });
+}
+
+var byCat = {};
+projectsData.forEach(function(p) { (byCat[p.category] = byCat[p.category] || []).push(p); });
+Object.keys(byCat).forEach(function(cat) { scatterCategory(byCat[cat], CAT_BAND[cat]); });
+
+var pjBalls = projectsData.map(function(p) {
+  return {
+    p: p, x: 0, y: 0, r: p._r,
+    phase: Math.random() * Math.PI * 2,
+    speed: 0.20 + Math.random() * 0.2,
+    ax: (Math.random() - 0.5) * 2,
+    ay: (Math.random() - 0.5) * 2,
+  };
+});
+
+var pjMouse = { x: -999, y: -999 };
+var pjHovered = null;
+var pjTime = 0;
+var pjReduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function pjResize() {
+  var wrap = document.getElementById('proj-field-wrap');
+  if (!wrap) return;
+  blobC.width  = wrap.offsetWidth;  blobC.height  = wrap.offsetHeight;
+  labelC.width = wrap.offsetWidth;  labelC.height = wrap.offsetHeight;
+}
+
+function pjFrame() {
+  if (!document.getElementById('page-projects').classList.contains('active')) {
+    requestAnimationFrame(pjFrame); return;
+  }
+  if (!pjReduceMotion) pjTime += 0.016;
+  var W = blobC.width, H = blobC.height;
+  if (!W || !H) { pjResize(); requestAnimationFrame(pjFrame); return; }
+
+  for (var i = 0; i < pjBalls.length; i++) {
+    var b = pjBalls[i];
+    var bx = b.p._fx * W, by = b.p._fy * H;
+    var t  = pjTime * b.speed + b.phase;
+    var amp = 14 + 22 * (0.5 + 0.5 * Math.sin(pjTime * 0.22 + b.phase * 0.5));
+    b.x = bx + Math.sin(t)        * b.ax * amp;
+    b.y = by + Math.cos(t * 1.27) * b.ay * amp;
+  }
+
+  window._separateBalls(pjBalls, function(a, c) { return (a.r + c.r) * 0.75; });
+
+  pjHovered = null;
+  for (var i = 0; i < pjBalls.length; i++) {
+    var dx = pjMouse.x - pjBalls[i].x, dy = pjMouse.y - pjBalls[i].y;
+    if (Math.sqrt(dx*dx + dy*dy) < pjBalls[i].r + 10) { pjHovered = pjBalls[i]; break; }
+  }
+
+  var bctx = blobC.getContext('2d');
+  bctx.fillStyle = '#000';
+  bctx.fillRect(0, 0, W, H);
+  for (var i = 0; i < pjBalls.length; i++) {
+    var b = pjBalls[i];
+    bctx.beginPath();
+    bctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+    bctx.fillStyle = (b === pjHovered) ? '#cc0000' : '#fff';
+    bctx.fill();
+  }
+  if (pjMouse.x >= 0) {
+    var pjEdge = Math.min(pjMouse.x, W - pjMouse.x, pjMouse.y, H - pjMouse.y);
+    var pjCR = 36 * Math.max(0, Math.min(1, pjEdge / 60));
+    if (pjCR > 0) {
+      bctx.beginPath();
+      bctx.arc(pjMouse.x, pjMouse.y, pjCR, 0, Math.PI * 2);
+      bctx.fillStyle = pjHovered ? '#cc0000' : '#fff';
+      bctx.fill();
+    }
+  }
+
+  var lctx = labelC.getContext('2d');
+  lctx.clearRect(0, 0, W, H);
+  lctx.textAlign = 'center'; lctx.textBaseline = 'middle';
+  for (var i = 0; i < pjBalls.length; i++) {
+    var b = pjBalls[i];
+    lctx.font = '500 ' + PROJ_FONT + 'px "OpenSauceSans","Helvetica Neue",sans-serif';
+    lctx.fillStyle = (b === pjHovered) ? '#fff' : '#000';
+    lctx.fillText(b.p.shortName, b.x, b.y);
+  }
+
+  requestAnimationFrame(pjFrame);
+}
+
+var pjWrap = document.getElementById('proj-field-wrap');
+pjWrap.addEventListener('mousemove', function(e) {
+  var rect = pjWrap.getBoundingClientRect();
+  pjMouse.x = e.clientX - rect.left; pjMouse.y = e.clientY - rect.top;
+  pjWrap.style.cursor = pjHovered ? 'pointer' : 'none';
+});
+pjWrap.addEventListener('mouseleave', function() { pjMouse.x = -999; pjMouse.y = -999; pjWrap.style.cursor = 'default'; });
+pjWrap.addEventListener('click', function(e) {
+  if (pjHovered && window.openProject) window.openProject(pjHovered.p.id, e.clientX, e.clientY);
+});
+
+pjResize();
+window.addEventListener('resize', pjResize);
+requestAnimationFrame(pjFrame);
+})();
+</script>
+
+<!-- ════════════════ PROJECTS FIELD WATERMARK (same cover-fit technique as Home/Join hero) ════════════════ -->
+<script>
+(function() {
+var canvas = document.getElementById('proj-watermark');
+var wrap = document.getElementById('proj-field-wrap');
+if (!canvas || !wrap) return;
+var ctx = canvas.getContext('2d');
+var img = new Image();
+
+// Perf: same fix as the Team orbit watermark — draw once on load/resize instead of
+// redrawing a static image forever, and defer the fetch until Projects is first visited.
+function draw() {
+  var W = wrap.offsetWidth, H = wrap.offsetHeight;
+  if (!W || !H || !img.complete || !img.naturalWidth) return;
+  if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
+  ctx.clearRect(0, 0, W, H);
+  window._drawCoverFit(ctx, img, W, H);
+}
+window._onFirstVisit('projects', function() {
+  img.src = 'Assets/iExcel Projects Background.webp'; // lossless re-encode, ~59% of the .png size
+  img.onload = draw;
+  draw();
+});
+window.addEventListener('resize', draw);
+})();
+</script>
+
+<!-- ════════════════ PROJECTS DETAIL PANEL ════════════════ -->
+<script>
+(function() {
+var overlay   = document.getElementById('proj-detail');
+var closeBtn  = document.getElementById('proj-close');
+var teamWrap  = document.getElementById('proj-team-wrap');
+var curOrbit  = null;
+var orbitSeq  = 0;
+var lastX = window.innerWidth / 2, lastY = window.innerHeight / 2;
+
+var CAT_TEXT = { lab: 'LAB PROJECT', legacy: 'LEGACY — DR. MALLAVARAPU', other: 'OTHER' };
+
+function findPubMatch(citation) {
+  var entries = document.querySelectorAll('#page-publications .pub-entry');
+  var yearMatch = citation.match(/\b(20\d{2})\b/);
+  var year = yearMatch ? yearMatch[1] : null;
+  var firstAuthor = citation.split(',')[0].trim();
+  var quoted = citation.match(/"([^"]{8,})"/) || citation.match(/\.\s([A-Z][^.]{10,60})\./);
+  var titleWords = quoted ? quoted[1].trim().split(/\s+/).slice(0, 4).join(' ') : null;
+
+  if (titleWords) {
+    for (var i = 0; i < entries.length; i++) {
+      if (entries[i].textContent.toLowerCase().indexOf(titleWords.toLowerCase()) !== -1) return entries[i];
+    }
+  }
+  for (var i = 0; i < entries.length; i++) {
+    var txt = entries[i].textContent;
+    if (firstAuthor && txt.indexOf(firstAuthor) !== -1 && (!year || txt.indexOf(year) !== -1)) return entries[i];
+  }
+  return null;
+}
+
+function renderTeam(project) {
+  if (curOrbit) { curOrbit.stop(); curOrbit = null; }
+  teamWrap.innerHTML = '';
+  teamWrap.style.background = '#fff';
+  if (!project.team.length) {
+    var empty = document.createElement('div');
+    empty.className = 'proj-team-empty';
+    empty.textContent = 'No team members listed yet.';
+    teamWrap.appendChild(empty);
+    return;
+  }
+  orbitSeq++;
+  var blobId = 'proj-team-blob-' + orbitSeq, labelId = 'proj-team-labels-' + orbitSeq;
+  teamWrap.innerHTML =
+    '<canvas id="' + blobId + '" style="position:absolute;top:0;left:0;width:100%;height:100%;display:block"></canvas>' +
+    '<canvas id="' + labelId + '" style="position:absolute;top:0;left:0;width:100%;height:100%;display:block;pointer-events:none"></canvas>';
+  var teamNames = (window.teamData || []).map(function(m) { return m.name; });
+  curOrbit = window._buildOrbit({
+    wrapId: 'proj-team-wrap', blobId: blobId, labelId: labelId, orbitDir: 1, ballR: 46,
+    dark: false, orbitRx: 0.24, orbitRy: 0.18,
+    isActive: function() { return overlay.classList.contains('active'); },
+    members: project.team,
+    clickableNames: project.team.filter(function(n) { return teamNames.indexOf(n) !== -1; }),
+    onBallClick: function(name, x, y) {
+      var idx = teamNames.indexOf(name);
+      if (idx !== -1) window.openMember(idx, x, y);
+    }
+  });
+}
+
+function renderCollab(project) {
+  var el = document.getElementById('proj-d-collab');
+  if (!project.collaborators.length) { el.innerHTML = ''; return; }
+  var html = '<div class="proj-collab-label">Collaborators</div><ul class="proj-collab-list">';
+  project.collaborators.forEach(function(c) { html += '<li>' + c + '</li>'; });
+  html += '</ul>';
+  el.innerHTML = html;
+}
+
+function renderGithub(project) {
+  var el = document.getElementById('proj-d-github');
+  if (project.github) {
+    el.innerHTML = '<a class="proj-github active" href="' + project.github + '" target="_blank">Repository →</a>';
+  } else {
+    el.innerHTML = '<span class="proj-github disabled">Repo Pending</span>';
+  }
+}
+
+function renderPubs(project) {
+  var el = document.getElementById('proj-d-pubs');
+  if (!project.publications.length) { el.innerHTML = ''; return; }
+  var html = '<div class="proj-pubs-label">Publications</div>';
+  project.publications.forEach(function(pub, i) {
+    var match = findPubMatch(pub);
+    html += '<div class="proj-pub-item">' + (match ? '<a href="javascript:void(0)" data-goto-pub="' + i + '">' + pub + '</a>' : pub) + '</div>';
+  });
+  el.innerHTML = html;
+  el.querySelectorAll('[data-goto-pub]').forEach(function(a) {
+    a.addEventListener('click', function() {
+      var pubIdx = parseInt(a.dataset.gotoPub, 10);
+      closeProject();
+      window.go('publications');
+      var match = findPubMatch(project.publications[pubIdx]);
+      if (match) {
+        setTimeout(function() {
+          match.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          match.style.background = 'var(--red-light)';
+          setTimeout(function() { match.style.background = ''; }, 1500);
+        }, 300);
+      }
+    });
+  });
+}
+
+function openProject(id, clickX, clickY) {
+  var project = projectsData.filter(function(p) { return p.id === id; })[0];
+  if (!project) return;
+
+  document.getElementById('proj-d-badge').textContent = CAT_TEXT[project.category];
+  document.getElementById('proj-d-badge').className = 'proj-badge ' + project.category;
+  document.getElementById('proj-d-name').textContent = project.name;
+
+  var imgEl = document.getElementById('proj-d-image');
+  imgEl.innerHTML = project.image
+    ? '<img src="' + project.image + '" alt="' + project.name + '">'
+    : '<span class="proj-image-placeholder">Image Pending</span>';
+
+  var descEl = document.getElementById('proj-d-desc');
+  if (project.description) {
+    descEl.textContent = project.description;
+    descEl.className = 'proj-d-desc';
+  } else {
+    descEl.textContent = 'Description coming soon.';
+    descEl.className = 'proj-d-desc pending';
+  }
+
+  renderTeam(project);
+  renderCollab(project);
+  renderGithub(project);
+  renderPubs(project);
+
+  lastX = (typeof clickX === 'number') ? clickX : window.innerWidth / 2;
+  lastY = (typeof clickY === 'number') ? clickY : window.innerHeight / 2;
+  var r = Math.hypot(Math.max(lastX, window.innerWidth - lastX), Math.max(lastY, window.innerHeight - lastY));
+
+  overlay.classList.add('active');
+  document.body.style.overflow = 'hidden';
+
+  // Force the "0 radius at the click point" frame to commit before animating,
+  // otherwise the browser collapses both style changes into one and the zoom snaps instead of easing.
+  overlay.style.transition = 'none';
+  overlay.style.clipPath = 'circle(0px at ' + lastX + 'px ' + lastY + 'px)';
+  overlay.getBoundingClientRect();
+  overlay.style.transition = '';
+  overlay.style.clipPath = 'circle(' + r + 'px at ' + lastX + 'px ' + lastY + 'px)';
+
+  var inner = overlay.querySelector('.proj-detail-inner');
+  inner.classList.remove('show');
+  clearTimeout(window._projShowTimer);
+  window._projShowTimer = setTimeout(function() { inner.classList.add('show'); }, 480);
+}
+
+function closeProject() {
+  overlay.style.clipPath = 'circle(0px at ' + lastX + 'px ' + lastY + 'px)';
+  overlay.classList.remove('active');
+  overlay.querySelector('.proj-detail-inner').classList.remove('show');
+  clearTimeout(window._projShowTimer);
+  document.body.style.overflow = '';
+  if (curOrbit) { curOrbit.stop(); curOrbit = null; }
+}
+
+closeBtn.addEventListener('click', closeProject);
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape' && overlay.classList.contains('active')) closeProject();
+});
+
+// Close the detail overlay if the user navigates away via nav links
+var _go = window.go;
+window.go = function(page) {
+  closeProject();
+  _go(page);
+};
+
+window.openProject = openProject;
+})();
+</script>
+
+<!-- ════════════════ JOIN HERO METABALLS (same technique as Home hero, incl. watermark layer) ════════════════ -->
+<script>
+(function() {
+var wrap = document.getElementById('join-hero-canvas-wrap');
+var blobCanvas = document.getElementById('join-hero-canvas');
+if (!wrap || !blobCanvas) return;
+var labelCanvas = document.createElement('canvas');
+labelCanvas.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none';
+wrap.appendChild(labelCanvas);
+var bctx = blobCanvas.getContext('2d');
+var lctx = labelCanvas.getContext('2d');
+blobCanvas.style.filter = 'blur(14px) contrast(18)';
+
+// Dedicated watermark canvas — sits between blob and label canvases, same as the home hero
+var wmCanvas = document.createElement('canvas');
+wmCanvas.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;filter:blur(3px)';
+wrap.insertBefore(wmCanvas, labelCanvas);
+var wmCtx = wmCanvas.getContext('2d');
+
+var bgImage = new Image();
+// Perf: defer the fetch until Join is first visited instead of downloading on initial load.
+window._onFirstVisit('join', function() { bgImage.src = 'Assets/iExcel Open Projects Background.webp'; }); // lossless re-encode, ~59% of the .png size
+
+function resize() {
+  var w = wrap.offsetWidth, h = wrap.offsetHeight;
+  blobCanvas.width  = w; blobCanvas.height  = h;
+  labelCanvas.width = w; labelCanvas.height = h;
+  wmCanvas.width    = w; wmCanvas.height    = h;
+}
+resize();
+window.addEventListener('resize', resize);
+
+// Open-project balls (was a separate "Open Projects" section further down the page —
+// folded into the hero so they merge with the center blob instead)
+var openIds = ['futurescape', 'who-eats-whom', 'amr'];
+var openProjects = (window.projectsData || []).filter(function(p) { return openIds.indexOf(p.id) !== -1; });
+var jpSizeCtx = blobCanvas.getContext('2d');
+function jpLabelWidth(text) {
+  jpSizeCtx.font = '500 20px "OpenSauceSans","Helvetica Neue",sans-serif';
+  return jpSizeCtx.measureText(text).width;
+}
+
+var nodeData = [
+  { label:'Join the Lab', r:140, fx:0.50, fy:0.50, action:'scroll' },
+];
+var spawnRadius = 0.25;
+openProjects.forEach(function(p, i) {
+  var angle = -Math.PI / 2 + i * (Math.PI * 2 / openProjects.length);
+  var baseR = Math.max(50, jpLabelWidth(p.shortName) / 2 + 24);
+  nodeData.push({
+    label: p.shortName, r: p.id === 'amr' ? baseR * 1.2 : baseR,
+    fx: 0.50 + Math.cos(angle) * spawnRadius, fy: 0.50 + Math.sin(angle) * spawnRadius,
+    action: 'open', projectId: p.id
+  });
+});
+var balls = nodeData.map(function(nd) {
+  return {
+    nd: nd, x:0, y:0, bx:0, by:0,
+    phase: Math.random() * Math.PI * 2,
+    speed: 0.20 + Math.random() * 0.2,
+    ax: (Math.random() - 0.5) * 2,
+    ay: (Math.random() - 0.5) * 2,
+  };
+});
+
+var mouse = { x: -999, y: -999 };
+var CURSOR_R = 36;
+var hoveredBall = null;
+var time = 0;
+var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function frame() {
+  if (!document.getElementById('page-join').classList.contains('active')) {
+    requestAnimationFrame(frame); return;
+  }
+  var W = blobCanvas.width, H = blobCanvas.height;
+  if (!W || !H) { resize(); requestAnimationFrame(frame); return; }
+  if (!reduceMotion) time += 0.016;
+  var scale = Math.min(W, H) / 700;
+
+  for (var i = 0; i < balls.length; i++) {
+    var b = balls[i];
+    b.bx = b.nd.fx * W; b.by = b.nd.fy * H;
+    var t = time * b.speed + b.phase;
+    var amp = 15 + 50 * (0.5 + 0.5 * Math.sin(time * 0.18 + b.phase * 0.5));
+    b.x = b.bx + Math.sin(t)        * b.ax * amp;
+    b.y = b.by + Math.cos(t * 1.27) * b.ay * amp;
+  }
+
+  window._separateBalls(balls, function(a, c) { return (a.nd.r + c.nd.r) * scale * 0.75; });
+
+  hoveredBall = null;
+  for (var i = 0; i < balls.length; i++) {
+    if (!balls[i].nd.action) continue;
+    var dx = mouse.x - balls[i].x, dy = mouse.y - balls[i].y;
+    if (Math.sqrt(dx*dx + dy*dy) < balls[i].nd.r * scale + 10) { hoveredBall = balls[i]; break; }
+  }
+
+  bctx.fillStyle = '#000000';
+  bctx.fillRect(0, 0, W, H);
+  for (var i = 0; i < balls.length; i++) {
+    var b = balls[i];
+    bctx.beginPath();
+    bctx.arc(b.x, b.y, b.nd.r * scale, 0, Math.PI * 2);
+    bctx.fillStyle = (b === hoveredBall) ? '#cc0000' : '#ffffff';
+    bctx.fill();
+  }
+
+  if (mouse.x >= 0) {
+    var edge = Math.min(mouse.x, W - mouse.x, mouse.y, H - mouse.y);
+    var cr = CURSOR_R * scale * Math.max(0, Math.min(1, edge / 80));
+    if (cr > 0) {
+      bctx.beginPath();
+      bctx.arc(mouse.x, mouse.y, cr, 0, Math.PI * 2);
+      bctx.fillStyle = hoveredBall ? '#cc0000' : '#ffffff';
+      bctx.fill();
+    }
+  }
+
+  lctx.clearRect(0, 0, W, H);
+
+  // ── Open Projects Background Image ──
+  wmCtx.clearRect(0, 0, W, H);
+  if (bgImage.complete) window._drawCoverFit(wmCtx, bgImage, W, H);
+
+  for (var i = 0; i < balls.length; i++) {
+    var b = balls[i], nd = b.nd;
+    if (!nd.label) continue;
+    var fontSize = Math.round((nd.action === 'scroll' ? 28 : 20) * scale);
+    lctx.save();
+    lctx.font = '500 ' + fontSize + 'px "OpenSauceSans","Helvetica Neue",sans-serif';
+    lctx.textAlign    = 'center';
+    lctx.textBaseline = 'middle';
+    lctx.fillStyle = (b === hoveredBall) ? '#ffffff' : '#000000';
+    lctx.fillText(nd.label, b.x, b.y);
+    lctx.restore();
+  }
+
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+wrap.addEventListener('mousemove', function(e) {
+  var rect = wrap.getBoundingClientRect();
+  mouse.x = e.clientX - rect.left;
+  mouse.y = e.clientY - rect.top;
+  wrap.style.cursor = hoveredBall ? 'pointer' : 'none';
+});
+wrap.addEventListener('mouseleave', function() {
+  mouse.x = -999; mouse.y = -999;
+  wrap.style.cursor = 'none';
+});
+wrap.addEventListener('click', function(e) {
+  if (!hoveredBall) return;
+  if (hoveredBall.nd.action === 'scroll') {
+    document.getElementById('join-next-section').scrollIntoView({ behavior: 'smooth' });
+  } else if (hoveredBall.nd.action === 'open' && window.openProject) {
+    window.openProject(hoveredBall.nd.projectId, e.clientX, e.clientY);
+  }
+});
+
+// Parallax on the background image, same as the home hero
+window.addEventListener('scroll', function() {
+  if (!document.getElementById('page-join').classList.contains('active')) return;
+  wmCanvas.style.transform = 'translateY(' + (window.scrollY * 0.15) + 'px)';
+});
+})();
+</script>
+
+<!-- ════════════════ APPLY MODAL (reuses body-overflow-lock technique from Projects Detail Panel) ════════════════ -->
+<script>
+(function() {
+var backdrop = document.getElementById('apply-modal-backdrop');
+var closeBtn = document.getElementById('apply-modal-close');
+var openBtn  = document.getElementById('apply-open-btn');
+if (!backdrop) return;
+
+function openApplyModal() {
+  backdrop.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+function closeApplyModal() {
+  backdrop.classList.remove('active');
+  document.body.style.overflow = '';
+}
+window.openApplyModal = openApplyModal;
+
+if (openBtn) {
+  openBtn.addEventListener('click', openApplyModal);
+  openBtn.addEventListener('keydown', function(e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openApplyModal(); } });
+}
+if (closeBtn) closeBtn.addEventListener('click', closeApplyModal);
+backdrop.addEventListener('click', function(e) { if (e.target === backdrop) closeApplyModal(); });
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape' && backdrop.classList.contains('active')) closeApplyModal();
+});
+})();
+</script>
+
+<!-- ════════════════ SHARED METABALL MATH ════════════════ -->
+<script>
+// Cover-fit draw: scales img to fill a W×H canvas edge-to-edge, cropping whichever axis
+// overhangs, centered. Shared by every watermark canvas (Team orbit, Projects field, Join hero).
+window._drawCoverFit = function(ctx, img, W, H) {
+  var imgAspect = img.naturalWidth / img.naturalHeight;
+  var canvasAspect = W / H;
+  var dw, dh, ox, oy;
+  if (imgAspect > canvasAspect) {
+    dh = H; dw = H * imgAspect; ox = (W - dw) / 2; oy = 0;
+  } else {
+    dw = W; dh = W / imgAspect; ox = 0; oy = (H - dh) / 2;
+  }
+  ctx.drawImage(img, ox, oy, dw, dh);
+};
+
+// Keep balls from overlapping by more than 25% of their combined radii (two relaxation
+// passes). minDistFn(a, c) returns the two balls' combined-radius threshold, since callers
+// scale/store their radius differently (plain .r vs. .nd.r * scale).
+window._separateBalls = function(list, minDistFn) {
+  for (var pass = 0; pass < 2; pass++) {
+    for (var i = 0; i < list.length; i++) {
+      for (var j = i + 1; j < list.length; j++) {
+        var a = list[i], c = list[j];
+        var ddx = c.x - a.x, ddy = c.y - a.y;
+        var dist = Math.sqrt(ddx * ddx + ddy * ddy) || 0.001;
+        var minDist = minDistFn(a, c);
+        if (dist < minDist) {
+          var push = (minDist - dist) / 2, nx = ddx / dist, ny = ddy / dist;
+          a.x -= nx * push; a.y -= ny * push;
+          c.x += nx * push; c.y += ny * push;
+        }
+      }
+    }
+  }
+};
+
+window._makeMetaball = function(MAX_DIST, HLR, V) {
+  return function(Point, Path) {
+    function getVector(radians, length) {
+      return new Point({ angle: radians * 180 / Math.PI, length: length });
+    }
+    function metaball(c1, c2) {
+      var center1 = c1.position, center2 = c2.position;
+      var r1 = c1.bounds.width / 2, r2 = c2.bounds.width / 2;
+      var pi2 = Math.PI / 2;
+      var d = center1.getDistance(center2);
+      if (!r1 || !r2 || d > MAX_DIST || d <= Math.abs(r1 - r2)) return;
+      var u1 = 0, u2 = 0;
+      if (d < r1 + r2) {
+        u1 = Math.acos((r1*r1 + d*d - r2*r2) / (2*r1*d));
+        u2 = Math.acos((r2*r2 + d*d - r1*r1) / (2*r2*d));
+      }
+      var ang  = center2.subtract(center1).getAngleInRadians();
+      var ang2 = Math.acos((r1 - r2) / d);
+      var a1a  = ang + u1 + (ang2 - u1) * V;
+      var a1b  = ang - u1 - (ang2 - u1) * V;
+      var a2a  = ang + Math.PI - u2 - (Math.PI - u2 - ang2) * V;
+      var a2b  = ang - Math.PI + u2 + (Math.PI - u2 - ang2) * V;
+      var p1a  = center1.add(getVector(a1a, r1));
+      var p1b  = center1.add(getVector(a1b, r1));
+      var p2a  = center2.add(getVector(a2a, r2));
+      var p2b  = center2.add(getVector(a2b, r2));
+      var totalR = r1 + r2;
+      var d2 = Math.min(V * HLR, p1a.subtract(p2a).length / totalR);
+      d2 *= Math.min(1, d * 2 / totalR);
+      var r1h = r1 * d2, r2h = r2 * d2;
+      var useRed = c1.fillColor.red > 0.5 || c2.fillColor.red > 0.5;
+      var path = new Path({
+        segments: [p1a, p2a, p2b, p1b],
+        fillColor: useRed ? '#CC0000' : 'black',
+        closed: true
+      });
+      path.segments[0].handleOut = getVector(a1a - pi2, r1h);
+      path.segments[1].handleIn  = getVector(a2a + pi2, r2h);
+      path.segments[2].handleOut = getVector(a2b - pi2, r2h);
+      path.segments[3].handleIn  = getVector(a1b + pi2, r1h);
+      return path;
+    }
+    return { getVector: getVector, metaball: metaball };
+  };
+};
+
+// Shared "timeline metaballs" engine for the News (Home) and Publications (year) canvases:
+// one circle per group, floating along a vertical track line, connected by the metaball math
+// above, with labels + hover wiring driven by the DOM rows belonging to each group. The two
+// callers differ only in what a "group" is keyed by, which DOM rows drive its hover, how to
+// find its on-screen anchor Y, and (Publications only) whether ungrouped circles should be
+// parked off-canvas — all captured in opts so this stays call-order-safe paperscript glue.
+window._makeTimelineMetaballs = function(Point, Path, Group, PointText, Color, Size, view, opts) {
+  var groups = opts.groups;
+  var RADIUS   = 72;
+  var MAX_DIST = 280;
+  var HLR      = 2.4;
+  var V        = 0.5;
+
+  var trackLine = new Path.Line({
+      from: new Point(view.size.width / 2, 0),
+      to:   new Point(view.size.width / 2, view.size.height),
+      strokeColor: new Color(0, 0, 0, 0.1),
+      strokeWidth: 1
+  });
+
+  var connectionsGroup = new Group();
+
+  var circles = groups.map(function(group) {
+      var c = new Path.Circle({ center: opts.hideOffscreen ? new Point(-9999, -9999) : view.center, radius: RADIUS });
+      c.fillColor       = 'black';
+      c._group          = group;
+      c._floatPhaseX    = Math.random() * Math.PI * 2;
+      c._floatPhaseY    = Math.random() * Math.PI * 2;
+      c._floatPeriod    = 3 + Math.random() * 3;
+      c._isHovered      = false;
+      c._currentRadius  = RADIUS;
+      c._targetRadius   = RADIUS;
+      return c;
+  });
+
+  var labels = groups.map(function(group) {
+      return new PointText({
+          content:       opts.labelText(group),
+          fillColor:     'white',
+          fontFamily:    '"OpenSauceSans","Helvetica Neue",sans-serif',
+          fontWeight:    '400',
+          fontSize:      Math.round(RADIUS * 0.32),
+          justification: 'center'
+      });
+  });
+
+  // Group each circle with its label so they move together in z-order
+  var ballGroups = groups.map(function(group, i) {
+      return new Group([circles[i], labels[i]]);
+  });
+
+  // Wire hover from each group's DOM rows
+  groups.forEach(function(group, gi) {
+      opts.hoverEls(group).forEach(function(el) {
+          el.addEventListener('mouseenter', function() {
+              circles[gi]._isHovered    = true;
+              circles[gi].fillColor     = '#CC0000';
+              circles[gi]._targetRadius = RADIUS * 1.25;
+              ballGroups[gi].bringToFront();
+          });
+          el.addEventListener('mouseleave', function() {
+              circles[gi]._isHovered    = false;
+              circles[gi].fillColor     = 'black';
+              circles[gi]._targetRadius = RADIUS;
+          });
+      });
+  });
+
+  var metaball = window._makeMetaball(MAX_DIST, HLR, V)(Point, Path).metaball;
+
+  function regenerate() {
+      connectionsGroup.removeChildren();
+      for (var i = 0; i < circles.length; i++) {
+          for (var j = i - 1; j >= 0; j--) {
+              if (opts.hideOffscreen && (circles[i].position.x < -500 || circles[j].position.x < -500)) continue;
+              var p = metaball(circles[i], circles[j]);
+              if (p) connectionsGroup.addChild(p);
+          }
+      }
+  }
+
+  var time = 0;
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var canvasEl = document.getElementById(opts.canvasId);
+
+  function onFrame(event) {
+      if (!document.getElementById('page-' + opts.pageId).classList.contains('active')) return;
+      // Sync canvas buffer to CSS container when the page becomes visible — without it,
+      // view.viewSize stays whatever it was measured as at Paper.js setup time, which is
+      // wrong/stretched if this page was hidden then (e.g. after a refresh landed elsewhere).
+      var wrapEl = document.getElementById(opts.wrapId);
+      if (wrapEl && wrapEl.offsetWidth > 0) {
+          var wrapW = wrapEl.offsetWidth, wrapH = wrapEl.offsetHeight;
+          if (view.viewSize.width !== wrapW || view.viewSize.height !== wrapH) {
+              view.viewSize = new Size(wrapW, wrapH);
+          }
+      }
+      if (!view.size.width) return;
+      if (!reduceMotion) time += event.delta;
+      var rect    = canvasEl.getBoundingClientRect();
+      var trackX  = view.size.width / 2;
+      var centerY = view.size.height / 2;
+
+      trackLine.segments[0].point = new Point(trackX, 0);
+      trackLine.segments[1].point = new Point(trackX, view.size.height);
+
+      var anchorYs = circles.map(function(c) { return opts.anchorY(c, rect, centerY); });
+
+      var activeIdx = 0, minDist = Infinity;
+      anchorYs.forEach(function(ay, i) {
+          if (opts.hideOffscreen && ay < -100) return;
+          var d = Math.abs(ay - centerY);
+          if (d < minDist) { minDist = d; activeIdx = i; }
+      });
+
+      circles.forEach(function(c, i) {
+          var anchorY = anchorYs[i];
+          if (opts.hideOffscreen && anchorY < -100) {
+              c.position = new Point(-9999, -9999);
+              if (labels[i]) labels[i].visible = false;
+              return;
+          }
+          if (opts.hideOffscreen && labels[i]) labels[i].visible = true;
+
+          var t  = time;
+          var fx = Math.sin(t * (Math.PI * 2 / c._floatPeriod) + c._floatPhaseX) * 4;
+          var fy = Math.cos(t * (Math.PI * 2 / c._floatPeriod) + c._floatPhaseY) * 3;
+          var cy  = anchorY + fy;
+          var pad = c._currentRadius + 6;
+          cy = Math.max(pad, Math.min(view.size.height - pad, cy));
+          c.position = new Point(trackX + fx, cy);
+
+          // Lerp radius and scale the circle path from its center
+          c._currentRadius += (c._targetRadius - c._currentRadius) * 0.08;
+          var curR = c.bounds.width / 2;
+          if (curR > 0 && Math.abs(curR - c._currentRadius) > 0.1) {
+              c.scale(c._currentRadius / curR, c.position);
+          }
+
+          var lb = labels[i];
+          if (lb) {
+              lb.fontSize = Math.round(c._currentRadius * 0.32);
+              lb.point = new Point(c.position.x, c.position.y);
+              if (lb.bounds.height > 0) {
+                  lb.point = new Point(c.position.x, c.position.y + (c.position.y - lb.bounds.center.y));
+              }
+          }
+      });
+
+      // Bring prev → next → active groups to front (each group: circle below its own label)
+      [activeIdx - 1, activeIdx + 1, activeIdx].forEach(function(idx) {
+          if (idx >= 0 && idx < ballGroups.length) ballGroups[idx].bringToFront();
+      });
+
+      regenerate();
+  }
+
+  function onMouseMove(event) {
+      var hit = -1;
+      for (var i = 0; i < circles.length; i++) {
+          if (opts.hideOffscreen && circles[i].position.x < -100) continue;
+          if (event.point.getDistance(circles[i].position) <= circles[i]._currentRadius) { hit = i; break; }
+      }
+      circles.forEach(function(c, i) {
+          if (!c._isHovered) {
+              c.fillColor     = (i === hit) ? '#CC0000' : 'black';
+              c._targetRadius = (i === hit) ? RADIUS * 1.25 : RADIUS;
+          }
+      });
+      if (hit >= 0) ballGroups[hit].bringToFront();
+      view.element.style.cursor = (hit >= 0) ? 'pointer' : 'default';
+  }
+
+  view.element.addEventListener('mouseleave', function() {
+      circles.forEach(function(c) {
+          if (!c._isHovered) { c.fillColor = 'black'; c._targetRadius = RADIUS; }
+      });
+      view.element.style.cursor = 'default';
+  });
+
+  return { onFrame: onFrame, onMouseMove: onMouseMove };
+};
+</script>
+
+<!-- ════════════════ BLOB HOVER (shared DOM hover utility — reuses metaball blur/contrast + 0.08-style lerp) ════════════════ -->
+<script>
+window.initBlobHover = function(container, opts) {
+  opts = opts || {};
+  var rows = (container || document).querySelectorAll(opts.rowSelector);
+  rows.forEach(function(row) {
+    row.classList.add('blob-hover-row');
+
+    var goo = document.createElement('div');
+    goo.className = 'blob-hover-goo';
+    row.insertBefore(goo, row.firstChild);
+
+    var s = document.createElement('div'); s.className = 'blob-hover-part'; s.style.borderRadius = '50%';
+    var e = document.createElement('div'); e.className = 'blob-hover-part'; e.style.borderRadius = '50%';
+    var bar = document.createElement('div'); bar.className = 'blob-hover-part';
+    goo.appendChild(s); goo.appendChild(bar); goo.appendChild(e);
+
+    var label = null;
+    if (opts.labelSource) {
+      label = document.createElement('div');
+      label.className = 'blob-hover-label';
+      row.appendChild(label);
+    }
+
+    // Two circles + a connecting bar, all under the SVG goo filter: the circles
+    // start together at the cursor's entry point and stretch apart to the row's
+    // two edges, so the meniscus between them reads as one liquid blob emerging
+    // from that point rather than a rectangle just resizing.
+    var cur = { sx: 0, sy: 0, ex: 0, ey: 0, r: 0 };
+    var tgt = { sx: 0, sy: 0, ex: 0, ey: 0, r: 0 };
+    var raf = null, active = false;
+
+    function apply() {
+      var d = cur.r * 2;
+      s.style.left = (cur.sx - cur.r) + 'px'; s.style.top = (cur.sy - cur.r) + 'px';
+      s.style.width = d + 'px'; s.style.height = d + 'px';
+      e.style.left = (cur.ex - cur.r) + 'px'; e.style.top = (cur.ey - cur.r) + 'px';
+      e.style.width = d + 'px'; e.style.height = d + 'px';
+      var barX = Math.min(cur.sx, cur.ex), barW = Math.abs(cur.ex - cur.sx);
+      bar.style.left = barX + 'px'; bar.style.top = (cur.sy - cur.r) + 'px';
+      bar.style.width = barW + 'px'; bar.style.height = d + 'px';
+
+      if (label) {
+        var rowW = row.clientWidth;
+        var coverage = rowW > 0 ? (barW + d) / rowW : 0;
+        label.style.opacity  = (active && coverage > 0.55) ? '1' : '0';
+        label.style.fontSize = Math.max(10, Math.min(cur.r * 0.7, 40)) + 'px';
+        label.textContent = typeof opts.labelSource === 'function' ? opts.labelSource(row) : opts.labelSource;
+      }
+    }
+
+    function loop() {
+      var k = 0.18;
+      cur.sx += (tgt.sx - cur.sx) * k; cur.sy += (tgt.sy - cur.sy) * k;
+      cur.ex += (tgt.ex - cur.ex) * k; cur.ey += (tgt.ey - cur.ey) * k;
+      cur.r  += (tgt.r  - cur.r)  * k;
+      apply();
+      var rem = Math.abs(tgt.sx - cur.sx) + Math.abs(tgt.ex - cur.ex) + Math.abs(tgt.r - cur.r);
+      if (rem > 0.3) { raf = requestAnimationFrame(loop); }
+      else { raf = null; }
+    }
+
+    row.addEventListener('mouseenter', function(ev) {
+      var rect = row.getBoundingClientRect();
+      var ex0 = ev.clientX - rect.left, ey0 = ev.clientY - rect.top;
+      var edgeGap = 4;
+      var capR = rect.height / 2 - edgeGap;
+      cur.sx = ex0; cur.sy = ey0; cur.ex = ex0; cur.ey = ey0; cur.r = 6;
+      tgt.sx = capR + edgeGap; tgt.sy = rect.height / 2;
+      tgt.ex = rect.width - capR - edgeGap; tgt.ey = rect.height / 2;
+      tgt.r = capR;
+      active = true;
+      if (!raf) raf = requestAnimationFrame(loop);
+    });
+    row.addEventListener('mouseleave', function(ev) {
+      var rect = row.getBoundingClientRect();
+      var mx = ev.clientX - rect.left, my = ev.clientY - rect.top;
+      active = false;
+      tgt.sx = mx; tgt.sy = my; tgt.ex = mx; tgt.ey = my; tgt.r = 0;
+      if (!raf) raf = requestAnimationFrame(loop);
+    });
+  });
+};
+</script>
+
+<!-- ════════════════ NEWS METABALL CANVAS (Paper.js) ════════════════ -->
+<script type="text/paperscript" canvas="news-canvas">
+// One metaball per unique month-year, using the Paper.js bezier metaball algorithm
+// (adapted from the original Metaball script by SATO Hiroyuki), driven by the shared
+// window._makeTimelineMetaballs engine (also used by the Publications canvas below).
+var _tl = window._makeTimelineMetaballs(Point, Path, Group, PointText, Color, Size, view, {
+    groups:    window._ntlGroups || [],
+    canvasId:  'news-canvas',
+    pageId:    'home',
+    wrapId:    'news-canvas-wrap',
+    labelText: function(group) { return group.date; },
+    hoverEls:  function(group) { return group.itemEls; },
+    anchorY: function(c, rect) {
+        var aRect = c._group.itemEls[0].getBoundingClientRect();
+        return aRect.top + aRect.height * 0.5 - rect.top;
+    }
+});
+function onFrame(event) { _tl.onFrame(event); }
+function onMouseMove(event) { _tl.onMouseMove(event); }
+</script>
+
+<!-- ════════════════ PUBLICATIONS YEAR GROUPS + SORTED VIEW ════════════════ -->
+<script>
+(function() {
+// Collect ALL .pub-year spans, grouped by year (all occurrences across sections)
+var yearMap = {};
+var yearOrder = [];
+document.querySelectorAll('.pub-year').forEach(function(el) {
+  var yr = el.textContent.trim();
+  if (!yearMap[yr]) {
+    yearMap[yr] = { year: yr, yearEls: [], entryEls: [] };
+    yearOrder.push(yr);
+  }
+  yearMap[yr].yearEls.push(el);
+});
+
+// Assign original pub-entry elements to their year group for metaball hover wiring
+document.querySelectorAll('.pub-section').forEach(function(section) {
+  var currentYr = null;
+  Array.prototype.slice.call(section.children).forEach(function(child) {
+    if (child.classList.contains('pub-year')) {
+      currentYr = child.textContent.trim();
+    } else if (child.classList.contains('pub-entry') && currentYr && yearMap[currentYr]) {
+      yearMap[currentYr].entryEls.push(child);
+    }
+  });
+});
+
+// Collect all pub-entries (excluding awards) with their year for sorted view,
+// and prepend a "YEAR · TYPE" label to each (same style as the news date row)
+var TYPE_LABELS = { book: 'Book Chapter', journal: 'Journal', conference: 'Conference' };
+var allPubs = [];
+document.querySelectorAll('.pub-section').forEach(function(section) {
+  if (section.dataset.type === 'awards') return;
+  var typeLabel = TYPE_LABELS[section.dataset.type] || '';
+  var currentYr = null;
+  Array.prototype.slice.call(section.children).forEach(function(child) {
+    if (child.classList.contains('pub-year')) {
+      currentYr = child.textContent.trim();
+    } else if (child.classList.contains('pub-entry') && currentYr) {
+      var label = document.createElement('div');
+      label.className = 'ntl-date-row';
+      label.innerHTML = '<span class="ntl-date">' + currentYr + '</span><span class="ntl-dot">&middot;</span><span class="ntl-cat">' + typeLabel + '</span>';
+      child.insertBefore(label, child.firstChild);
+      allPubs.push({ year: parseInt(currentYr), el: child });
+    }
+  });
+});
+allPubs.sort(function(a, b) { return b.year - a.year; });
+
+// Build #pub-all-sorted and register its year spans with yearMap
+var container = document.getElementById('pub-all-sorted');
+if (container) {
+  var heading = document.createElement('div');
+  heading.className = 'pub-type';
+  heading.textContent = 'Publications';
+  container.appendChild(heading);
+  var lastYr = null;
+  allPubs.forEach(function(pub) {
+    var yrKey = String(pub.year);
+    if (pub.year !== lastYr) {
+      lastYr = pub.year;
+      var yrSpan = document.createElement('span');
+      yrSpan.className = 'pub-year';
+      yrSpan.textContent = yrKey;
+      container.appendChild(yrSpan);
+      if (yearMap[yrKey]) yearMap[yrKey].yearEls.push(yrSpan);
+    }
+    var clone = pub.el.cloneNode(true);
+    container.appendChild(clone);
+    if (yearMap[yrKey]) yearMap[yrKey].entryEls.push(clone);
+  });
+  // Set initial state: show sorted view, hide section lists (keep awards)
+  container.style.display = 'block';
+}
+document.querySelectorAll('.pub-section').forEach(function(s) {
+  s.style.display = s.dataset.type === 'awards' ? 'block' : 'none';
+});
+
+// Sort years descending and export for metaball canvas
+yearOrder.sort(function(a, b) { return parseInt(b) - parseInt(a); });
+window._pubYearGroups = yearOrder.map(function(yr) { return yearMap[yr]; });
+})();
+</script>
+
+<!-- ════════════════ PUBLICATIONS METABALL CANVAS (Paper.js) ════════════════ -->
+<script type="text/paperscript" canvas="pub-canvas">
+// Same engine as the News canvas above, keyed by year instead of month, with
+// hideOffscreen so years hidden by the type filter park off-canvas instead of showing.
+var _tl = window._makeTimelineMetaballs(Point, Path, Group, PointText, Color, Size, view, {
+    groups:        window._pubYearGroups || [],
+    canvasId:      'pub-canvas',
+    pageId:        'publications',
+    wrapId:        'pub-canvas-wrap',
+    hideOffscreen: true,
+    labelText: function(group) { return group.year; },
+    hoverEls:  function(group) { return group.entryEls; },
+    anchorY: function(c, rect, centerY) {
+        // Pick the visible span for this year closest to canvas center
+        var best = -9999, bestDist = Infinity;
+        c._group.yearEls.forEach(function(yearEl) {
+            if (yearEl.offsetParent === null) return;
+            var aRect = yearEl.getBoundingClientRect();
+            if (aRect.height === 0) return;
+            var y = aRect.top + aRect.height * 0.5 - rect.top;
+            var dist = Math.abs(y - centerY);
+            if (dist < bestDist) { bestDist = dist; best = y; }
+        });
+        return best;
+    }
+});
+function onFrame(event) { _tl.onFrame(event); }
+function onMouseMove(event) { _tl.onMouseMove(event); }
+</script>
+
+<!-- ════════════════ BLOB HOVER — PAGE WIRING ════════════════ -->
+<script>
+(function() {
+  // 3a — Home news badges (additive to the existing news-canvas hover listeners)
+  window.initBlobHover(document.getElementById('home-news'), {
+    rowSelector: '.ntl-item'
+  });
+
+  // 4a — Google Scholar link, mini scale (no label — it's a link, not a category row)
+  window.initBlobHover(document.getElementById('page-publications'), {
+    rowSelector: 'a.pill[href*="scholar.google"]'
+  });
+
+  // 4b — Publication rows (year-blob canvas swell listeners are untouched)
+  window.initBlobHover(document.getElementById('page-publications'), {
+    rowSelector: '.pub-entry'
+  });
+
+  // 5e — Join "ready to join us?" button
+  window.initBlobHover(document.getElementById('page-join'), {
+    rowSelector: '#apply-open-btn'
+  });
+})();
+</script>
+
+<!-- ════════════════ HERO METABALL NAVIGATION — CIRCLE REVEAL (does not modify the frozen hero
+     metaball script; adds an independent click listener on the same wrap, and wraps window.go,
+     which is already wrapped once by the Projects Detail Panel script above) ════════════════ -->
+<script>
+(function() {
+  var heroWrap = document.getElementById('hero-canvas-wrap');
+  if (heroWrap) {
+    heroWrap.addEventListener('click', function(e) {
+      window._heroNavClickXY = [e.clientX, e.clientY, Date.now()];
+    });
+  }
+
+  var _go = window.go;
+  var pending = null; // { target, timeoutId } for an in-flight wipe, if any
+
+  function finishWipe(target) {
+    target.style.position = '';
+    target.style.inset = '';
+    target.style.zIndex = '';
+    target.style.overflowY = '';
+    target.style.background = '';
+    target.style.transition = '';
+    target.style.clipPath = '';
+  }
+
+  window.go = function(page) {
+    var recorded = window._heroNavClickXY;
+    window._heroNavClickXY = null;
+    // Only trust the recorded click if it happened right now, in the same synchronous
+    // click dispatch that's causing this go() call — a click on hero space that missed
+    // every ball otherwise sits there and gets mistaken for the origin of some unrelated
+    // later navigation (e.g. a plain nav-bar click), which is what was wrapping the WRONG
+    // page — including #page-home itself — in this overlay treatment.
+    var xy = (recorded && Date.now() - recorded[2] < 200) ? recorded : null;
+
+    // A previous wipe still mid-flight when a new navigation starts must be cancelled and
+    // cleaned up immediately — otherwise its queued setTimeout fires later against whatever
+    // page is active by then, re-running _go() for the OLD target and leaving that target's
+    // temporary fixed-overlay styles stuck.
+    if (pending) {
+      clearTimeout(pending.timeoutId);
+      finishWipe(pending.target);
+      pending = null;
+    }
+
+    var target = xy ? document.getElementById('page-' + page) : null;
+    if (!target) { _go(page); return; }
+
+    // Overlay the target as a fixed, full-viewport panel ON TOP of the still-visible old
+    // page (same as openProject: the old page stays put as backdrop instead of being hidden
+    // first), starting fully clipped away and growing from the click point. Only once that
+    // finishes do we hand off to the real go(), which does the actual page-switch bookkeeping
+    // and returns the target to its normal in-flow layout.
+    var clickX = xy[0], clickY = xy[1];
+    var r = Math.hypot(Math.max(clickX, window.innerWidth - clickX), Math.max(clickY, window.innerHeight - clickY));
+
+    target.classList.add('active');
+    target.style.position = 'fixed';
+    target.style.inset = '0';
+    target.style.zIndex = '550';
+    target.style.overflowY = 'auto';
+    target.style.background = 'var(--white)';
+    target.style.transition = 'none';
+    target.style.clipPath = 'circle(0px at ' + clickX + 'px ' + clickY + 'px)';
+    target.getBoundingClientRect();
+    target.style.transition = 'clip-path .6s ease-in-out';
+    target.style.clipPath = 'circle(' + r + 'px at ' + clickX + 'px ' + clickY + 'px)';
+
+    var timeoutId = setTimeout(function() {
+      pending = null;
+      _go(page);
+      finishWipe(target);
+      // _go()'s own updateNavTheme() ran a moment ago while target was still the fixed
+      // overlay — a layout state that doesn't match its real in-flow position, so the
+      // nav theme it computed can be stale. Recompute now that target is back in normal flow.
+      updateNavTheme();
+    }, 600);
+    pending = { target: target, timeoutId: timeoutId };
+  };
+})();
+</script>
+
+</body>
+</html>
