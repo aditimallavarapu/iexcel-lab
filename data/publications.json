@@ -1,0 +1,212 @@
+[
+  {
+    "id": "pub-book2021",
+    "type": "book",
+    "year": "2021",
+    "title": "Co-designing Learning Dashboards for Informal Educators",
+    "citation": "Beheshti, E., Lyons, L., Mallavarapu, A., Thompson, W., Wallingford, B., & Uzzo, S. (2021). Co-designing Learning Dashboards for Informal Educators in H. Ba, K. McMillan Culp, and M. Honey (Eds.), *Design Make Play for Equity, Inclusion, and Agency*, Routledge.",
+    "link": "",
+    "linkLabel": "",
+    "note": ""
+  },
+  {
+    "id": "pub-plos2026",
+    "type": "journal",
+    "year": "2026",
+    "title": "Who Eats Whom? A global food web derived from citizen science",
+    "citation": "Allf, B. C., Mallavarapu, A., Kikuchi, D. W., Vasudeva, N., Dunn, R. R. \"Who Eats Whom? A global food web derived from citizen science.\" *PLOS Biology* (Sept. 2026).",
+    "link": "https://doi.org/10.1371/journal.pbio.3003988",
+    "linkLabel": "DOI",
+    "note": ""
+  },
+  {
+    "id": "pub-ijstem2026",
+    "type": "journal",
+    "year": "2026",
+    "title": "A Better Fit: Using Data Roles to Appeal to More Learners and Promote Critical Data Literacy",
+    "citation": "Risha, Z., Mallavarapu, A., Farzan, R., Booth, J., Sondel, B., Walker, E. \"A Better Fit: Using Data Roles to Appeal to More Learners and Promote Critical Data Literacy.\" *International Journal of STEM Education* (2026).",
+    "link": "",
+    "linkLabel": "",
+    "note": "In Press"
+  },
+  {
+    "id": "pub-cs2026-wew",
+    "type": "journal",
+    "year": "2026",
+    "title": "A Complex Systems Approach to Modeling Global Patterns of Who Eats Whom from Crowdsourced Data",
+    "citation": "Mallavarapu, A., Nair, S., Middha, L., Dunn, R., Allf, B., Uzzo, S. \"A Complex Systems Approach to Modeling Global Patterns of Who Eats Whom from Crowdsourced Data.\" *Complex Systems*, Special Issue of Complex Networks (2026).",
+    "link": "",
+    "linkLabel": "",
+    "note": "Under Review"
+  },
+  {
+    "id": "pub-behav2026",
+    "type": "journal",
+    "year": "2026",
+    "title": "Beyond prior knowledge: The predictive role of knowledge-building in Tutor Learning",
+    "citation": "Ameen, M., Shahriar, T., Mallavarapu, A., Jiang, S., Matsuda, N. \"Beyond prior knowledge: The predictive role of knowledge-building in Tutor Learning.\" *Behaviormetrika* (2026), pp. 1–24.",
+    "link": "https://doi.org/10.1007/s41237-026-00294-9",
+    "linkLabel": "DOI",
+    "note": ""
+  },
+  {
+    "id": "pub-jla2022",
+    "type": "journal",
+    "year": "2022",
+    "title": "Exploring the Utility of Social-Network Derived Collaborative Opportunity Temperature Readings",
+    "citation": "Mallavarapu, A., Lyons, L., & Uzzo, S. (2022). Exploring the Utility of Social-Network Derived Collaborative Opportunity Temperature Readings for Informing Design and Research of Large-Group Immersive Learning Environments. *Journal of Learning Analytics*, 9(1), 53–76.",
+    "link": "https://doi.org/10.18608/jla.2022.7419",
+    "linkLabel": "DOI",
+    "note": ""
+  },
+  {
+    "id": "pub-ijce2021",
+    "type": "journal",
+    "year": "2021",
+    "title": "Formative Fugues: Reconceptualizing Formative Feedback for Complex Systems Learning Environments",
+    "citation": "Mallavarapu, A., Uzzo, S., & Lyons, L. (2021). Formative Fugues: Reconceptualizing Formative Feedback for Complex Systems Learning Environments. *International Journal of Complexity in Education*, 2(2), 4–46.",
+    "link": "",
+    "linkLabel": "",
+    "note": ""
+  },
+  {
+    "id": "pub-ets2021",
+    "type": "journal",
+    "year": "2021",
+    "title": "Collective Usability: Using Simulation Tools to Explore Embodied Design Challenges",
+    "citation": "Lyons, L., & Mallavarapu, A. (2021). Collective Usability: Using Simulation Tools to Explore Embodied Design Challenges in Immersive, Shared Mixed-Reality Experiences. *Journal of Educational Technology & Society*, 24(2).",
+    "link": "",
+    "linkLabel": "",
+    "note": ""
+  },
+  {
+    "id": "pub-jedm2015",
+    "type": "journal",
+    "year": "2015",
+    "title": "Developing Computational Methods to Measure and Track Learners' Spatial Reasoning",
+    "citation": "Mallavarapu, A., Lyons, L., Slattery, B., Shelley, T., Minor, E., & Zellner, M. (2015). Developing Computational Methods to Measure and Track Learners' Spatial Reasoning in an Open-Ended Simulation. *Journal of Educational Data Mining* 7(2), 49–82.",
+    "link": "",
+    "linkLabel": "",
+    "note": ""
+  },
+  {
+    "id": "pub-cn2025-wew",
+    "type": "conference",
+    "year": "2025",
+    "title": "Who Eats Whom: Modeling trophic interaction networks with large-scale, crowdsourced ecological data",
+    "citation": "Mallavarapu, A., Uzzo, S., Vasudeva, N., Dunn, R., Allf, B. \"Who Eats Whom: Modeling trophic interaction networks with large-scale, crowdsourced ecological data.\" *COMPLEX NETWORKS 2025*. Springer. Dec. 2025.",
+    "link": "",
+    "linkLabel": "",
+    "note": ""
+  },
+  {
+    "id": "pub-aied2025",
+    "type": "conference",
+    "year": "2025",
+    "title": "Tell Me Who Your Students Are: GPT Can Generate Valid Multiple-Choice Questions",
+    "citation": "Shimmei, M., Uto, M., Matsubayashi, Y., Inui, K., Mallavarapu, A., & Matsuda, N. (2025). \"Tell Me Who Your Students Are: GPT Can Generate Valid Multiple-Choice Questions When Students' (Mis)Understanding Is Hinted.\" *AIED 2025 Late Breaking Results*, Palermo, Italy.",
+    "link": "",
+    "linkLabel": "",
+    "note": "Best Late Breaking Results Paper Award"
+  },
+  {
+    "id": "pub-edm2024",
+    "type": "conference",
+    "year": "2024",
+    "title": "Exploring AI-powered Multimodal Analogies for Science Education",
+    "citation": "Sehgal, S., Bhavya, B., Chivukula, K., Zhai, C., & Mallavarapu, A. (2024). Exploring AI-powered Multimodal Analogies for Science Education. *EDM 2024*.",
+    "link": "",
+    "linkLabel": "",
+    "note": ""
+  },
+  {
+    "id": "pub-cn2023",
+    "type": "conference",
+    "year": "2023",
+    "title": "Network based methodology for characterizing interdisciplinary expertise in emerging research",
+    "citation": "Mallavarapu, A., Walker, E., Cassandra, K., Gardner, S., Roschelle, J. & Uzzo, S. (2023). Network based methodology for characterizing interdisciplinary expertise in emerging research. *International Conference of Complex Networks and their Applications*, Menton, France. Springer.",
+    "link": "",
+    "linkLabel": "",
+    "note": ""
+  },
+  {
+    "id": "pub-ph2022",
+    "type": "conference",
+    "year": "2022",
+    "title": "Understanding Barriers of Missing Data in Personal Informatics Systems",
+    "citation": "Wen, N., Mallavarapu, A., Biehl, J., Walker, E., & Babichenko, D. (2022). Understanding Barriers of Missing Data in Personal Informatics Systems. *PervasiveHealth 2022* (pp. 603–618). Springer.",
+    "link": "",
+    "linkLabel": "",
+    "note": ""
+  },
+  {
+    "id": "pub-icls2022",
+    "type": "conference",
+    "year": "2022",
+    "title": "Proposing a Role-Based Framework for Data Literacy",
+    "citation": "Risha, Z., Mallavarapu, A., Rosta, F., Jaime, B., Dondal, B., & Walker, E. (2022). Proposing a Role-Based Framework for Data Literacy. *ICLS 2022*. Hiroshima, Japan.",
+    "link": "",
+    "linkLabel": "",
+    "note": ""
+  },
+  {
+    "id": "pub-cscl2021",
+    "type": "conference",
+    "year": "2021",
+    "title": "Studying Shared Regulation in Immersive Learning Environments",
+    "citation": "Levy-Cohen, R., Mallavarapu, A., Lyons, L., & Uzzo, S. (2021). Studying Shared Regulation in Immersive Learning Environments. *CSCL 2021* (pp. 100–115).",
+    "link": "",
+    "linkLabel": "",
+    "note": ""
+  },
+  {
+    "id": "pub-edm2020",
+    "type": "conference",
+    "year": "2020",
+    "title": "Exploration Maps, Beyond Top Scores: Designing Formative Feedback for Open-Ended Problems",
+    "citation": "Mallavarapu, A., & Lyons, L. (2020). Exploration Maps, Beyond Top Scores: Designing Formative Feedback for Open-Ended Problems. *EDM 2020*, 790–795.",
+    "link": "",
+    "linkLabel": "",
+    "note": ""
+  },
+  {
+    "id": "pub-chi2020",
+    "type": "conference",
+    "year": "2020",
+    "title": "Design Considerations for Data-Driven Dashboards",
+    "citation": "Beheshti, E., Lyons, L., Mallavarapu, A., Wallingford, B., & Uzzo, S. (2020). Design Considerations for Data-Driven Dashboards. *CHI 2020 Extended Abstracts* (pp. 1–9).",
+    "link": "",
+    "linkLabel": "",
+    "note": ""
+  },
+  {
+    "id": "pub-chi2019",
+    "type": "conference",
+    "year": "2019",
+    "title": "Connect-to-Connected Worlds: Piloting a Mobile, Data-Driven Reflection Tool",
+    "citation": "Mallavarapu, A., Lyons, L., Uzzo, S., Thompson, W., Levy-Cohen, R., & Slattery, B. (2019). Connect-to-Connected Worlds: Piloting a Mobile, Data-Driven Reflection Tool for an Open-Ended Simulation at a Museum. *CHI 2019* (pp. 1–14). ACM Press.",
+    "link": "",
+    "linkLabel": "",
+    "note": ""
+  },
+  {
+    "id": "pub-amr-gss2026",
+    "type": "poster",
+    "year": "2026",
+    "title": "Exploring the Design Space for an Interactive Learning Environment to Understand the Complex System of Antimicrobial Resistance",
+    "citation": "Wickizer, O., Gunda, S., Gakpo, J., Sanders, K., Jhala, A., Chi, M., Mallavarapu, A. \"Exploring the Design Space for an Interactive Learning Environment to Understand the Complex System of Antimicrobial Resistance.\" *NC State University Graduate Student Research Symposium* (Apr. 2026).",
+    "link": "",
+    "linkLabel": "",
+    "note": ""
+  },
+  {
+    "id": "pub-amr-urcs2026",
+    "type": "poster",
+    "year": "2026",
+    "title": "Designing a One Health Game for AMR Awareness",
+    "citation": "Gunda, S., Wickizer, O., Gakpo, J., Sanders, K., Jhala, A., Chi, M., Mallavarapu, A. \"Designing a One Health Game for AMR Awareness.\" *2026 Spring Undergraduate Research & Creativity Symposium* (Apr. 2026).",
+    "link": "",
+    "linkLabel": "",
+    "note": ""
+  }
+]

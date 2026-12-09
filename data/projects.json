@@ -1,0 +1,541 @@
+[
+  {
+    "id": "amr",
+    "category": "lab",
+    "status": "active",
+    "statusNote": "",
+    "name": "AMR — Antimicrobial Resistance Game Design",
+    "shortName": "AMR",
+    "description": [
+      "Antimicrobial resistance (AMR) is a critical One Health challenge that spans food, water, human, and animal systems, but most existing AMR educational games narrow the topic down to antibiotic usage alone, or require expert oversight to run. This project is designing a scientifically accurate, engaging serious game that immerses players collaboratively in the full, connected complexity of AMR within food and water systems, addressing broader systems-thinking challenges identified through the scholarly literature and through direct collaboration with AMR experts. Because serious games can easily fall into overly complex or confusing exploration paths, the design also incorporates AI/ML techniques to track player strategies, giving players real-time feedback and giving researchers insight into collective decision-making and how effective AMR stewardship can be fostered. The team is designing games that engage learners in formal settings (e.g., workforce development for biomedical professionals) and informal ones (museums, youth programs like 4-H)."
+    ],
+    "image": "Assets/Projects/AMR Game Concept.webp",
+    "imageAlt": "Schematic of an interactive experience that simulates situations from real-world data and lets a group of people take actions to manage antimicrobial resistance.",
+    "imageCaption": "Game concept for AMR",
+    "collaborators": [],
+    "grants": [
+      {
+        "title": "Superbugs: Game Design — GOHA GCAP Food–Water Interface seed grant (2025–2026)",
+        "people": "Dr. Catherine Sanders (CALS), Dr. Arnav Jhala and Dr. Min Chi (Computer Science)"
+      },
+      {
+        "title": "Backyard Biosecurity — GOHA Local Engagement seed grant (2026–2027)",
+        "people": "Dr. Catherine Sanders, Dr. Samuel Mwangi, Dr. Katherine McKee and Dr. Fernanda Santos (CALS)"
+      }
+    ],
+    "links": [
+      {
+        "label": "GitHub repository",
+        "url": "https://github.com/aditimallavarapu/AMR-Game"
+      }
+    ],
+    "press": [],
+    "publications": [
+      "pub-amr-gss2026",
+      "pub-amr-urcs2026"
+    ],
+    "publicationsNote": "",
+    "lookingFor": [
+      "Translating expert-workshop input and the causal model into a playable, collaborative, immersive interaction",
+      "Turning the two completed systematic reviews and expert session into full papers",
+      "Designing the AI/ML layer that will read player strategies in real time and generate feedback",
+      "Planning pilot testing with both AMR experts and general-public audiences"
+    ],
+    "team": [
+      {
+        "name": "Ory Wickizer",
+        "role": "PhD · Interactive learning environments"
+      },
+      {
+        "name": "Mokshagna Kadiyala",
+        "role": "Undergraduate · Design lead"
+      },
+      {
+        "name": "Yudi Zheng",
+        "role": "Undergraduate · Game designer"
+      },
+      {
+        "name": "Shree Ram Balakrishnan Saravanan",
+        "role": "Undergraduate · Game designer"
+      }
+    ],
+    "alumni": [
+      {
+        "name": "Sairaj Gunda",
+        "role": "Undergraduate · NC State Grand Challenges Scholar"
+      }
+    ],
+    "sections": [
+      {
+        "title": "Project Approach",
+        "items": [
+          "Review existing AMR educational games",
+          "Map systems-thinking objectives to embed in the game design",
+          "Assemble an interdisciplinary advisory group of AMR experts for iterative feedback",
+          "Involve computer science students in advanced game prototyping, then pilot with experts and the public"
+        ]
+      },
+      {
+        "title": "Progress to Date",
+        "items": [
+          "Two systematic literature reviews completed on existing AMR games and educational approaches",
+          "One expert participatory design session conducted with AMR scientists",
+          "Two posters presented; two conference abstracts submitted",
+          "Currently designing a collaborative, immersive interaction built on real AMR data and a causal model of the system"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "who-eats-whom",
+    "category": "lab",
+    "status": "active",
+    "statusNote": "",
+    "name": "Who Eats Whom",
+    "shortName": "Who Eats Whom",
+    "description": [
+      "Ecological networks of predator–prey interaction are essential for understanding how ecosystems are structured and how they function, but constructing comprehensive networks has always been resource-intensive, and existing models tend to be biased toward well-studied regions and species. The Who Eats Whom project builds and analyzes a predator–prey network spanning thousands of interactions and taxonomic groups, using crowdsourced observations from an iNaturalist feeding-behavior project. It is among the first efforts to model a real-time, scalable, empirical trophic network from validated citizen-science data, and it uses that network to study species importance, energy-flow patterns, clusters and motifs, and the network's robustness to perturbation, while candidly examining the limits of crowdsourced data for this kind of ecosystem research. Errors in the crowdsourced data led the team to devise a vision-model-based pipeline to validate species and interactions, and the team is also developing ideas for museum exhibits that engage young learners using this large-scale data."
+    ],
+    "image": "",
+    "imageAlt": "",
+    "imageCaption": "",
+    "collaborators": [
+      "Dr. Bradley Allf",
+      "Dr. Rob Dunn",
+      "Dr. Stephen Uzzo"
+    ],
+    "grants": [],
+    "links": [
+      {
+        "label": "whoeatswhom.org",
+        "url": "https://whoeatswhom.org"
+      },
+      {
+        "label": "GitHub repository",
+        "url": "https://github.com/bradleyallf/who-eats-whom/tree/staging"
+      }
+    ],
+    "press": [
+      {
+        "label": "Grist",
+        "url": "https://grist.org/science/why-scientists-want-your-photos-of-wildlife-eating-lunch/"
+      },
+      {
+        "label": "Yahoo! News",
+        "url": "https://www.yahoo.com/news/science/articles/why-scientists-want-photos-wildlife-180000033.html"
+      },
+      {
+        "label": "NC State News",
+        "url": "https://news.ncsu.edu/2026/09/who-eats-whom-research/"
+      },
+      {
+        "label": "Phys.org",
+        "url": "https://phys.org/news/2026-09-amateur-naturalists-scientists-track.html"
+      },
+      {
+        "label": "Earth.com",
+        "url": "https://www.earth.com/animals/thousands-of-wildlife-photos-are-helping-scientists-answer-one-big-question-who-eats-whom/"
+      },
+      {
+        "label": "Shaastra (IIT Madras)",
+        "url": "https://shaastramag.iitm.ac.in/special-feature/world-research-october-2026"
+      }
+    ],
+    "publications": [
+      "pub-plos2026",
+      "pub-cn2025-wew",
+      "pub-cs2026-wew"
+    ],
+    "publicationsNote": "",
+    "lookingFor": [
+      "Validating LLM-generated accessibility text against human review",
+      "Scaling the Planetary Interactive Food Web's graph queries and D3 rendering to the full dataset",
+      "Extending the BioVerify validation pipeline to validate interactions and quantifying its error/miss rate",
+      "Validating BioVerify misses through human expert review",
+      "Integrating the front end and back end of Who Eats Whom"
+    ],
+    "team": [
+      {
+        "name": "Ansh Pethani",
+        "role": "Master's · Undergraduate research coordinator"
+      },
+      {
+        "name": "Yashvi Shah",
+        "role": "Master's · Project coordinator"
+      },
+      {
+        "name": "Adam Biscoe",
+        "role": "Undergraduate · Front-end development lead"
+      },
+      {
+        "name": "Shriya Atluri",
+        "role": "Undergraduate · Back-end development"
+      },
+      {
+        "name": "Reshma Arun Chand",
+        "role": "Undergraduate · Back-end development"
+      },
+      {
+        "name": "Venkat Vulava",
+        "role": "Undergraduate · Full-stack development, BioVerify integration"
+      },
+      {
+        "name": "Aurav Khetarpal",
+        "role": "Undergraduate · Validator dashboard"
+      }
+    ],
+    "alumni": [
+      {
+        "name": "Nikhil Vasudeva",
+        "role": "Undergraduate · Front-end lead"
+      },
+      {
+        "name": "Surabhi Nair",
+        "role": "Master's · Multimodal modeling for large-scale data"
+      },
+      {
+        "name": "Lavanya Middha",
+        "role": "Master's · Multimodal modeling for large-scale data"
+      },
+      {
+        "name": "Maithili Bhoop",
+        "role": "Undergraduate · Responsive design and accessibility"
+      },
+      {
+        "name": "Carmella Holloway",
+        "role": "Undergraduate · Large-scale network visualization lead"
+      }
+    ],
+    "sections": [
+      {
+        "title": "Sub-projects",
+        "items": [
+          "**Website & accessibility redesign:** a redesign of whoeatswhom.org has already increased visitation.",
+          "**AI-based alt-text generation:** using open-source large language models to automatically generate accessibility (alt) text for the site's interaction images.",
+          "**Planetary Interactive Food Web:** a graph-database- and D3-backed tool for exploring the full, planetary-scale trophic map interactively — pull nodes apart, search, and identify chains of feeding interactions.",
+          "**BioVerify:** a computer-vision validation pipeline that checks crowdsourced predator–prey observations for accuracy before they enter the network.",
+          "**Human-in-the-loop validation:** a website-based workflow that fills the gaps left by BioVerify's misses, routing uncertain observations to human reviewers.",
+          "**Independent front/back-end integration:** a custom backend so the site no longer queries iNaturalist directly for every search — faster, and independent of that external service.",
+          "**Pilot at Marbles Kids Museum:** the team piloted a suite of Who Eats Whom games at Marbles Kids Museum."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "futurescape",
+    "category": "lab",
+    "status": "active",
+    "statusNote": "",
+    "name": "FutureScape",
+    "shortName": "FutureScape",
+    "description": [
+      "Communicating transformative solutions to changing weather and environmental conditions requires tools that bring together civic institutions, scientists, and practitioners, but interdisciplinary conversation about complex environmental problems runs into real barriers of technical language and differing conceptual frameworks. FutureScape pairs the tangibility of a board game with the visualization power of simulation: it is a serious game that elicits real human decision-making under climate change, simulating policy deliberation under imperfect information, limited resources, and time pressure. The project uses computer vision on images of gameplay to (1) detect players' decisions from their piece placements, (2) visualize consequences by analyzing the spatial arrangements, (3) extract real-time intelligence that helps players see the immediate and long-term costs and benefits of their choices, and (4) link that intelligence to established climate models to simulate the long-term, cascading, spatio-temporal consequences of the group's collective decisions — building toward human-AI teaming for environmental research."
+    ],
+    "image": "",
+    "imageAlt": "",
+    "imageCaption": "",
+    "collaborators": [
+      "Dr. Georgina Sanchez (Co-PI)",
+      "Dr. Rebecca Ward (Co-PI)"
+    ],
+    "grants": [],
+    "links": [
+      {
+        "label": "GitHub repository",
+        "url": "https://github.com/aditimallavarapu/Futurescape-Pipeline"
+      }
+    ],
+    "press": [],
+    "publications": [],
+    "publicationsNote": "",
+    "lookingFor": [
+      "Validating the vision pipeline against ground-truth board states",
+      "Expanding labeled training data with Label Studio / Grounding DINO and closing model accuracy gaps",
+      "A digital-twin web app for piece tracking and consequence simulation",
+      "Exploration metrics and integrating them into the web app's player-facing dashboard",
+      "Analyzing data from the FutureScape sessions run with ENV 101 classes (Fall 2025) and expert sessions"
+    ],
+    "team": [
+      {
+        "name": "Tirth Janak Bhatt",
+        "role": "PhD · Simulation-based environmental games"
+      },
+      {
+        "name": "Shreyas Raviprasad",
+        "role": "Master's · Back-end and ML integration lead"
+      },
+      {
+        "name": "Justin Huang",
+        "role": "Undergraduate · Data management"
+      },
+      {
+        "name": "Shivani Arunkumar",
+        "role": "Undergraduate · Front-end development"
+      },
+      {
+        "name": "Ramcharan Reddy Kottam",
+        "role": "Undergraduate · Grounding DINO and YOLO integration"
+      },
+      {
+        "name": "Vignesh Rajesh",
+        "role": "Undergraduate · API integration"
+      },
+      {
+        "name": "Nirmiti Jhunjhunwala",
+        "role": "Undergraduate · Metrics"
+      }
+    ],
+    "alumni": [],
+    "sections": [
+      {
+        "title": "Sub-projects",
+        "items": [
+          "**Board-element detection & localization:** a computer-vision pipeline that detects and locates game pieces and board elements from video.",
+          "**Training data & model validation:** using Label Studio and Grounding DINO to label board elements for model training, then testing and validating detections against ground truth.",
+          "**Digital simulation web app:** a web application that mirrors piece positions digitally and simulates the environmental events and consequences that follow from players' moves, for a more immersive experience.",
+          "**Exploration metrics:** metrics that guide and reflect players' exploration of the problem space, surfaced inside the web app."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "idr-mapping",
+    "category": "lab",
+    "status": "active",
+    "statusNote": "",
+    "name": "Interdisciplinary Research Growth & Community Analysis",
+    "shortName": "IDR Mapping",
+    "description": [
+      "This project develops a generalizable, human-centered methodology for mapping interdisciplinary research (IDR) collaborations and areas of research expertise within a research community, using publication and collaboration data rather than slower, manually coded survey data. Analyzing different research communities has led us to combine graph-based storage and analysis (Neo4j and other tools) with network-based IDR metrics — diversity and intensity of expertise — first developed in earlier work on the NSF RITEL program. The methodology is being applied at two levels: a focused case study within a single research institute, and a university-wide study of how interdisciplinarity itself has changed over time."
+    ],
+    "image": "",
+    "imageAlt": "",
+    "imageCaption": "",
+    "collaborators": [
+      "Jason Ronallo and Dr. Lauren Maynard (NC State University Libraries)",
+      "Dr. Rob Dunn (Applied Ecology)",
+      "Dr. Caitlin Albrechtsen"
+    ],
+    "grants": [],
+    "links": [
+      {
+        "label": "NC State research networks (interactive)",
+        "url": "https://aditimallavarapu.github.io/Analyzing-NC-State-Collaborations/ncstate_research_networks_new.html"
+      },
+      {
+        "label": "GitHub repository",
+        "url": "https://github.com/aditimallavarapu/Analyzing-NC-State-Collaborations/tree/main"
+      }
+    ],
+    "press": [],
+    "publications": [
+      "pub-cn2023"
+    ],
+    "publicationsNote": "Related methodology",
+    "lookingFor": [
+      "Computational methods for tracking how topics and teams evolve over time, given some projects are still active while others have wrapped up",
+      "Metrics and methods for evaluating the robustness of topic modeling to generate human-reviewable categories",
+      "Comparing detected topics against globally trending “burst keywords” to prioritize strategic gaps (feasibility, novelty, global urgency, interdisciplinary potential)",
+      "Extending the PSI case-study methodology to other communities and the larger ecosystem",
+      "Building and maintaining an automatically updating, user-facing search and visualization website"
+    ],
+    "team": [
+      {
+        "name": "Ansh Pethani",
+        "role": "Master's · Data and analysis co-lead"
+      },
+      {
+        "name": "Yashvi Shah",
+        "role": "Master's · Data and analysis co-lead"
+      },
+      {
+        "name": "Faris Faizal",
+        "role": "Undergraduate (PI-SEAS REU) · Data visualization and front-end lead"
+      },
+      {
+        "name": "Justin Huang",
+        "role": "Undergraduate · Co-authorship network analysis (PSI)"
+      }
+    ],
+    "alumni": [
+      {
+        "name": "Trisha Gite",
+        "role": "Undergraduate (PI-SEAS REU) · Semantic clustering of PSI topics"
+      },
+      {
+        "name": "Dharani Guda",
+        "role": "Master's · Data analysis lead"
+      },
+      {
+        "name": "Stephen Liu",
+        "role": "PhD · Topic modeling"
+      }
+    ],
+    "sections": [
+      {
+        "title": "Sub-projects",
+        "items": [
+          "**Plant Sciences Institute (PSI) mapping:** using publication data (2016–2025) plus expert input, this strand maps PSI's expertise areas, identifies gaps, overlaps, and under-studied but strategically important topics (via “burst keyword” detection and comparison against global plant-science trends), and identifies which researchers work in which domains. The goal is a generalizable methodology that leadership can use, and an interactive website with search and network visualization.",
+          "**NC State university-wide IDR analysis:** a parallel study of how interdisciplinary research at NC State has changed over roughly two decades, as departments and colleges have grown and hiring has become more interdisciplinary, increasingly crossing departmental and college boundaries. This strand has already produced interactive web-based visualization tools that let people explore the university's research landscape directly."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "eco-collage",
+    "category": "legacy",
+    "status": "active",
+    "statusNote": "",
+    "name": "Eco-Collage",
+    "shortName": "Eco-Collage",
+    "description": [
+      "Eco-Collage is a collaborative simulation game designed to help learners understand the spatial-reasoning principles that matter for environmental science and urban planning. Learners face a real-world challenge: placing green infrastructure in an urban neighborhood to reduce surface flooding, with their decisions tested on how well the arrangement reduces flooding and expenditure. The project analyzed different strategies of 2D spatial arrangement against a simulation of each solution's impact. Because the solution space is large, many different arrangements can score well on one or more competing “rewards,” and the system logs learners' choices and outcomes so interaction patterns and performance can be compared across students.",
+      "The project used Ripley's K statistic, an ecological measure of spatial arrangement, combined with regression to characterize learners' spatial-reasoning strategies as “good” or “bad” with respect to water-infiltration outcomes. A companion dashboard let learners compare their spatial arrangements and outcomes, and the study examined whether the interface design itself (how collaboration was mediated) shaped which strategies learners discovered, and how quickly."
+    ],
+    "image": "",
+    "imageAlt": "",
+    "imageCaption": "",
+    "collaborators": [],
+    "grants": [],
+    "links": [],
+    "press": [],
+    "publications": [
+      "pub-jedm2015"
+    ],
+    "publicationsNote": "",
+    "lookingFor": [],
+    "team": [],
+    "alumni": [],
+    "sections": []
+  },
+  {
+    "id": "connected-worlds",
+    "category": "legacy",
+    "status": "active",
+    "statusNote": "",
+    "name": "Connected Worlds",
+    "shortName": "Connected Worlds",
+    "description": [
+      "Connected Worlds is a 250 m² immersive digital exhibit at the New York Hall of Science that invites up to 50 simultaneous visitors into an open-ended, visitor-driven simulation of ecosystem interaction. Visitors act on four biomes (Desert, Plains, Jungle, Wetlands) and a system of reservoirs, a mountain stream, and a six-foot waterfall — raising their hands to plant seeds and moving foam “logs” to redirect water. The simulation detects these gestures through 12 Kinect and 3 infrared cameras, and responds as growing plants draw down water and release it back into the ecosystem through evaporation, emulating a real water cycle.",
+      "Dr. Mallavarapu's dissertation designed the computational methods and tools that extract data from visitors' interactions with the exhibit, distill it into conceptual and contextual information, and turn it into formative feedback that helps visitors understand complex-systems concepts as they play."
+    ],
+    "image": "",
+    "imageAlt": "",
+    "imageCaption": "",
+    "collaborators": [],
+    "grants": [],
+    "links": [
+      {
+        "label": "Connected Worlds video (YouTube)",
+        "url": "https://www.youtube.com/watch?v=M_6E_envpPA"
+      }
+    ],
+    "press": [],
+    "publications": [
+      "pub-ijce2021",
+      "pub-jla2022",
+      "pub-ets2021",
+      "pub-chi2019",
+      "pub-edm2020",
+      "pub-cscl2021",
+      "pub-chi2020",
+      "pub-book2021"
+    ],
+    "publicationsNote": "",
+    "lookingFor": [],
+    "team": [],
+    "alumni": [],
+    "sections": [
+      {
+        "title": "Dissertation contributions",
+        "items": [
+          "**Formative Fugues, a novel formative-feedback framework:** rather than telling learners whether they are “right” or “wrong,” the approach identifies scientifically meaningful causal sequences of learner action from a corpus of prior visitors' explorations — patterns that, like musical fugues, can be reused, recombined, and reassembled into longer chains — and surfaces them back to learners in real time to support continued exploration.",
+          "**Computational pipeline with causal modeling and pattern matching:** models the causal chains of events unfolding in the exhibit, then matches recurring, scientifically relevant sub-sequences across many simultaneous causal chains, in real time, during a live enactment of the exhibit.",
+          "**MID methodology (Multistage Implementation Design):** a staged design methodology, inspired by Wise & Vytasek's (2017) implementation-design approach, for validating computational outputs with expert practitioners. Applied to formative fugues, MID checked their alignment with the exhibit's educational goals, surfaced which practices the information afforded once educators could interpret it, and generated concrete recommendations for how the fugues should be delivered and presented."
+        ]
+      },
+      {
+        "title": "Related sub-projects",
+        "items": [
+          "OpenPose: pose-estimation methods for tracking visitor movement in the exhibit",
+          "Collaborative Temperature: proxemics and social-network-derived measures of group collaboration “temperature”",
+          "CtCW (Connect-to-Connected-Worlds): a mobile learning-analytics dashboard piloted with museum visitors",
+          "Participatory co-design: co-design sessions with museum educators to shape the exhibit's feedback tools",
+          "Mining and visualizing visitor-interaction patterns: network and sequence-mining analyses of visitor logs"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nodum",
+    "category": "other",
+    "status": "retired",
+    "statusNote": "Retired — now led by the University of Florida",
+    "name": "Knowledge Mapping — Nodum",
+    "shortName": "Nodum",
+    "description": [
+      "Systematic reviews are rigorous but slow: researchers typically spend days manually scanning hundreds or thousands of papers against inclusion and exclusion criteria. This project turns the output of a systematic review into an evidence map, and builds a companion tool, Nodum, that guides researchers through the review process and lets them incorporate new questions that emerge after the review is complete. Nodum is a web-based tool powered by a large language model, designed to make the systematic-review process both faster and more transparent, and to keep the resulting evidence map usable well after the original review ends."
+    ],
+    "image": "",
+    "imageAlt": "",
+    "imageCaption": "",
+    "collaborators": [
+      "Dr. Noah Schroeder (Co-PI)"
+    ],
+    "grants": [],
+    "links": [],
+    "press": [],
+    "publications": [],
+    "publicationsNote": "",
+    "lookingFor": [],
+    "team": [
+      {
+        "name": "Neelesh Yaddanapudi",
+        "role": "Undergraduate · Knowledge-graph backend pipeline"
+      },
+      {
+        "name": "Mokshagna Kadiyala",
+        "role": "Undergraduate · Data model and D3.js visualizations"
+      }
+    ],
+    "alumni": [
+      {
+        "name": "Rohan Khandare",
+        "role": "Master's · Knowledge Maps evidence-mapping tool"
+      }
+    ],
+    "sections": [
+      {
+        "title": "Sub-projects",
+        "items": [
+          "Designing the evidence-map data model that Nodum reads and writes",
+          "Building the LLM pipeline that classifies and maps papers against inclusion/exclusion criteria",
+          "Supporting new, post-review questions without re-running the entire systematic review",
+          "Validating Nodum's LLM-driven classifications against human-coded ground truth"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "social-networks-teaching",
+    "category": "other",
+    "status": "stub",
+    "statusNote": "",
+    "name": "Social Networks — Teaching Resource",
+    "shortName": "Social Networks",
+    "description": [],
+    "image": "",
+    "imageAlt": "",
+    "imageCaption": "",
+    "collaborators": [],
+    "grants": [],
+    "links": [],
+    "press": [],
+    "publications": [],
+    "publicationsNote": "",
+    "lookingFor": [],
+    "team": [],
+    "alumni": [],
+    "sections": []
+  }
+]

@@ -1,0 +1,23 @@
+[
+  {
+    "code": "CSC 791",
+    "name": "Multimodal Data Analysis",
+    "term": "Spring",
+    "year": "2026",
+    "description": "Multimodal data analysis is an advanced course that explores how meaning is made across data spanning multiple modalities such as language, visuals, sound, gesture, and digital media. Students engage with leading theories and hands-on methods for analyzing complex, real-world data from social media, videos, scientific images, and interactive platforms."
+  },
+  {
+    "code": "CSC 554/791",
+    "name": "Human Computer Interface",
+    "term": "Fall",
+    "year": "2025",
+    "description": "Human-Computer Interaction (HCI) is the study of principles and methods to build effective interactions between computing devices and users. This course introduces theory and practice of developing user interfaces with a particular focus on human-centered methods. Students participate in group projects to design, implement, and evaluate user interfaces."
+  },
+  {
+    "code": "CSC 442",
+    "name": "Introduction to Data Science",
+    "term": "Spring",
+    "year": "2025",
+    "description": "Data science has become increasingly important in nearly every industry sector and academic field. This course provides an overview of several foundational topics in data science, including the theory and algorithms underlying these techniques, combining computer science, statistics, and mathematics to extract knowledge from data."
+  }
+]

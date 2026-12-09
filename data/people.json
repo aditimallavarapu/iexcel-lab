@@ -1,0 +1,806 @@
+[
+  {
+    "name": "Ory Wickizer",
+    "status": "current",
+    "group": "grad",
+    "role": "PhD Student, Research Assistant",
+    "year": "2nd Year PhD Student",
+    "since": "",
+    "photo": "Assets/Team - Ory Wickizer.webp",
+    "bio": "I am a second-year PhD student in the Computer Science department developing learning tools that help people better understand complex systems through interactive play and simulation.",
+    "skills": [],
+    "interests": "Systems Thinking, Learning Science, Interactive Learning Environments",
+    "projects": "Developing an Interactive Learning Environment centered on the Antimicrobial Resistance (AMR) System",
+    "projectDescription": [
+      "Antimicrobial Resistance (AMR) is a serious global threat and a complex system. If people in different roles can better understand the leverage points in the AMR system, they can use those leverage points to help slow down AMR's harmful effects on individuals and the global community. Through our Interactive Learning Environment (ILE), we aim to help people better understand those leverage points and how they can affect them for positive change."
+    ],
+    "education": "Undergraduate degree in Robotics and Mechatronic Systems Engineering, University of Detroit Mercy; undergraduate degree in Economics and Advertising, University of Nebraska-Lincoln",
+    "links": [
+      {
+        "label": "LinkedIn",
+        "url": "https://linkedin.com/in/orywickizer/"
+      }
+    ],
+    "alumniNote": ""
+  },
+  {
+    "name": "Tirth Janak Bhatt",
+    "status": "current",
+    "group": "grad",
+    "role": "PhD Student",
+    "year": "3rd Year PhD",
+    "since": "",
+    "photo": "Assets/Team - Tirth Janak Bhatt.webp",
+    "bio": "I am a third-year PhD student in the Computer Science department.",
+    "skills": [],
+    "interests": "Machine learning applications across various fields, including applying different models to analyze data and extract insights",
+    "projects": "FutureScape",
+    "projectDescription": [],
+    "education": "MS in Computer Science, North Carolina State University; B.S. in Computer Science and Engineering, The M.S. University of Baroda, Vadodara, India",
+    "links": [
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/tirth28/"
+      },
+      {
+        "label": "Google Scholar",
+        "url": "https://scholar.google.com/citations?user=2WwyUQIAAAAJ&hl=en"
+      }
+    ],
+    "alumniNote": ""
+  },
+  {
+    "name": "Ansh Pethani",
+    "status": "current",
+    "group": "grad",
+    "role": "Graduate Research Assistant",
+    "year": "2nd Year Master's",
+    "since": "",
+    "photo": "Assets/Team - Ansh Pethani.webp",
+    "bio": "Pursuing a Master's in Computer Science with a research and project focus on LLM pipelines, data analytics, AI pipelines, and full-stack development.",
+    "skills": [],
+    "interests": "LLM pipelines, Data analytics, AI pipelines, Full-stack development",
+    "projects": "Interdisciplinary Research, Who Eats Whom",
+    "projectDescription": [],
+    "education": "MS in Computer Science, North Carolina State University",
+    "links": [
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/pethaniansh25"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/AnshPethani"
+      },
+      {
+        "label": "Website",
+        "url": "https://anshpethani.github.io/"
+      }
+    ],
+    "alumniNote": ""
+  },
+  {
+    "name": "Yashvi Shah",
+    "status": "current",
+    "group": "grad",
+    "role": "Graduate Research Assistant",
+    "year": "2nd Year Master's",
+    "since": "",
+    "photo": "Assets/Team - Yashvi Shah.webp",
+    "bio": "Pursuing a Master's in Computer Science with interests in ML workflows, LLM pipelines, and data science. I also have experience with REST APIs, cloud architectures (Azure Databricks), and full-stack development using Python.",
+    "skills": [],
+    "interests": "Machine Learning, Deep Learning, LLMs, Data Science, Computer Vision, Cloud Computing",
+    "projects": "Interdisciplinary Research (IDR), Who Eats Whom",
+    "projectDescription": [
+      "Previously developed ML and DL models for educational assessment, achieving about 85% accuracy across 3,000 test cases for automated assertion validity. Also collaborated with horticulture researchers to develop a computer vision-based platform for automated flower trait measurement and color-based breeding selection."
+    ],
+    "education": "MS in Computer Science, North Carolina State University",
+    "links": [
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/yashvi-shah-b35071252/"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/yashvinshah"
+      },
+      {
+        "label": "Website",
+        "url": "https://yashvinshah.github.io/"
+      }
+    ],
+    "alumniNote": ""
+  },
+  {
+    "name": "Shreyas Raviprasad",
+    "status": "current",
+    "group": "grad",
+    "role": "Graduate Research Assistant",
+    "year": "2nd Year Master's",
+    "since": "",
+    "photo": "Assets/Team - Shreyas Raviprasad.webp",
+    "bio": "A Master's student in Computer Science, currently focused on MLOps infrastructure and GenAI evaluation systems through my work at the iEXCEL Lab and prior industry roles. My background spans building production ML pipelines, REST APIs, and cloud-based data systems (Azure, Databricks).",
+    "skills": [],
+    "interests": "MLOps and reproducible ML infrastructure, computer vision pipelines, LLM-as-a-Judge evaluation, retrieval-augmented generation (RAG) and multimodal search, explainable AI (XAI), and applied GenAI evaluation",
+    "projects": "FutureScape",
+    "projectDescription": [],
+    "education": "Master's in Computer Science, North Carolina State University",
+    "links": [
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/sravipr/"
+      },
+      {
+        "label": "Website",
+        "url": "https://shreyas457.github.io/"
+      },
+      {
+        "label": "Google Scholar",
+        "url": "https://scholar.google.com/citations?user=YPUYuNwAAAAJ&hl=en"
+      }
+    ],
+    "alumniNote": ""
+  },
+  {
+    "name": "Mokshagna Kadiyala",
+    "status": "current",
+    "group": "undergrad",
+    "role": "Undergraduate Research Assistant",
+    "year": "Senior",
+    "since": "January 2026",
+    "photo": "Assets/Team - Mokshagna Kadiyala.webp",
+    "bio": "I'm a Computer Science major at NC State with a concentration in game development and a minor in art and design. I love building creative, playful programs, and good design is always the priority for me, not just an afterthought. I strive to make designs that are easy to sit down and use, and experientially satisfying for the user — and, importantly, for me as a designer.",
+    "skills": [
+      "Full-stack development (React, Next.js, Spring Boot, Node.js)",
+      "Large-scale data visualization with D3.js",
+      "Machine learning with PyTorch and HuggingFace Transformers",
+      "Game development and 3D design with Unity, Unreal Engine, Godot, and Blender"
+    ],
+    "interests": "Game development, interactive and creative software design, human-computer interaction, and using cutting-edge technology to build more engaging learning experiences",
+    "projects": "AMR Game, iEXCEL Website, Who Eats Whom Game, Nodum Knowledge Mapping",
+    "projectDescription": [
+      "Co-designing the AMR serious game prototype, drawing on two systematic literature reviews of over 1,000 papers and an expert participatory design session with AMR scientists across Computer Science, CALS, and public health.",
+      "Also co-building Nodum, an LLM-powered systematic review tool that maps paper corpora into evidence maps linking claims back to their sources, where I designed the underlying data model and D3.js visualizations and fine-tuned a BERTopic pipeline validated against a held-out set of 113 papers.",
+      "I've also contributed to the iEXCEL Lab website and the Who Eats Whom game."
+    ],
+    "education": "B.S. in Computer Science (Concentration: Game Development), Minor in Art and Design, North Carolina State University (expected Spring 2027)",
+    "links": [
+      {
+        "label": "LinkedIn",
+        "url": "https://linkedin.com/in/mokshagna-kadiyala"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/DestructorMK"
+      }
+    ],
+    "alumniNote": ""
+  },
+  {
+    "name": "Justin Huang",
+    "status": "current",
+    "group": "undergrad",
+    "role": "Undergraduate Research Assistant",
+    "year": "Junior",
+    "since": "",
+    "photo": "Assets/Team - Justin Huang.webp",
+    "bio": "I have been working towards enhancing my programming skills while developing useful skills to think critically about how AI can be used to guide board game play. I have been known to take up challenges to learn new things, and leverage my learning towards practical applications.",
+    "skills": [
+      "Labelling large-scale images for AI pipelines using Label Studio",
+      "Prompt engineering",
+      "AI model comparison and experimentation",
+      "Working with cutting-edge large vision models (Grounding DINO) for labelling images"
+    ],
+    "interests": "HCI, Applied AI",
+    "projects": "FutureScape, PSI Interdisciplinarity Analysis",
+    "projectDescription": [
+      "My work has been contributing to the larger goal of augmenting the FutureScape board game with an AI-driven dashboard exposing strategies and consequences of players' moves. I have been responsible for curating training data from a large number of gameplay images, sanitizing them for any identifiable information, and labelling game pieces for large-scale custom AI pipelines using cutting-edge large vision models — incorporating AI for guiding learning in interactive learning environments and serious games. This work is ongoing.",
+      "PSI: Assisted with constructing and analyzing large-scale data for co-authorship networks, exploring graph algorithms to identify collaboration patterns among 1,300 researchers. I am currently calculating centrality metrics and supporting the visualizations that communicate the findings."
+    ],
+    "education": "B.S. in Computer Science, NC State (currently pursuing)",
+    "links": [
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/justin-huang-1b8526241/"
+      }
+    ],
+    "alumniNote": ""
+  },
+  {
+    "name": "Ramcharan Reddy Kottam",
+    "status": "current",
+    "group": "undergrad",
+    "role": "Undergraduate Research Assistant",
+    "year": "Junior",
+    "since": "",
+    "photo": "Assets/Team - Ramcharan Reddy Kottam.webp",
+    "bio": "I am driven to apply computer science techniques to grand challenges in our society as a Grand Challenges Scholar at NC State. Recently I have been applying off-the-shelf AI models to scenario-planning and community-resilience board games for coastal North Carolina. These models generate the training datasets for piece identification and localization faster than manual labeling, which are then used to fine-tune a custom computer vision pipeline that captures physical board game states automatically.",
+    "skills": [],
+    "interests": "Computer Vision, LLMs, Model fine-tuning, ML for sustainability and planning",
+    "projects": "FutureScape",
+    "projectDescription": [
+      "In the FutureScape project, I am developing and refining a data-labeling pipeline to automate the transcription of physical game board states into structured data. By leveraging state-of-the-art computer vision models, my work aims to seamlessly convert analog gameplay into digital formats, facilitating real-time analysis and giving researchers high-quality data to evaluate strategies and decision-making patterns within the game."
+    ],
+    "education": "B.S. in Computer Science and Minor in Mathematics, North Carolina State University",
+    "links": [
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/ramcharan-reddy-kottam-b4028a2b1/"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/ramcharan2336"
+      }
+    ],
+    "alumniNote": ""
+  },
+  {
+    "name": "Shivani Arunkumar",
+    "status": "current",
+    "group": "undergrad",
+    "role": "Undergraduate Research Assistant",
+    "year": "Senior",
+    "since": "",
+    "photo": "Assets/Team - Shivani Arunkumar.webp",
+    "bio": "Senior studying Computer Science at NC State University. Interested in building systems that bridge computer vision and interactive design to make complex data more intuitive to explore.",
+    "skills": [],
+    "interests": "AI, Human-Computer Interaction",
+    "projects": "FutureScape — building a React-based digital board viewer and a computer vision pipeline (YOLOv8, SuperPoint) for tracking board game state",
+    "projectDescription": [
+      "FutureScape is a research project under Dr. Aditi Mallavarapu that combines a React/Vite frontend with a Flask-based computer vision backend to digitize and visualize analog board game sessions, extracting hex-grid board state from images and rendering it interactively with piece tracking, terrain data, and a timeline view."
+    ],
+    "education": "B.S. in Computer Science, North Carolina State University (Senior)",
+    "links": [
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/shivani-arunkumar-8888ba265/"
+      }
+    ],
+    "alumniNote": ""
+  },
+  {
+    "name": "Neelesh Yaddanapudi",
+    "status": "current",
+    "group": "undergrad",
+    "role": "Undergraduate Research Assistant",
+    "year": "Junior (Class of 2027), CS major with AI concentration",
+    "since": "",
+    "photo": "Assets/Team - Neelesh Yaddanapudi.webp",
+    "bio": "Hi, I'm Neelesh! I'm studying Computer Science with a concentration in Artificial Intelligence at NC State University. I'm interested in the intersection of machine learning systems and low-level optimization, and I enjoy building end-to-end pipelines that turn messy, unstructured data into something useful and queryable.",
+    "skills": [],
+    "interests": "Retrieval-Augmented Generation (RAG), multi-agent LLM systems, hardware-software co-design, LLM-based information extraction, NLP techniques",
+    "projects": "Knowledge Mapping for Scientific Publications — designing an end-to-end backend pipeline that uses semantic embeddings, topic modeling, and LLMs to extract concepts and relationships from scientific papers, then builds a Neo4j knowledge graph with REST APIs to model interdisciplinary research patterns and support scalable ingestion and visualization",
+    "projectDescription": [
+      "This project tackles the challenge of navigating the ever-growing volume of scientific literature by automatically extracting concepts and relationships from publications and representing them as a structured knowledge graph. The pipeline combines semantic embeddings and topic modeling to identify key concepts within papers, then uses LLMs to extract relationships between those concepts. The results are ingested into a Neo4j graph database, with REST APIs built on top to support querying and visualization, which lets researchers explore interdisciplinary connections and research patterns that would be difficult to spot manually across large corpora of papers."
+    ],
+    "education": "B.S. in Computer Science (Concentration: AI), North Carolina State University, expected December 2027",
+    "links": [
+      {
+        "label": "LinkedIn",
+        "url": "https://linkedin.com/in/neeleshy"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/neelesh3993"
+      }
+    ],
+    "alumniNote": ""
+  },
+  {
+    "name": "Reshma Arun Chand",
+    "status": "current",
+    "group": "undergrad",
+    "role": "Undergraduate Research Assistant",
+    "year": "Junior",
+    "since": "",
+    "photo": "Assets/Team - Reshma Arun Chand.webp",
+    "bio": "I am a junior at NC State University pursuing a B.S. in Computer Science with a minor in Data Science in Business. I enjoy tackling mathematical and computational problems and am interested in machine learning and artificial intelligence. I plan to further explore these interests through an AI concentration while learning how intelligent systems can be used to solve real-world challenges.",
+    "skills": [],
+    "interests": "Machine learning, Artificial intelligence",
+    "projects": "Who Eats Whom",
+    "projectDescription": [
+      "I am currently contributing to the Who Eats Whom research project, an ecological food web platform built using iNaturalist observations. I initially investigated redesigning the frontend network visualization to improve usability and interactive exploration. Through that work, I identified limitations in the existing data pipeline and shifted my focus toward strengthening the backend infrastructure. My work includes developing an automated incremental ETL pipeline that periodically retrieves new observations from the iNaturalist API, cleans and stores the data in PostgreSQL as the primary data source, and synchronizes the processed data with Neo4j for graph visualization. This redesign improves the scalability, maintainability, and automation of the platform while ensuring the visualization stays up to date with minimal manual intervention."
+    ],
+    "education": "B.S. in Computer Science (Minor in Data Science in Business), North Carolina State University",
+    "links": [
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/reshma-chaaral-arun-chand-2653a5352/"
+      }
+    ],
+    "alumniNote": ""
+  },
+  {
+    "name": "Aurav Khetarpal",
+    "status": "current",
+    "group": "undergrad",
+    "role": "Undergraduate Research Assistant",
+    "year": "Senior",
+    "since": "",
+    "photo": "Assets/Team - Aurav Khetarpal.webp",
+    "bio": "Computer science major with a business minor. Fun fact: I started out as a comp sci minor and business major, and ended up switching both by the time I declared.",
+    "skills": [],
+    "interests": "",
+    "projects": "Full-stack development of a validator dashboard for Who Eats Whom",
+    "projectDescription": [
+      "I built the first prototype of the validator dashboard and am now working on testing and refinement before deployment. The validator dashboard will be added as another page on Who Eats Whom, gated behind authentication so only experts can access it. Any iNaturalist observation where the user and the AI pipeline (built by Surabhi Nair) disagree gets flagged, and the dashboard lets experts review those flagged records with all the relevant details, like image and metadata. Experts can select the original observation, the AI prediction, or enter their own. Once three experts have weighed in on a flagged observation and reached a consensus, that observation is considered validated. The human-in-the-loop workflow is already built, and I am now testing and refining it."
+    ],
+    "education": "B.S. in Computer Science, North Carolina State University",
+    "links": [],
+    "alumniNote": ""
+  },
+  {
+    "name": "Shriya Atluri",
+    "status": "current",
+    "group": "undergrad",
+    "role": "Undergraduate Research Assistant",
+    "year": "Junior",
+    "since": "Summer 2026",
+    "photo": "Assets/Team - Shriya Atluri.webp",
+    "bio": "My experience with research, although recent, has exposed me to the real-world challenges and joys of creating a usable website.",
+    "skills": [
+      "Front-end and back-end integration",
+      "Backend architecture and implementation",
+      "Deployment",
+      "Git management"
+    ],
+    "interests": "Data engineering, AI",
+    "projects": "Who Eats Whom",
+    "projectDescription": [
+      "My work focuses on building the backend for the Who Eats Whom website, which maintains a relational database and a graph database, synchronizes them with recent iNaturalist records, and integrates them with the frontend via API endpoints so users can search, explore, and learn more about the eating behaviors of over 3,500 species."
+    ],
+    "education": "B.S. Computer Science with Minor in Mathematical Data Science, North Carolina State University (currently pursuing)",
+    "links": [
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/shriyaatluri27/"
+      }
+    ],
+    "alumniNote": ""
+  },
+  {
+    "name": "Adam Biscoe",
+    "status": "current",
+    "group": "undergrad",
+    "role": "Undergraduate Research Assistant",
+    "year": "Junior in Computer Science",
+    "since": "",
+    "photo": "Assets/Team - Adam Biscoe.webp",
+    "bio": "My primary background is in software engineering.",
+    "skills": [
+      "Production-ready front-end design (Figma)",
+      "Implementation with React",
+      "Deployment",
+      "Git management"
+    ],
+    "interests": "Leveraging machine learning for software engineering, ecology, and education. My goal is to obtain a master's in Computer Science by December 2028.",
+    "projects": "Who Eats Whom",
+    "projectDescription": [
+      "I primarily worked on the frontend development of the Who Eats Whom website, adding features to enhance user experience and ecological insight. My skills have been applauded and we have been able to successfully increase visitor traffic on the website from a few hundred users in a couple of months to averaging about 500 visits per month. You can visit the site here: https://whoeatswhom.org"
+    ],
+    "education": "B.S. in Computer Science (expected December 2027) and Master's in Computer Science (expected December 2028), NC State University (currently pursuing)",
+    "links": [
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/adam-biscoe/"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/adambiscoe"
+      }
+    ],
+    "alumniNote": ""
+  },
+  {
+    "name": "Rohan Khandare",
+    "status": "alumni",
+    "group": "grad",
+    "role": "Master's Research Assistant",
+    "year": "Graduated May 2026",
+    "since": "",
+    "photo": "Assets/Team - Rohan Khandare.webp",
+    "bio": "MS in Computer Science from NC State University. I worked at the intersection of NLP, information retrieval, and research tooling, building systems that help researchers make sense of large bodies of literature.",
+    "skills": [],
+    "interests": "NLP, Text embeddings, Unsupervised clustering, LLMs, Evidence mapping, AI for education",
+    "projects": "Knowledge Maps — an AI-assisted evidence mapping tool that automatically clusters and labels large collections of research papers using SciBERT embeddings, HDBSCAN, and Qwen2.5. Features a dual-mode inference pipeline (server-side Flask API and browser-based WebGPU via Transformers.js) with full data residency, so no data ever reaches a third-party model provider.",
+    "projectDescription": [],
+    "education": "MS in Computer Science, North Carolina State University (May 2026)",
+    "links": [
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/rohankhandare/"
+      }
+    ],
+    "alumniNote": "MS, May 2026 · Knowledge Maps, Nodum"
+  },
+  {
+    "name": "Maithili Bhoop",
+    "status": "alumni",
+    "group": "undergrad",
+    "role": "Undergraduate Research Assistant",
+    "year": "Junior",
+    "since": "Spring 2026",
+    "photo": "Assets/Team - Maithili Bhoop.webp",
+    "bio": "I have been known to be a quick learner, with programming and software engineering skills that I have been applauded for. Recently I have been working to incorporate and experiment with cutting-edge large language and large vision models. Outside of research, I enjoy dancing, art, and hiking. I was recently awarded the REU for Summer 2026, which supported development of accessibility features for the website.",
+    "skills": [
+      "Production-ready responsive and accessible design",
+      "Implementation with React and deployment",
+      "Git management",
+      "Large language and vision model experimentation and documentation with large amounts of data"
+    ],
+    "interests": "Human-computer interaction (HCI), vision-language models, accessibility",
+    "projects": "Who Eats Whom",
+    "projectDescription": [
+      "I have specialized in front-end development, specifically making the design responsive and adding accessible features for the website. Recently, to generate alternative text for over 24,000 images in the website's database, I have been experimenting with large vision and text models, comparing and evaluating the alt text they generate. The challenge has been identifying the species correctly and generating accurate descriptions of ecological predator-prey interactions (e.g. a lion eating a mouse). Unlike prior alt-text research that focuses on captioning general images, this project benchmarks VLMs on a domain-specific task to measure both species recognition and interaction understanding. We are working towards engaging expert ecologists to validate the AI-generated alt text using a human-in-the-loop model before we deploy an AI alt-text generator on our website. This work has attracted attention from other teams working with crowdsourced images from iNaturalist and from other teams within NC State working to make images more accessible."
+    ],
+    "education": "B.S. in Computer Science at NC State",
+    "links": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/mbhoop"
+      },
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/maithili-bhoop"
+      }
+    ],
+    "alumniNote": "Undergraduate · responsive design & accessibility, Who Eats Whom"
+  },
+  {
+    "name": "Bipin Gowda",
+    "status": "current",
+    "group": "grad",
+    "role": "",
+    "year": "",
+    "since": "",
+    "photo": "",
+    "bio": "",
+    "skills": [],
+    "interests": "",
+    "projects": "",
+    "projectDescription": [],
+    "education": "",
+    "links": [],
+    "alumniNote": ""
+  },
+  {
+    "name": "Gaurav Sheth",
+    "status": "current",
+    "group": "grad",
+    "role": "",
+    "year": "",
+    "since": "",
+    "photo": "",
+    "bio": "",
+    "skills": [],
+    "interests": "",
+    "projects": "",
+    "projectDescription": [],
+    "education": "",
+    "links": [],
+    "alumniNote": ""
+  },
+  {
+    "name": "Yaswant Baddi",
+    "status": "current",
+    "group": "grad",
+    "role": "",
+    "year": "",
+    "since": "",
+    "photo": "",
+    "bio": "",
+    "skills": [],
+    "interests": "",
+    "projects": "",
+    "projectDescription": [],
+    "education": "",
+    "links": [],
+    "alumniNote": ""
+  },
+  {
+    "name": "Ananya Patankar",
+    "status": "current",
+    "group": "grad",
+    "role": "",
+    "year": "",
+    "since": "",
+    "photo": "",
+    "bio": "",
+    "skills": [],
+    "interests": "",
+    "projects": "",
+    "projectDescription": [],
+    "education": "",
+    "links": [],
+    "alumniNote": ""
+  },
+  {
+    "name": "Yudi Zheng",
+    "status": "current",
+    "group": "undergrad",
+    "role": "",
+    "year": "",
+    "since": "",
+    "photo": "",
+    "bio": "",
+    "skills": [],
+    "interests": "",
+    "projects": "",
+    "projectDescription": [],
+    "education": "",
+    "links": [],
+    "alumniNote": ""
+  },
+  {
+    "name": "Shree Ram Balakrishnan Saravanan",
+    "status": "current",
+    "group": "undergrad",
+    "role": "",
+    "year": "",
+    "since": "",
+    "photo": "",
+    "bio": "",
+    "skills": [],
+    "interests": "",
+    "projects": "",
+    "projectDescription": [],
+    "education": "",
+    "links": [],
+    "alumniNote": ""
+  },
+  {
+    "name": "Venkat Vulava",
+    "status": "current",
+    "group": "undergrad",
+    "role": "",
+    "year": "",
+    "since": "",
+    "photo": "",
+    "bio": "",
+    "skills": [],
+    "interests": "",
+    "projects": "",
+    "projectDescription": [],
+    "education": "",
+    "links": [],
+    "alumniNote": ""
+  },
+  {
+    "name": "Vignesh Rajesh",
+    "status": "current",
+    "group": "undergrad",
+    "role": "",
+    "year": "",
+    "since": "",
+    "photo": "",
+    "bio": "",
+    "skills": [],
+    "interests": "",
+    "projects": "",
+    "projectDescription": [],
+    "education": "",
+    "links": [],
+    "alumniNote": ""
+  },
+  {
+    "name": "Nirmiti Jhunjhunwala",
+    "status": "current",
+    "group": "undergrad",
+    "role": "",
+    "year": "",
+    "since": "",
+    "photo": "",
+    "bio": "",
+    "skills": [],
+    "interests": "",
+    "projects": "",
+    "projectDescription": [],
+    "education": "",
+    "links": [],
+    "alumniNote": ""
+  },
+  {
+    "name": "Faris Faizal",
+    "status": "current",
+    "group": "undergrad",
+    "role": "",
+    "year": "",
+    "since": "",
+    "photo": "",
+    "bio": "",
+    "skills": [],
+    "interests": "",
+    "projects": "",
+    "projectDescription": [],
+    "education": "",
+    "links": [],
+    "alumniNote": ""
+  },
+  {
+    "name": "Ashwin Mahesh",
+    "status": "current",
+    "group": "undergrad",
+    "role": "",
+    "year": "",
+    "since": "",
+    "photo": "",
+    "bio": "",
+    "skills": [],
+    "interests": "",
+    "projects": "",
+    "projectDescription": [],
+    "education": "",
+    "links": [],
+    "alumniNote": ""
+  },
+  {
+    "name": "Petr Shevrev",
+    "status": "current",
+    "group": "undergrad",
+    "role": "",
+    "year": "",
+    "since": "",
+    "photo": "",
+    "bio": "",
+    "skills": [],
+    "interests": "",
+    "projects": "",
+    "projectDescription": [],
+    "education": "",
+    "links": [],
+    "alumniNote": ""
+  },
+  {
+    "name": "Stephen Liu",
+    "status": "alumni",
+    "group": "grad",
+    "role": "",
+    "year": "",
+    "since": "",
+    "photo": "",
+    "bio": "",
+    "skills": [],
+    "interests": "",
+    "projects": "",
+    "projectDescription": [],
+    "education": "",
+    "links": [],
+    "alumniNote": "PhD · topic modeling, IDR Mapping"
+  },
+  {
+    "name": "Surabhi Nair",
+    "status": "alumni",
+    "group": "grad",
+    "role": "",
+    "year": "",
+    "since": "",
+    "photo": "",
+    "bio": "",
+    "skills": [],
+    "interests": "",
+    "projects": "",
+    "projectDescription": [],
+    "education": "",
+    "links": [],
+    "alumniNote": "MS · multimodal modeling, Who Eats Whom"
+  },
+  {
+    "name": "Lavanya Middha",
+    "status": "alumni",
+    "group": "grad",
+    "role": "",
+    "year": "",
+    "since": "",
+    "photo": "",
+    "bio": "",
+    "skills": [],
+    "interests": "",
+    "projects": "",
+    "projectDescription": [],
+    "education": "",
+    "links": [],
+    "alumniNote": "MS · multimodal modeling, Who Eats Whom"
+  },
+  {
+    "name": "Dharani Guda",
+    "status": "alumni",
+    "group": "grad",
+    "role": "",
+    "year": "",
+    "since": "",
+    "photo": "",
+    "bio": "",
+    "skills": [],
+    "interests": "",
+    "projects": "",
+    "projectDescription": [],
+    "education": "",
+    "links": [],
+    "alumniNote": "MS · data analysis lead, IDR Mapping"
+  },
+  {
+    "name": "Sairaj Gunda",
+    "status": "alumni",
+    "group": "undergrad",
+    "role": "",
+    "year": "",
+    "since": "",
+    "photo": "",
+    "bio": "",
+    "skills": [],
+    "interests": "",
+    "projects": "",
+    "projectDescription": [],
+    "education": "",
+    "links": [],
+    "alumniNote": "Undergraduate · NC State Grand Challenges Scholar, AMR"
+  },
+  {
+    "name": "Nikhil Vasudeva",
+    "status": "alumni",
+    "group": "undergrad",
+    "role": "",
+    "year": "",
+    "since": "",
+    "photo": "",
+    "bio": "",
+    "skills": [],
+    "interests": "",
+    "projects": "",
+    "projectDescription": [],
+    "education": "",
+    "links": [],
+    "alumniNote": "Undergraduate · front-end lead, Who Eats Whom"
+  },
+  {
+    "name": "Trisha Gite",
+    "status": "alumni",
+    "group": "undergrad",
+    "role": "",
+    "year": "",
+    "since": "",
+    "photo": "",
+    "bio": "",
+    "skills": [],
+    "interests": "",
+    "projects": "",
+    "projectDescription": [],
+    "education": "",
+    "links": [],
+    "alumniNote": "Undergraduate · PI-SEAS REU, IDR Mapping"
+  },
+  {
+    "name": "Carmella Holloway",
+    "status": "alumni",
+    "group": "undergrad",
+    "role": "",
+    "year": "",
+    "since": "",
+    "photo": "",
+    "bio": "",
+    "skills": [],
+    "interests": "",
+    "projects": "",
+    "projectDescription": [],
+    "education": "",
+    "links": [],
+    "alumniNote": "Undergraduate · network visualization lead, Who Eats Whom"
+  },
+  {
+    "name": "Dee Kandel",
+    "status": "alumni",
+    "group": "undergrad",
+    "role": "",
+    "year": "",
+    "since": "",
+    "photo": "",
+    "bio": "",
+    "skills": [],
+    "interests": "",
+    "projects": "",
+    "projectDescription": [],
+    "education": "",
+    "links": [],
+    "alumniNote": ""
+  }
+]
